@@ -1,0 +1,36 @@
+node_modules
+dist
+*.local
+.DS_Store
+.capacitor
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Reproducible lexicon build artifact (regenerate with lexicon:analyze)
+src/content/*/lexicon/analyses.json
+
+# Capacitor iOS (commit the Xcode project; skip generated copies)
+ios/App/Pods
+ios/App/Podfile.lock
+ios/App/App/public
+ios/App/output
+ios/DerivedData
+ios/capacitor-cordova-ios-plugins
+xcuserdata
+*.xcuserstate
+*.xccheckout
+*.moved-aside
+
+# Reasonix agent workspace
+.reasonix
+
+# Ingest download cache
+tmp/
+
+# Lectio notes not in this project
+lectio-notes/
+
+# Foo AI session transcript. .foo-ai.toml stays tracked.
+.foo-ai/
