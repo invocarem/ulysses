@@ -4,6 +4,8 @@ import { works, workById } from "./ulysses";
 import { episodeCount, findEpisode, sittingCount, type Work, type WorkEpisode } from "./work";
 import { clampSitting, neighbor, resolve } from "./navigation";
 import { applyTheme, effectiveTheme, readTheme, writeTheme } from "./theme";
+import { faviconHref, pageMark, themeIcon } from "./mark";
+import { renderNotes } from "./note-view";
 
 const app = document.querySelector("#app");
 if (!app) throw new Error("Missing #app");
@@ -40,15 +42,25 @@ function prose(text: string): HTMLElement {
  * the page follows the system, so a first visit needs no choice; once pressed
  * the choice is kept, and the button keeps up if the system changes under it.
  */
+/** The tab icon follows the theme the page is showing, not only the system. */
+function applyFavicon(dark: boolean): void {
+  const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+  if (!link) return;
+  link.type = "image/svg+xml";
+  link.href = faviconHref(dark ? "dark" : "light");
+}
+
 function themeToggle(): HTMLElement {
   const system = window.matchMedia("(prefers-color-scheme: dark)");
-  const button = el("button", { className: "theme-toggle", text: "Dark" });
+  const button = el("button", { className: "theme-toggle" });
   button.type = "button";
   button.setAttribute("aria-label", "Dark mode");
+  button.append(themeIcon());
 
   const paint = () => {
     const dark = effectiveTheme(readTheme(), system.matches) === "dark";
     button.setAttribute("aria-pressed", String(dark));
+    applyFavicon(dark);
   };
 
   paint();
@@ -66,10 +78,12 @@ function themeToggle(): HTMLElement {
 /** The top row of every page: where the reader is, and the theme switch. */
 function masthead(back: { href: string; text: string } | { text: string }): HTMLElement {
   const row = el("div", { className: "masthead" });
-  row.append("href" in back
+  const brand = el("div", { className: "brand" });
+  brand.append(pageMark());
+  brand.append("href" in back
     ? el("a", { className: "kicker", href: back.href, text: back.text })
     : el("p", { className: "kicker", text: back.text }));
-  row.append(themeToggle());
+  row.append(brand, themeToggle());
   return row;
 }
 
@@ -165,10 +179,26 @@ function renderSitting(work: Work, episode: WorkEpisode, sittingNumber: number):
   const sitting = episode.sittings[position - 1];
   writePlace({ workId: work.id, episode: episode.number, sitting: position });
 
-  if (sitting.sectionTitle) page.append(el("p", { className: "section-label", text: sitting.sectionTitle }));
-  page.append(prose(sitting.text));
-  if (position === count && episode.colophon) {
-    page.append(el("p", { className: "colophon", text: episode.colophon }));
+  // A note is the exposition of this sitting. Wide screens put it beside the
+  // passage; a narrow screen and the printed page put it after. A sitting
+  // with no note is the passage alone: no empty column, no placeholder.
+  const notes = sitting.note ? renderNotes(sitting.note) : null;
+  if (notes) {
+    const reading = el("div", { className: "reading" });
+    const passage = el("div", { className: "passage" });
+    if (sitting.sectionTitle) passage.append(el("p", { className: "section-label", text: sitting.sectionTitle }));
+    passage.append(prose(sitting.text));
+    if (position === count && episode.colophon) {
+      passage.append(el("p", { className: "colophon", text: episode.colophon }));
+    }
+    reading.append(passage, notes);
+    page.append(reading);
+  } else {
+    if (sitting.sectionTitle) page.append(el("p", { className: "section-label", text: sitting.sectionTitle }));
+    page.append(prose(sitting.text));
+    if (position === count && episode.colophon) {
+      page.append(el("p", { className: "colophon", text: episode.colophon }));
+    }
   }
 
   const nav = el("nav", { className: "nav" });

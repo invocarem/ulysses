@@ -87,9 +87,10 @@ button:focus-visible {
 }
 
 .page {
+  --page-pad: 1.25rem;
   max-width: 40rem;
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 4rem;
+  padding: 2.5rem var(--page-pad) 4rem;
 }
 
 .kicker,
@@ -108,7 +109,7 @@ button:focus-visible {
 .masthead {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.35rem 1rem;
   margin-bottom: 0.9rem;
@@ -118,19 +119,42 @@ button:focus-visible {
   margin: 0;
 }
 
+/* The mark leads the top row. It takes the ink of whichever theme is showing. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.mark {
+  width: 1.7rem;
+  height: 1.7rem;
+  flex: none;
+  display: block;
+  color: var(--ink);
+}
+
 .theme-toggle {
   appearance: none;
-  font-family: var(--sans);
-  font-size: 0.72rem;
-  line-height: inherit;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
   color: var(--muted);
   background: none;
   border: 0;
-  padding: 0.3rem 0.15rem;
-  margin-right: -0.15rem;
+  padding: 0.3rem;
+  margin-right: -0.3rem;
   cursor: pointer;
+}
+
+.theme-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
 }
 
 .theme-toggle:hover {
@@ -139,8 +163,11 @@ button:focus-visible {
 
 .theme-toggle[aria-pressed="true"] {
   color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+}
+
+.theme-toggle[aria-pressed="true"] .theme-icon {
+  fill: currentColor;
+  stroke: none;
 }
 
 h1 {
@@ -237,6 +264,96 @@ h2 {
   margin: 2.5rem 0;
 }
 
+/* The note is the exposition of the sitting. It is part of the page: open,
+   not a panel, and absent entirely when the sitting has no note. */
+.reading .section-label {
+  margin-top: 0;
+}
+
+.notes {
+  margin-top: 2.25rem;
+}
+
+.notes h2 {
+  font-size: 1.35rem;
+  margin: 0 0 0.85rem;
+}
+
+.notes p,
+.notes li {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.notes p {
+  margin: 0 0 1rem;
+}
+
+.notes .notes-label {
+  margin: 0 0 0.45rem;
+  font-family: var(--sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.notes ul,
+.notes ol {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.notes li {
+  margin: 0.2rem 0;
+}
+
+.notes li > ul,
+.notes li > ol {
+  margin: 0.2rem 0 0.2rem;
+}
+
+.notes table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1rem;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.notes th,
+.notes td {
+  padding: 0.4rem 0.75rem 0.4rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  text-align: left;
+}
+
+.notes th:last-child,
+.notes td:last-child {
+  padding-right: 0;
+}
+
+.notes th {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.notes .align-right { text-align: right; }
+.notes .align-center { text-align: center; }
+
+.notes code {
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.92em;
+}
+
 .colophon {
   margin-top: 3rem;
   text-align: center;
@@ -274,6 +391,29 @@ h2 {
   .page { padding-top: 1.5rem; }
   h1 { font-size: 2rem; }
   .prose p { font-size: 1.12rem; }
+  .notes p,
+  .notes li { font-size: 1rem; }
+}
+
+/* 40rem of passage, a 3rem gap, and 30rem of note. Below this the page is one
+   column and keeps the passage's measure; the note follows it. */
+@media (min-width: 76rem) {
+  .page:has(.notes) {
+    max-width: calc(40rem + 3rem + 30rem + 2 * var(--page-pad));
+  }
+
+  .reading {
+    display: grid;
+    grid-template-columns: 40rem 30rem;
+    column-gap: 3rem;
+    align-items: start;
+  }
+
+  .page:has(.notes) .nav {
+    max-width: 40rem;
+  }
+
+  .notes { margin-top: 0; }
 }
 
 @media print {
@@ -286,7 +426,10 @@ h2 {
     --rule: #bbb;
   }
 
-  .page { max-width: none; padding: 0; }
+  .page,
+  .page:has(.notes) { max-width: none; padding: 0; }
+  .reading { display: block; }
+  .notes { margin-top: 1.5rem; }
   .nav,
   .theme-toggle { display: none; }
   .prose p { font-size: 11pt; }

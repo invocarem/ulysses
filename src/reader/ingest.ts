@@ -1,12 +1,15 @@
 import { sliceSection } from "../content/ulysses/split";
 import type { Episode } from "../content/ulysses/types";
+import type { Note } from "./note";
 
-/** One sitting: the passage on the page. Exposition can be added later. */
+/** One sitting: the passage on the page, and its note when one has been written. */
 export type Sitting = {
   id: string;
   sectionId: string;
   sectionTitle: string;
   text: string;
+  /** Exposition for this sitting. Absent until a note is written. */
+  note?: Note;
 };
 
 export type OpenedEpisode = {

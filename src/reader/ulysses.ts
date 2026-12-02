@@ -1,5 +1,6 @@
 import { books, episodes } from "../content/ulysses/episodes";
 import { openEpisode } from "./ingest";
+import { noteFileName, parseNote, type Note } from "./note";
 import type { Work } from "./work";
 
 const files = import.meta.glob("../../text/*.txt", {
@@ -7,6 +8,20 @@ const files = import.meta.glob("../../text/*.txt", {
   import: "default",
   eager: true,
 });
+
+const noteFiles = import.meta.glob("../../notes/*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+function noteFor(episodeNumber: number, sittingId: string): Note | undefined {
+  const name = `/${noteFileName(episodeNumber, sittingId)}`;
+  const key = Object.keys(noteFiles).find((path) => path.endsWith(name));
+  const raw = key ? noteFiles[key] : undefined;
+  if (typeof raw !== "string") return undefined;
+  return parseNote(raw);
+}
 
 function textFor(number: number): string {
   const key = Object.keys(files).find((path) => path.includes(`/${String(number).padStart(2, "0")}-`));
@@ -34,7 +49,10 @@ export const ulysses: Work = {
           hour: episode.hour,
           place: episode.place,
           technique: episode.technique,
-          sittings: opened.sittings,
+          sittings: opened.sittings.map((sitting) => {
+            const note = noteFor(episode.number, sitting.id);
+            return note ? { ...sitting, note } : sitting;
+          }),
           colophon: opened.colophon,
         };
       }),
