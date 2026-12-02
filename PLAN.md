@@ -1,25 +1,31 @@
 # Ulysses — the cut
 
-**Status.** The eighteen episodes are planned; no text is in the folder yet. Tick a
-box when a piece lands, and move the current-step line with it.
+**Status.** Ulysses opens in our own reader. Exposition and meditation wait.
+Tick a box when a piece lands, and move the current-step line with it.
 
 - [x] 0. Plan
-- [ ] 1. Text: one file per episode in `text/`
-- [ ] 2. Anchors: find each section's first words
-- [ ] 3. Exposition
-- [ ] 4. Meditation
-- [ ] 5. Register the work in the reader
-- [ ] 6. Fork
+- [x] 1. Text: one file per episode in `text/`
+- [x] 2. Anchors: find each section's first words
+- [ ] 3. Exposition — later, not in the reader yet
+- [ ] 4. Meditation — later
+- [x] 5. Reader: our own, for Joyce's works
 
 ## One sitting
 
-A slice is one sitting: a passage on the page, with its exposition under it. Between
-900 and 1,200 words — about two pages of the 1922 setting — is the ordinary size.
-Three cases sit outside it, and each is a decision, not an accident:
+A slice is one sitting: a passage on the page, with its exposition under it. The
+target is 900 words: a section that fits it is one sitting, and a longer section is
+divided equally at paragraph breaks. A section of 1,187 words becomes about 600 and
+587, not 594 and 594 — the cut follows the content, not the count. A single
+paragraph is kept whole up to twice the target, so it can push a sitting past it.
+Where that even cut falls in the wrong place, the section names its later
+sittings, and the equal cut is not used. Calypso does this: four sections, and
+the sittings begin at the turns.
+
+Three sections are deliberate exceptions, and each is a decision, not an accident:
 
 | Episode | Section | One slice |
 | --- | --- | --- |
-| Wandering Rocks | the nineteen scenes | ~300 words: one vignette |
+| Wandering Rocks | the nineteen scenes | one vignette, kept whole |
 | Circe | five movements | ~1,200 words, cut at the movement |
 | Penelope | eight sentences | one sentence, however long |
 
@@ -29,29 +35,30 @@ day, or a season of three or four.
 
 ## What divides itself
 
-Joyce divides nothing. Three episodes have an architecture that the exposition can
-lean on, and the rest are cut at paragraph breaks:
+Joyce divides nothing. The sections are named in `episodes.ts` from what each
+chapter does. Three of them have a shape of their own:
 
-- **Wandering Rocks (10)** is nineteen short scenes threaded by the viceroy's
-  cavalcade. One vignette is one sitting, and the interpolation of the cavalcade is
-  part of the scene it crosses.
+- **Wandering Rocks (10)** is nineteen scenes threaded by the viceroy's cavalcade.
+  One vignette is one section and one sitting. A glimpse of the cavalcade stays in
+  the scene it crosses. The last scene is the cavalcade itself.
 - **Oxen of the Sun (14)** is nine months of gestation, and each month holds several
-  prose styles. The month is the section to lean on. A slice must not straddle two
-  styles, or the exposition has to explain two voices at once. The number of styles
-  is not nine.
-- **Penelope (18)** is eight sentences and no punctuation, one of them the longest in
-  the book. One sentence is one sitting.
+  prose styles. The month is the section. The later months name the turns of style,
+  so a sitting does not mix two voices. The number of styles is not nine.
+- **Penelope (18)** is eight sentences, the first eight paragraphs of the file, one
+  of them the longest in the book. One sentence is one sitting.
 
-Five set pieces have a rhythm worth following without a printed division:
+Five chapters keep a rhythm inside those sections:
 
-- **Aeolus (7)** — sixty-three headlines. A slice may begin at a headline, and the
-  headline belongs to the slice.
-- **Sirens (11)** — the episode opens in some sixty fragments; the fragment breaks are
-  the natural cuts.
-- **Cyclops (12)** — the narrator is interrupted by parodies; an interpolation can
-  stand as its own slice.
-- **Ithaca (17)** — a catechism: a slice should begin at a question.
-- **Scylla and Charybdis (9)** — one long argument: a slice may follow a speaker's turn.
+- **Aeolus (7)** — the headlines. Each is its own paragraph. A slice may begin at a
+  headline, and the headline belongs to the slice.
+- **Sirens (11)** — the overture is the opening fragments; the fragment breaks are
+  the natural cuts inside it.
+- **Cyclops (12)** — the narrator is interrupted by parodies. A parody stays in the
+  section it interrupts.
+- **Ithaca (17)** — a catechism. A sitting begins at a question, and the answer stays
+  with it.
+- **Scylla and Charybdis (9)** — one long argument. The sections are the librarian,
+  the ghost, Mulligan, and fatherhood. A slice may follow a speaker's turn.
 
 ## Circe
 
@@ -67,36 +74,42 @@ nothing else changes: ids stay stable, and the slices only get shorter.
 
 ## Penelope
 
-Penelope has eight sentences and no punctuation, so a paragraph cutter cannot see it.
-`cutSentences` can: a full stop followed by a space is a boundary, and a stop inside a
-number, after a title ("Mr.", "3.50"), or inside an ellipsis ("...") is not a cut.
+Penelope has eight sentences. In the 1922 text they are the first eight paragraphs
+of `text/18-penelope.txt`, and a full stop ends only the fourth ("ashpit.") and the
+eighth ("Yes."). The other six end on the paragraph break. A sentence cutter cannot
+see them. The dateline, "Trieste-Zurich-Paris, 1914-1921.", is a ninth paragraph and
+not a sentence.
 
 One sentence is one sitting (`words: 0`). The pass counts eight. A sentence that is too
 long for a phone is a window inside that sitting, cut later by hand at a turn of
 thought. A slice does not begin mid-sentence. Raising `words` does not split these
-sections: a Penelope sentence has no internal full stop, so the paragraph cutter gives
-it back whole.
+sections: take the paragraph whole.
 
 ## Anchors
 
-Each section carries an `anchor`: how the ingest finds its start in the episode text.
-An anchor describes the passage; it is not a quotation to trust. Two anchor styles are
-worth keeping apart:
-
-- **first words** — the opening of the episode or of a movement;
-- **episode.line** — a Gabler citation such as `15.105`, stable across printings, if
-  the text that is copied is numbered that way.
+Each section's `anchor` is the opening of that section in the episode file. The
+ingest searches for it. It begins a paragraph, and the first section of an episode
+begins the file. The words are this printing's, not a Gabler line number.
 
 ## Text
 
-One file per episode, `text/01-telemachus.txt` … `text/18-penelope.txt`, from the 1922
-Shakespeare and Company text. Keep the paragraph breaks: they are the cut. Keep the
-headlines of Aeolus as their own lines.
+One file per episode, `text/01-telemachus.txt` … `text/18-penelope.txt`. The text is
+the 1922 Shakespeare and Company printing, from the Wikisource proofreading of that
+edition (the scan indexed as "Ulysses, 1922"). Every page used was validated there.
+Errors of the printing are kept. The proofreaders' suggested corrections are not.
 
-`cutParagraphs` reads a blank line as a paragraph break. An episode that arrives as one
-block falls back to sentence cuts inside a paragraph more than twice the target, and an
-episode with no paragraph breaks at all falls back to one long slice — which is the
-signal that the ingest needs a different cut for that episode.
+A blank line is a paragraph break, and that break is the cut. A line break inside a
+paragraph is verse, or a Circe speech-prefix, and it stays. The book numerals I, II
+and III are not in the files. Each Aeolus headline is its own paragraph, including
+the two that share a line-break in the transcription, "LOST CAUSES" and "NOBLE
+MARQUESS MENTIONED". Ithaca's last answer, the large point, is transcribed ∎.
+
+`cutParagraphs` reads a blank line as a paragraph break, and cuts a section as a whole:
+one sitting up to the target, then equal sittings above it, at the paragraph boundaries
+that make them most even. A paragraph more than twice the target is cut at sentence ends
+first, so a section that arrives as one block can still be divided. An episode with no
+paragraph breaks and no sentence ends falls back to one long slice — which is the signal
+that the ingest needs a different cut for that episode.
 
 ## Open questions
 
@@ -113,9 +126,7 @@ signal that the ingest needs a different cut for that episode.
 
 ## Order
 
-The checklist at the top is the tracker. Do the steps in that order. One episode end to
-end is worth more than eighteen started: Telemachus in full — text, anchors, exposition,
-meditation — proves the shape before the rest is written.
-
-The fork waits until an episode opens in the reader and a test covers the cut. An
-unfinished exposition does not go into a release.
+The checklist at the top is the tracker. Exposition and meditation are still to
+be written, one episode at a time, and they are not required for a sitting to
+open. The reader is our own, for Joyce's works. Ulysses is the first work on
+the shelf. An unfinished exposition does not go into a release.

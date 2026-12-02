@@ -1,57 +1,42 @@
 # Ulysses
 
-An exposition of *Ulysses*, episode by episode, for meditation.
-
-The folder sits inside the Lectio repository so the reader can be borrowed while
-the work is written. It is meant to leave: when it becomes its own project,
-`ulysses/` is the project root, and the content is already where a forked reader
-expects it, at `src/content/ulysses/`.
+A reader for James Joyce's works. *Ulysses* is the first book on the shelf: the
+1922 Shakespeare and Company text, cut into sittings. Exposition and meditation
+are not written yet. The page is the text.
 
 ## What is here
 
 | Path | Role |
 | --- | --- |
 | `PLAN.md` | how an episode is cut, the hard episodes, the open questions |
-| `src/content/ulysses/types.ts` | `Episode`, `SectionPlan`, `Book` |
-| `src/content/ulysses/episodes.ts` | the eighteen episodes, their schema and their sections |
-| `src/content/ulysses/split.ts` | cutting an episode into slices, one sitting each |
-| `src/content/ulysses/ulysses.test.ts` | the structure and the cutters |
-
-Nothing under `src/content/ulysses/` imports the reader. The folder has no
-dependency on Lectio and can be copied out without a rewrite.
+| `text/` | the eighteen episodes, one file each, from the 1922 text |
+| `src/content/ulysses/` | the episodes, their sections, and the cutter. This folder does not import the reader |
+| `src/reader/` | the shelf, the contents, and one sitting |
+| `index.html` | the page |
 
 ## Three levels
 
 - **Episode** — the chapter the reader navigates; eighteen of them.
-- **Section** — the exposition's cut inside an episode. Joyce divides nothing,
-  so every section is ours, and every section title is a working title.
-- **Slice** — one sitting: the passage on the page with its exposition.
+- **Section** — our cut inside an episode. Joyce divides nothing, so every section title is a working title.
+- **Slice** — one sitting: the passage on the page.
 
-## The two lines this folder borrows
+## Read
 
-Until it moves, the host runs its tests and type-checks it:
+```bash
+npm install
+npm run dev
+```
 
-- `vitest.config.ts` — `ulysses/**/*.test.ts` in `include`
-- `tsconfig.app.json` — `ulysses/src` in `include`
+The shelf is `#/`. *Ulysses* is `#/ulysses`. A sitting is `#/ulysses/1/1`.
+Arrow keys move between sittings, and the last place is kept in this browser.
+The page follows the system's light or dark setting until you press Dark in
+the top row; the choice is kept in this browser too.
 
-Take both out when the folder leaves.
+## Tests
 
-## How an episode becomes a chapter
-
-When the work is registered in a reader, one adapter maps this folder onto the
-reader's shapes:
-
-| Here | Reader |
-| --- | --- |
-| `books[]` | `Work.parts[]` |
-| `episodes[]` | `Chapter` — `number`, `title`, `heading` (hour · place · technique), `capLabel: "Episode"` |
-| `SectionPlan` | `Paragraph` — `n`, `title` |
-| a slice | `Segment` — the episode text, with `exposition` and `meditation` in `translations` |
-| `words` | the cutter's target, in place of the reader's Latin `TARGET_WORDS = 60` |
-
-Two things are needed on the reader that Lectio does not have yet: a `meditation`
-beside `english` on a lectio unit, and a `text` name in place of `latin`. Both
-belong to the fork, not to this folder.
+```bash
+npm test
+```
 
 ## Text and rights
 

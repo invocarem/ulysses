@@ -1,8 +1,11 @@
 # Normalize line endings: LF stored in repo, platform-native on checkout.
 * text=auto
 
-# Markdown: always LF, even on Windows (keeps diffs and tooling clean).
+# Markdown and the episode text: always LF. The cutter treats a blank line
+# as a paragraph break, and a CRLF blank line is not one.
 *.md text eol=lf
+*.ts text eol=lf
+text/*.txt text eol=lf
 
 # Binary-ish files that must never be touched by Git's line-ending handling.
 *.png binary

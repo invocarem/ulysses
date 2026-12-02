@@ -1,6 +1,11 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { books, episodes } from "./episodes";
-import { cutParagraphs, cutSentences, sliceSection } from "./split";
+import { cutParagraphs, cutSentences, countWords, sliceSection } from "./split";
 import type { Episode } from "./types";
+
+const textDir = join(dirname(fileURLToPath(import.meta.url)), "../../../text");
 
 function episode(number: number): Episode {
   const found = episodes.find((e) => e.number === number);
@@ -123,23 +128,159 @@ describe("episodes", () => {
     expect(penelope.sections.every((s) => s.words === 0)).toBe(true);
   });
 
-  test("Wandering Rocks counts nineteen vignettes", () => {
-    expect(episode(10).sections[0].slices).toBe(19);
+  test("Wandering Rocks is nineteen scenes, one sitting each", () => {
+    const scenes = episode(10).sections;
+    expect(scenes).toHaveLength(19);
+    expect(scenes.every((section) => section.words === 0)).toBe(true);
+    expect(scenes.map((section) => section.title)).toEqual([
+      "Father Conmee",
+      "Corny Kelleher",
+      "The sailor",
+      "The sisters",
+      "Boylan",
+      "Artifoni",
+      "Miss Dunne",
+      "The warehouse",
+      "The disk",
+      "The bookstall",
+      "The auction",
+      "Mr Kernan",
+      "The chain",
+      "The piano",
+      "The castleyard",
+      "Mulligan and Haines",
+      "The square",
+      "Master Dignam",
+      "The cavalcade",
+    ]);
   });
 
-  test("Oxen is nine months, and the style count is left open", () => {
-    const oxen = episode(14).sections[0];
-    expect(oxen.title).toBe("The nine months");
-    expect(oxen.slices).toBeUndefined();
+  test("Oxen is nine months, and the later months name their styles", () => {
+    const oxen = episode(14);
+    expect(oxen.sections.map((section) => section.title)).toEqual([
+      "The charms",
+      "The alliteration",
+      "The middle ages",
+      "The fellowship",
+      "The cups",
+      "The thunder",
+      "The students",
+      "The voices",
+      "The street",
+    ]);
+    expect(oxen.sections[0].breaks).toBeUndefined();
+    expect(oxen.sections[5].breaks?.length).toBeGreaterThan(0);
+    expect(oxen.sections[8].breaks?.length).toBeGreaterThan(0);
+  });
+
+  test("the day's episodes follow the reading", () => {
+    expect(episode(7).sections.map((s) => s.title)).toEqual([
+      "The Freeman",
+      "The Telegraph",
+      "Stephen",
+      "The parable",
+    ]);
+    expect(episode(8).sections.map((s) => s.title)).toEqual([
+      "The streets",
+      "The Burton",
+      "Davy Byrne's",
+      "The library",
+    ]);
+    expect(episode(9).sections.map((s) => s.title)).toEqual([
+      "The librarian",
+      "The ghost",
+      "Mulligan",
+      "The father",
+    ]);
+    expect(episode(11).sections.map((s) => s.title)).toEqual([
+      "The overture",
+      "The bar",
+      "The song",
+      "The street",
+    ]);
+    expect(episode(12).sections.map((s) => s.title)).toEqual([
+      "The way",
+      "The pub",
+      "The citizen",
+      "The tin",
+    ]);
+    expect(episode(13).sections.map((s) => s.title)).toEqual(["The strand", "Bloom"]);
+    expect(episode(16).sections.map((s) => s.title)).toEqual([
+      "The walk",
+      "The shelter",
+      "The sailor",
+      "The talk",
+    ]);
+    expect(episode(17).sections.map((s) => s.title)).toEqual([
+      "The return",
+      "The kitchen",
+      "The talk",
+      "The garden",
+      "The house",
+      "The drawers",
+      "The bed",
+    ]);
+    expect(episode(17).sections.every((section) => section.atQuestion)).toBe(true);
+  });
+});
+
+describe("anchors", () => {
+  test("each anchor opens a paragraph, in reading order", () => {
+    const files = readdirSync(textDir);
+    for (const e of episodes) {
+      const name = files.find((file) => file.startsWith(`${String(e.number).padStart(2, "0")}-`));
+      expect(name, e.title).toBeTruthy();
+      const text = readFileSync(join(textDir, name ?? ""), "utf8");
+      let from = 0;
+      e.sections.forEach((section, index) => {
+        expect(section.anchor, section.id).toBeTruthy();
+        const anchor = section.anchor ?? "";
+        const at = text.indexOf(anchor, from);
+        expect(at, section.id).toBeGreaterThanOrEqual(0);
+        expect(at === 0 || text.slice(at - 2, at) === "\n\n", section.id).toBe(true);
+        if (index === 0) expect(at, section.id).toBe(0);
+        from = at + anchor.length;
+        for (const opening of section.breaks ?? []) {
+          const breakAt = text.indexOf(opening, from);
+          expect(breakAt, `${section.id} ${opening}`).toBeGreaterThanOrEqual(0);
+          expect(text.slice(breakAt - 2, breakAt), section.id).toBe("\n\n");
+          from = breakAt + opening.length;
+        }
+      });
+    }
   });
 });
 
 describe("cutParagraphs", () => {
   const words = (n: number) => Array.from({ length: n }, () => "word").join(" ");
 
-  test("cuts at a paragraph break once the target is reached", () => {
+  test("divides a section over the target at a paragraph break", () => {
     const text = [words(40), words(40), words(40)].join("\n\n");
     expect(cutParagraphs(text, 80)).toHaveLength(2);
+  });
+
+  test("a section that fits the target stays one sitting", () => {
+    const text = [words(300), words(300), words(300)].join("\n\n");
+    expect(cutParagraphs(text, 900)).toEqual([text]);
+  });
+
+  test("a longer section divides equally at paragraph breaks, not at exact halves", () => {
+    // 1,187 words in four paragraphs: 600 + 587, not 594 + 593.
+    const text = [words(300), words(300), words(300), words(287)].join("\n\n");
+    const slices = cutParagraphs(text, 900);
+    expect(slices.map((slice) => countWords(slice))).toEqual([600, 587]);
+  });
+
+  test("the count is the fewest whose average is under the target", () => {
+    const text = [words(400), words(400), words(400), words(400), words(400)].join("\n\n");
+    const slices = cutParagraphs(text, 900);
+    expect(slices).toHaveLength(3);
+    expect(slices.every((slice) => countWords(slice) <= 900)).toBe(true);
+  });
+
+  test("a tail too small to read is folded back into the section", () => {
+    const text = [words(1000), words(20)].join("\n\n");
+    expect(cutParagraphs(text, 900)).toEqual([text]);
   });
 
   test("never splits a short paragraph", () => {
@@ -158,6 +299,19 @@ describe("cutParagraphs", () => {
   test("no text, no slices", () => {
     expect(cutParagraphs("", 100)).toEqual([]);
     expect(cutParagraphs("  \n\n  ", 100)).toEqual([]);
+  });
+
+  test("named breaks replace the even cut", () => {
+    const text = ["Question here.", "—Mn.", "The rest of the walk."].join("\n\n");
+    expect(
+      sliceSection(text, { id: "x", n: "1", title: "The kitchen", words: 1, breaks: ["—Mn."] }),
+    ).toEqual(["Question here.", "—Mn.\n\nThe rest of the walk."]);
+  });
+
+  test("a catechism starts each sitting on a question", () => {
+    const text = ["What first?", "An answer here.", "What second?", "Another answer."].join("\n\n");
+    const slices = sliceSection(text, { id: "x", n: "", title: "", words: 6, atQuestion: true });
+    expect(slices).toEqual(["What first?\n\nAn answer here.", "What second?\n\nAnother answer."]);
   });
 
   test("a section kept whole is one slice", () => {

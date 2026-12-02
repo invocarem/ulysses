@@ -1,8 +1,6 @@
 /**
- * The exposition's own vocabulary. Nothing here imports the reader: this
- * folder is meant to leave Lectio, so the content stays free of the host's
- * `ReaderWork`, `Chapter` and `Segment` types. The adapter that maps these
- * episodes onto a reader is written when the work is registered.
+ * The content's own vocabulary. This folder does not import the reader.
+ * The reader maps these episodes onto sittings.
  *
  * Three levels, and they are not the novel's:
  *  - an episode, which is the chapter the reader navigates (eighteen);
@@ -46,8 +44,22 @@ export type SectionPlan = {
   words: number;
   /** Expected slices, where the text has a known count. A hint, not a rule. */
   slices?: number;
-  /** How the ingest finds the section's start in the episode text. */
+  /**
+   * Opening words of this section in the episode file. The ingest searches
+   * for them. They begin a paragraph. This opens the first sitting.
+   */
   anchor?: string;
+  /**
+   * Opening words of each later sitting, when the even cut would fall in the
+   * wrong place. Each one begins a paragraph, in order, after the anchor.
+   * The equal-word cut is not used.
+   */
+  breaks?: string[];
+  /**
+   * Pack the sittings so each one begins at a question. An answer stays with
+   * its question. Ithaca's catechism.
+   */
+  atQuestion?: boolean;
   /** What is awkward here, or how the text wants to be cut. */
   note?: string;
 };
