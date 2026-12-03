@@ -4,8 +4,10 @@ import { works, workById } from "./ulysses";
 import { episodeCount, findEpisode, sittingCount, type Work, type WorkEpisode } from "./work";
 import { clampSitting, neighbor, resolve } from "./navigation";
 import { applyTheme, effectiveTheme, readTheme, writeTheme } from "./theme";
-import { faviconHref, pageMark, themeIcon } from "./mark";
+import { faviconHref, paperColor, readerMark, themeIcon, workMark } from "./mark";
 import { renderNotes } from "./note-view";
+import { startShell, syncShell } from "./native";
+import { bindFlicks } from "./swipe";
 
 const app = document.querySelector("#app");
 if (!app) throw new Error("Missing #app");
@@ -50,6 +52,17 @@ function applyFavicon(dark: boolean): void {
   link.href = faviconHref(dark ? "dark" : "light");
 }
 
+/**
+ * The colour the browser tints its own bar with, and the colour the phone shows
+ * above the page. Both theme-color lines are set, so the shown theme wins over
+ * the system one the page was served with.
+ */
+function applyThemeColor(dark: boolean): void {
+  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
+    meta.content = paperColor(dark ? "dark" : "light");
+  });
+}
+
 function themeToggle(): HTMLElement {
   const system = window.matchMedia("(prefers-color-scheme: dark)");
   const button = el("button", { className: "theme-toggle" });
@@ -61,6 +74,9 @@ function themeToggle(): HTMLElement {
     const dark = effectiveTheme(readTheme(), system.matches) === "dark";
     button.setAttribute("aria-pressed", String(dark));
     applyFavicon(dark);
+    applyThemeColor(dark);
+    // The status bar above the page is the shell's, and it follows the page.
+    void syncShell(dark);
   };
 
   paint();
@@ -76,10 +92,13 @@ function themeToggle(): HTMLElement {
 }
 
 /** The top row of every page: where the reader is, and the theme switch. */
-function masthead(back: { href: string; text: string } | { text: string }): HTMLElement {
+function masthead(
+  back: { href: string; text: string } | { text: string },
+  mark: SVGSVGElement,
+): HTMLElement {
   const row = el("div", { className: "masthead" });
   const brand = el("div", { className: "brand" });
-  brand.append(pageMark());
+  brand.append(mark);
   brand.append("href" in back
     ? el("a", { className: "kicker", href: back.href, text: back.text })
     : el("p", { className: "kicker", text: back.text }));
@@ -87,17 +106,26 @@ function masthead(back: { href: string; text: string } | { text: string }): HTML
   return row;
 }
 
+/** A work's title with its own mark beside it. A work without one is the title alone. */
+function workTitle(tag: "h1" | "h2", work: Work): HTMLElement {
+  const row = el("div", { className: "work-name" });
+  const mark = workMark(work.id);
+  if (mark) row.append(mark);
+  row.append(el(tag, { text: work.title }));
+  return row;
+}
+
 function renderShelf(): void {
   document.title = "Joyce";
   const page = el("main", { className: "page" });
-  page.append(masthead({ text: "James Joyce" }));
+  page.append(masthead({ text: "James Joyce" }, readerMark()));
   page.append(el("h1", { text: "Works" }));
   const list = el("ul", { className: "shelf-list" });
   const place = readPlace();
   for (const work of works) {
     const item = el("li");
     const card = el("a", { className: "work-card", href: href({ name: "contents", workId: work.id }) });
-    card.append(el("h2", { text: work.title }));
+    card.append(workTitle("h2", work));
     card.append(el("p", { className: "edition", text: work.edition }));
     card.append(el("p", { className: "meta", text: `${episodeCount(work)} episodes · ${sittingCount(work)} sittings` }));
     item.append(card);
@@ -123,8 +151,8 @@ function renderShelf(): void {
 function renderContents(work: Work): void {
   document.title = work.title;
   const page = el("main", { className: "page" });
-  page.append(masthead({ href: href({ name: "shelf" }), text: "James Joyce" }));
-  page.append(el("h1", { text: work.title }));
+  page.append(masthead({ href: href({ name: "shelf" }), text: "James Joyce" }, readerMark()));
+  page.append(workTitle("h1", work));
   page.append(el("p", { className: "edition", text: work.edition }));
   const place = readPlace();
   const here = place?.workId === work.id ? place : undefined;
@@ -160,7 +188,10 @@ function renderSitting(work: Work, episode: WorkEpisode, sittingNumber: number):
   document.title = `${episode.title} · ${work.title}`;
 
   const page = el("main", { className: "page" });
-  page.append(masthead({ href: href({ name: "contents", workId: work.id }), text: work.title }));
+  page.append(masthead(
+    { href: href({ name: "contents", workId: work.id }), text: work.title },
+    workMark(work.id) ?? readerMark(),
+  ));
   const heading = el("h1", { text: episode.title });
   if (count > 0) {
     // The heading is where focus lands after a turn of the page, so it carries
@@ -284,23 +315,39 @@ function typing(target: EventTarget | null): boolean {
   return target.isContentEditable || target.closest("input, textarea, select") !== null;
 }
 
+/**
+ * Turn the page by one sitting: the arrow keys on a desk, a flick on a phone,
+ * the Previous and Next links everywhere. True when there was a page to turn
+ * to, so the caller knows whether the press was used.
+ */
+function turn(step: -1 | 1): boolean {
+  const route = current();
+  if (route.name !== "sitting") return false;
+  const work = workById(route.workId);
+  const episode = work && findEpisode(work, route.episode);
+  if (!work || !episode) return false;
+  const place = neighbor(work, episode, clampSitting(episode, route.sitting), step);
+  if (!place) return false;
+  window.location.hash = href({ name: "sitting", ...place });
+  return true;
+}
+
 export function start(): void {
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  const dark = effectiveTheme(readTheme(), system.matches) === "dark";
   applyTheme(readTheme(), document.documentElement);
+  applyThemeColor(dark);
+  // The phone's clock and splash wait for the page: the shell is told once the
+  // first sitting is on it. In a browser this does nothing at all.
+  void startShell(dark);
   window.addEventListener("hashchange", () => render(current(), true));
   window.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     if (typing(event.target)) return;
-    const route = current();
-    if (route.name !== "sitting") return;
-    const work = workById(route.workId);
-    const episode = work && findEpisode(work, route.episode);
-    if (!work || !episode) return;
     const step: -1 | 1 = event.key === "ArrowRight" ? 1 : -1;
-    const place = neighbor(work, episode, clampSitting(episode, route.sitting), step);
-    if (!place) return;
-    event.preventDefault();
-    window.location.hash = href({ name: "sitting", ...place });
+    if (turn(step)) event.preventDefault();
   });
+  bindFlicks(document, turn);
   render(current());
 }

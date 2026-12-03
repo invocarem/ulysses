@@ -15,6 +15,11 @@ note beside the passage. Calypso is the first episode that has them.
 | `src/reader/` | the shelf, the contents, and one sitting with its note |
 | `docs/cut.md` | the cut as it stands: each episode's sections and sittings, generated |
 | `docs/notes.md` | what a note is, how it is named, and where it appears |
+| `docs/lookup.md` | a selected word: a map for a place, an entry for a person |
+| `docs/ios.md` | the iPhone app: what the shell is, and how to build it on a Mac |
+| `capacitor.config.ts` | the app id, the name, and the folder the phone is handed |
+| `assets/` | the drawings the icon and the splash are cut from |
+| `ios/` | the Xcode project the app is built from |
 | `index.html` | the page |
 
 ## Three levels
@@ -31,9 +36,26 @@ npm run dev
 ```
 
 The shelf is `#/`. *Ulysses* is `#/ulysses`. A sitting is `#/ulysses/1/1`.
-Arrow keys move between sittings, and the last place is kept in this browser.
+Arrow keys move between sittings, a flick of one finger turns the page on a
+phone, and the last place is kept in this browser.
 The page follows the system's light or dark setting until you press Dark in
 the top row; the choice is kept in this browser too.
+
+## iPhone
+
+The same reader is an iPhone app: Capacitor hands the built page to a WKWebView
+inside the Xcode project in `ios/`, so there is one reader, one cut, and one set
+of notes.
+
+```bash
+npm run cap:sync     # build, then copy the page into the Xcode project
+npm run ios:open     # on a Mac: open the project in Xcode
+npm run ios:assets   # after the mark or the palettes change
+```
+
+Nothing in the build needs a Mac; compiling, signing, and archiving do. The
+whole of it — the safe areas, the status bar, the splash, the flick, and the
+first build in Xcode — is in [`docs/ios.md`](docs/ios.md).
 
 ## Tests
 
@@ -42,7 +64,8 @@ npm test
 ```
 
 `npm run doc` regenerates `docs/cut.md` from the episodes and the text; the
-test fails when the file no longer matches them.
+test fails when the file no longer matches them. `src/reader/ios.test.ts` fails
+when the page and the Xcode project drift apart.
 
 ## Text and rights
 

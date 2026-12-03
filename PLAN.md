@@ -131,6 +131,8 @@ that the ingest needs a different cut for that episode.
 The checklist at the top is the tracker. Exposition and meditation are still to
 be written, one episode at a time, and they are not required for a sitting to
 open. The notes' format and placement are in [`docs/notes.md`](docs/notes.md):
-one markdown file per sitting, read beside the passage. The reader is our own,
+one markdown file per sitting, read beside the passage. A selected word that
+is a place or a person is specified in [`docs/lookup.md`](docs/lookup.md), and
+not built yet. The reader is our own,
 for Joyce's works. Ulysses is the first work on the shelf. An unfinished
 exposition does not go into a release.

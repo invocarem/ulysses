@@ -2,17 +2,30 @@
   "name": "ulysses",
   "private": true,
   "type": "module",
+  "engines": { "node": ">=22" },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "doc": "vitest run --mode doc src/reader/cut-doc.test.ts"
+    "doc": "vitest run --mode doc src/reader/cut-doc.test.ts",
+    "cap:sync": "npm run build && npx cap sync ios",
+    "ios:open": "npx cap open ios",
+    "ios:run": "npx cap run ios",
+    "ios:assets": "node scripts/ios-assets.mjs"
   },
   "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.6.3",
     "@types/node": "^24.10.1",
     "happy-dom": "^21.0.4",
     "typescript": "^5.9.2",
     "vite": "^6.4.1",
     "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.6.3",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.3"
   }
 }

@@ -15,13 +15,20 @@ src/content/*/lexicon/analyses.json
 ios/App/Pods
 ios/App/Podfile.lock
 ios/App/App/public
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml
+ios/App/build
 ios/App/output
+ios/App/App.xcworkspace
+ios/App/CapApp-SPM/.build
+ios/App/CapApp-SPM/.swiftpm
 ios/DerivedData
 ios/capacitor-cordova-ios-plugins
 xcuserdata
 *.xcuserstate
 *.xccheckout
 *.moved-aside
+*.xcresult
 
 # Reasonix agent workspace
 .reasonix

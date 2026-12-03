@@ -1,4 +1,12 @@
-import { faviconSvg } from "./mark";
+/**
+ * @vitest-environment happy-dom
+ */
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { faviconSvg, markDrawing, paperColor, workMark } from "./mark";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 
 function letter(svg: string): string {
   return svg.match(/ d="([^"]+)"/)?.[1] ?? "";
@@ -12,9 +20,29 @@ describe("the mark", () => {
     expect(faviconSvg("dark")).toContain('fill="#e9e3d6"');
   });
 
-  test("both are the same letter, cut through the stems", () => {
-    expect(letter(faviconSvg("light"))).toBe(letter(faviconSvg("dark")));
-    expect(letter(faviconSvg("light")).length).toBeGreaterThan(100);
-    expect(faviconSvg("light")).toContain("<clipPath");
+  test("the tab icon is the reader, the same page in both themes", () => {
+    const drawn = markDrawing();
+    expect(letter(faviconSvg("light"))).toBe(drawn);
+    expect(letter(faviconSvg("dark"))).toBe(drawn);
+    expect(faviconSvg("light")).not.toContain(markDrawing("ulysses"));
+    expect(faviconSvg("light")).not.toContain("<clipPath");
+  });
+
+  test("the static icon is that same reader", () => {
+    const file = readFileSync(join(root, "public/icon.svg"), "utf8");
+    expect(file).toContain(markDrawing());
+    expect(file).not.toContain(markDrawing("ulysses"));
+  });
+
+  test("Ulysses keeps its U, cut through the stems", () => {
+    const ulysses = workMark("ulysses");
+    expect(ulysses?.querySelector("path")?.getAttribute("d")).toBe(markDrawing("ulysses"));
+    expect(ulysses?.querySelector("clipPath")).not.toBeNull();
+    expect(workMark("portrait")).toBeNull();
+  });
+
+  test("the paper of the theme is the page's paper", () => {
+    expect(paperColor("light")).toBe("#f3efe4");
+    expect(paperColor("dark")).toBe("#14120f");
   });
 });
