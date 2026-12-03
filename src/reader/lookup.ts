@@ -1,0 +1,291 @@
+/**
+ * A place or a person opened from a selection in the passage. The files are
+ * written by hand, like notes. The match is the list of names. The 1922 text
+ * is not marked up.
+ */
+
+import { parseNote, type Block } from "./note";
+
+export type Place = {
+  kind: "place";
+  id: string;
+  names: string[];
+  drawing: string;
+  /** Fraction of the board, from the left. */
+  x: number;
+  /** Fraction of the board, from the top. */
+  y: number;
+  /** The episode place this entry stands for, such as `The Strand`. */
+  episodePlace?: string;
+  blocks: Block[];
+};
+
+export type Person = {
+  kind: "person";
+  id: string;
+  names: string[];
+  blocks: Block[];
+};
+
+export type Entry = Place | Person;
+
+export type Board = {
+  id: string;
+  svg: string;
+  /** Absent when the SVG has no viewBox. That drawing fails the check. */
+  view?: { width: number; height: number };
+};
+
+export type Hit = {
+  entry: Entry;
+  /** The longest listed name the selection matched. */
+  heading: string;
+};
+
+type Field = string | string[];
+
+const placeFiles = import.meta.glob("../../places/*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+const peopleFiles = import.meta.glob("../../people/*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+const drawingFiles = import.meta.glob("../../assets/dublin-*.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+function isLetter(ch: string): boolean {
+  return ch !== "" && /\p{L}/u.test(ch);
+}
+
+/** Words of a selection or a name. A possessive apostrophe is not part of the word. */
+export function wordsOf(raw: string): string[] {
+  const text = raw.toLowerCase().replace(/[’‘]/g, "'");
+  const words: string[] = [];
+  let i = 0;
+  while (i < text.length) {
+    if (!isLetter(text[i] ?? "")) {
+      i += 1;
+      continue;
+    }
+    let j = i + 1;
+    while (j < text.length && isLetter(text[j] ?? "")) j += 1;
+    words.push(text.slice(i, j));
+    i = j;
+    if (text[i] === "'" && text[i + 1] === "s" && !isLetter(text[i + 2] ?? "")) i += 2;
+  }
+  return words;
+}
+
+function listedKey(name: string): string {
+  return name.trim().toLowerCase().replace(/[’‘]/g, "'");
+}
+
+/** True when the selection is the name, a whole word of it, or a contiguous run of its words. */
+function covers(selection: string[], name: string[]): boolean {
+  if (selection.length === 0 || selection.length > name.length) return false;
+  for (let i = 0; i <= name.length - selection.length; i += 1) {
+    let same = true;
+    for (let j = 0; j < selection.length; j += 1) {
+      if (selection[j] !== name[i + j]) {
+        same = false;
+        break;
+      }
+    }
+    if (same) return true;
+  }
+  return false;
+}
+
+/**
+ * The one entry a selection names. A miss, a selection longer than every
+ * listed name, and a selection two entries would claim all return nothing.
+ */
+export function matchEntry(selection: string, entries: Entry[]): Hit | undefined {
+  const trimmed = selection.trim();
+  if (!trimmed) return undefined;
+  let longest = 0;
+  for (const entry of entries) {
+    for (const name of entry.names) longest = Math.max(longest, name.length);
+  }
+  if (trimmed.length > longest) return undefined;
+  const wanted = wordsOf(trimmed);
+  if (wanted.length === 0) return undefined;
+  const hits: Hit[] = [];
+  for (const entry of entries) {
+    const matched = entry.names.filter((name) => covers(wanted, wordsOf(name)));
+    if (matched.length === 0) continue;
+    const heading = matched.reduce((best, name) => (name.length > best.length ? name : best));
+    hits.push({ entry, heading });
+  }
+  if (hits.length !== 1) return undefined;
+  return hits[0];
+}
+
+function readHeader(source: string): { fields: Map<string, Field>; body: string } {
+  const text = source.replace(/\r\n?/g, "\n");
+  if (!text.startsWith("---\n")) throw new Error("a lookup file needs a header");
+  const lines = text.split("\n");
+  let close = -1;
+  for (let i = 1; i < lines.length; i += 1) {
+    if (lines[i] === "---") {
+      close = i;
+      break;
+    }
+  }
+  if (close < 0) throw new Error("a lookup header is not closed");
+  const fields = new Map<string, Field>();
+  let listKey: string | undefined;
+  for (const line of lines.slice(1, close)) {
+    if (line.trim() === "") continue;
+    const item = /^(\s*)-\s+(.*)$/.exec(line);
+    if (item && listKey) {
+      const current = fields.get(listKey);
+      if (!Array.isArray(current)) throw new Error(`${listKey} is not a list`);
+      if (!item[2].trim()) throw new Error("an empty name");
+      current.push(item[2].trim());
+      continue;
+    }
+    const field = /^([A-Za-z]+):\s*(.*)$/.exec(line);
+    if (!field?.[1]) throw new Error(`a header line cannot be read: ${line}`);
+    if (!field[2].trim()) {
+      fields.set(field[1], []);
+      listKey = field[1];
+      continue;
+    }
+    fields.set(field[1], field[2].trim());
+    listKey = undefined;
+  }
+  return { fields, body: lines.slice(close + 1).join("\n") };
+}
+
+function namesOf(fields: Map<string, Field>): string[] {
+  const names = fields.get("names");
+  if (!Array.isArray(names) || names.length === 0) throw new Error("names are required");
+  return names;
+}
+
+function fraction(fields: Map<string, Field>, key: string): number {
+  const value = fields.get(key);
+  if (typeof value !== "string") throw new Error(`${key} is required`);
+  const number = Number(value);
+  if (!Number.isFinite(number)) throw new Error(`${key} is not a number`);
+  return number;
+}
+
+export function parsePlace(id: string, source: string): Place {
+  const { fields, body } = readHeader(source);
+  const drawing = fields.get("drawing");
+  if (typeof drawing !== "string" || !drawing) throw new Error(`${id} names no drawing`);
+  const episodePlace = fields.get("episodePlace");
+  const place: Place = {
+    kind: "place",
+    id,
+    names: namesOf(fields),
+    drawing,
+    x: fraction(fields, "x"),
+    y: fraction(fields, "y"),
+    blocks: parseNote(body).blocks,
+  };
+  if (typeof episodePlace === "string" && episodePlace) place.episodePlace = episodePlace;
+  return place;
+}
+
+export function parsePerson(id: string, source: string): Person {
+  const { fields, body } = readHeader(source);
+  return { kind: "person", id, names: namesOf(fields), blocks: parseNote(body).blocks };
+}
+
+/** The viewBox size. Missing or empty means the drawing cannot hold a pin. */
+export function viewBoxOf(svg: string): { width: number; height: number } | undefined {
+  const match = /viewBox="\s*([-\d.]+)[,\s]+([-\d.]+)[,\s]+([-\d.]+)[,\s]+([-\d.]+)\s*"/.exec(svg);
+  if (!match) return undefined;
+  const width = Number(match[3]);
+  const height = Number(match[4]);
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return undefined;
+  return { width, height };
+}
+
+/**
+ * Listed names are unique, one entry stands for one episode place, and every
+ * place sits on a board that can hold it. An empty list is a book with no
+ * places yet, and that is allowed.
+ */
+export function checkLookup(entries: Entry[], drawings: Board[]): void {
+  const seen = new Map<string, string>();
+  for (const entry of entries) {
+    for (const name of entry.names) {
+      const key = listedKey(name);
+      const prior = seen.get(key);
+      if (prior) throw new Error(`“${name}” is listed in ${prior} and ${entry.id}`);
+      seen.set(key, entry.id);
+    }
+  }
+  const episodes = new Map<string, string>();
+  for (const entry of entries) {
+    if (entry.kind !== "place" || !entry.episodePlace) continue;
+    const prior = episodes.get(entry.episodePlace);
+    if (prior) throw new Error(`${entry.episodePlace} is on ${prior} and ${entry.id}`);
+    episodes.set(entry.episodePlace, entry.id);
+  }
+  const boards = new Map(drawings.map((drawing) => [drawing.id, drawing]));
+  for (const drawing of drawings) {
+    if (!drawing.view) throw new Error(`${drawing.id} has no viewBox`);
+  }
+  for (const entry of entries) {
+    if (entry.kind !== "place") continue;
+    const board = boards.get(entry.drawing);
+    if (!board?.view) throw new Error(`${entry.id} names ${entry.drawing}, which has no view`);
+    if (entry.x < 0 || entry.x > 1 || entry.y < 0 || entry.y > 1) {
+      throw new Error(`${entry.id} sits outside ${entry.drawing}`);
+    }
+  }
+}
+
+function fileId(path: string, suffix: string): string {
+  const name = path.split(/[/\\]/).pop() ?? "";
+  return name.endsWith(suffix) ? name.slice(0, -suffix.length) : name;
+}
+
+function sources(files: Record<string, unknown>, suffix: string): { id: string; source: string }[] {
+  return Object.entries(files).map(([path, source]) => {
+    if (typeof source !== "string") throw new Error(`unreadable ${path}`);
+    return { id: fileId(path, suffix), source };
+  });
+}
+
+export function assemble(
+  places: { id: string; source: string }[],
+  people: { id: string; source: string }[],
+  drawings: { id: string; source: string }[],
+): { entries: Entry[]; drawings: Board[] } {
+  const entries: Entry[] = [
+    ...places.map((file) => parsePlace(file.id, file.source)),
+    ...people.map((file) => parsePerson(file.id, file.source)),
+  ];
+  const boards = drawings.map((file): Board => ({ id: file.id, svg: file.source, view: viewBoxOf(file.source) }));
+  return { entries, drawings: boards };
+}
+
+const index = assemble(sources(placeFiles, ".md"), sources(peopleFiles, ".md"), sources(drawingFiles, ".svg"));
+checkLookup(index.entries, index.drawings);
+
+export const lookupEntries: Entry[] = index.entries;
+export const lookupBoards: Board[] = index.drawings;
+
+/** The other mark on this board: the episode's own place, when it is a different entry. */
+export function episodeMark(place: Place, episodePlace: string, entries: Entry[]): Place | undefined {
+  for (const entry of entries) {
+    if (entry.kind !== "place" || entry.id === place.id) continue;
+    if (entry.drawing === place.drawing && entry.episodePlace === episodePlace) return entry;
+  }
+  return undefined;
+}

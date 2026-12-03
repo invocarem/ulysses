@@ -1,0 +1,264 @@
+// @vitest-environment happy-dom
+
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { renderBlocks } from "./note-view";
+import {
+  assemble,
+  checkLookup,
+  matchEntry,
+  parsePerson,
+  parsePlace,
+  viewBoxOf,
+  type Entry,
+  type Place,
+  lookupBoards,
+  lookupEntries,
+} from "./lookup";
+import { ulysses } from "./ulysses";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
+
+document.body.innerHTML = '<div id="app"></div>';
+document.head.innerHTML = '<meta name="theme-color" content="#f3efe4" />';
+const { start } = await import("./app");
+start();
+
+function show(hash: string): void {
+  window.location.hash = hash;
+  window.dispatchEvent(new Event("hashchange"));
+}
+
+function sittingHash(snippet: string): string {
+  for (const book of ulysses.books) {
+    for (const episode of book.episodes) {
+      const index = episode.sittings.findIndex((sitting) => sitting.text.includes(snippet));
+      if (index >= 0) return `#/ulysses/${episode.number}/${index + 1}`;
+    }
+  }
+  throw new Error(snippet);
+}
+
+/** Select a phrase in the passage and return the element the release happens on. */
+function selectPhrase(snippet: string): HTMLElement {
+  const prose = document.querySelector(".prose");
+  if (!(prose instanceof HTMLElement)) throw new Error("no passage");
+  const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT);
+  let node = walker.nextNode();
+  while (node) {
+    const text = node.textContent ?? "";
+    const at = text.indexOf(snippet);
+    if (at >= 0 && node.parentElement) {
+      const range = document.createRange();
+      range.setStart(node, at);
+      range.setEnd(node, at + snippet.length);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      return node.parentElement;
+    }
+    node = walker.nextNode();
+  }
+  throw new Error(snippet);
+}
+
+function release(target: HTMLElement): void {
+  target.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
+}
+
+function press(target: HTMLElement): void {
+  target.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+}
+
+function place(id: string, names: string[], drawing = "dublin-city"): Place {
+  return { kind: "place", id, names, drawing, x: 0.5, y: 0.5, blocks: [] };
+}
+
+beforeEach(() => {
+  localStorage.clear();
+  document.documentElement.removeAttribute("data-theme");
+  window.getSelection()?.removeAllRanges();
+});
+
+describe("matching a name", () => {
+  test("Strasburg is the terrace, and the French city is not an entry", () => {
+    expect(matchEntry("Strasburg", lookupEntries)?.entry.id).toBe("strasburg-terrace");
+    expect(matchEntry("Strasburg terrace", lookupEntries)?.heading).toBe("Strasburg terrace");
+    expect(matchEntry("burg", lookupEntries)).toBeUndefined();
+    expect(matchEntry("Strasbourg", lookupEntries)).toBeUndefined();
+    const richie: Entry = { kind: "person", id: "richie", names: ["Richie"], blocks: [] };
+    expect(matchEntry("rich", [richie])).toBeUndefined();
+    expect(matchEntry("Richie", [richie])?.entry.id).toBe("richie");
+  });
+
+  test("Sally, Sara, Aunt Sara, and aunt Sally are one person", () => {
+    for (const name of ["Sally", "Sara", "Aunt Sara", "aunt Sally"]) {
+      const hit = matchEntry(name, lookupEntries);
+      expect(hit?.entry.kind).toBe("person");
+      expect(hit?.entry.id).toBe("sara-goulding");
+    }
+    expect(matchEntry("Sally", lookupEntries)?.heading).toBe("aunt Sally");
+    expect(matchEntry("Sara", lookupEntries)?.heading).toBe("Aunt Sara");
+  });
+
+  test("John Rogerson is the quay, and John quay is not", () => {
+    const hit = matchEntry("John Rogerson", lookupEntries);
+    expect(hit?.entry.id).toBe("sir-john-rogersons-quay");
+    expect(hit?.entry.kind).toBe("place");
+    expect(hit?.heading).toBe("sir John Rogerson's quay");
+    expect(matchEntry("Rogerson", lookupEntries)?.entry.id).toBe("sir-john-rogersons-quay");
+    expect(matchEntry("Rogerson’s", lookupEntries)?.entry.id).toBe("sir-john-rogersons-quay");
+    expect(matchEntry("John quay", lookupEntries)).toBeUndefined();
+  });
+
+  test("Lime and Lime street are the street", () => {
+    expect(matchEntry("Lime", lookupEntries)?.entry.id).toBe("lime-street");
+    expect(matchEntry("Lime street", lookupEntries)?.heading).toBe("Lime street");
+  });
+
+  test("a selection longer than every name matches nothing", () => {
+    const longest = lookupEntries.reduce(
+      (max, entry) => Math.max(max, ...entry.names.map((name) => name.length)),
+      0,
+    );
+    expect(matchEntry("x".repeat(longest + 1), lookupEntries)).toBeUndefined();
+  });
+
+  test("a word two entries would claim matches nothing", () => {
+    const entries = [place("lime", ["Lime street"]), place("townsend", ["Townsend street"])];
+    expect(matchEntry("street", entries)).toBeUndefined();
+    expect(matchEntry("Lime", entries)?.entry.id).toBe("lime");
+  });
+});
+
+describe("the files", () => {
+  test("every place and person parses, and the boards hold their pins", () => {
+    const places = readdirSync(join(root, "places")).filter((file) => file.endsWith(".md"));
+    const people = readdirSync(join(root, "people")).filter((file) => file.endsWith(".md"));
+    expect(places.length).toBeGreaterThan(0);
+    expect(people.length).toBeGreaterThan(0);
+    const read = (dir: string, file: string) => readFileSync(join(root, dir, file), "utf8");
+    const index = assemble(
+      places.map((file) => ({ id: file.replace(/\.md$/, ""), source: read("places", file) })),
+      people.map((file) => ({ id: file.replace(/\.md$/, ""), source: read("people", file) })),
+      lookupBoards.map((board) => ({ id: board.id, source: board.svg })),
+    );
+    expect(() => checkLookup(index.entries, index.drawings)).not.toThrow();
+    const terrace = index.entries.find((entry) => entry.id === "strasburg-terrace");
+    const lime = index.entries.find((entry) => entry.id === "lime-street");
+    const bay = index.drawings.find((board) => board.id === "dublin-bay");
+    const city = index.drawings.find((board) => board.id === "dublin-city");
+    if (terrace?.kind !== "place" || lime?.kind !== "place" || !bay?.view || !city?.view) {
+      throw new Error("the first boards");
+    }
+    expect(terrace.drawing).toBe("dublin-bay");
+    expect(lime.drawing).toBe("dublin-city");
+    const terracePin = { x: terrace.x * bay.view.width, y: terrace.y * bay.view.height };
+    const limePin = { x: lime.x * city.view.width, y: lime.y * city.view.height };
+    expect(terracePin.x).toBeGreaterThanOrEqual(0);
+    expect(terracePin.x).toBeLessThanOrEqual(bay.view.width);
+    expect(terracePin.y).toBeGreaterThanOrEqual(0);
+    expect(terracePin.y).toBeLessThanOrEqual(bay.view.height);
+    expect(limePin.x).toBeGreaterThanOrEqual(0);
+    expect(limePin.x).toBeLessThanOrEqual(city.view.width);
+    expect(limePin.y).toBeGreaterThanOrEqual(0);
+    expect(limePin.y).toBeLessThanOrEqual(city.view.height);
+  });
+
+  test("a listed name twice, or two strands, or a pin off the board, fails", () => {
+    const sally = parsePerson("one", "---\nnames:\n  - Sally\n---\n\nOne.\n");
+    const other = parsePerson("two", "---\nnames:\n  - sally\n---\n\nTwo.\n");
+    expect(() => checkLookup([sally, other], [])).toThrow(/sally/i);
+    const strand = { ...place("a", ["Sandymount"]), episodePlace: "The Strand" };
+    const again = { ...place("b", ["the shore"]), episodePlace: "The Strand" };
+    expect(() => checkLookup([strand, again], [{ id: "dublin-city", svg: "<svg></svg>", view: { width: 1, height: 1 } }])).toThrow(/The Strand/);
+    const off = { ...place("off", ["Away"]), x: 1.4 };
+    expect(() => checkLookup([off], [{ id: "dublin-city", svg: "<svg></svg>", view: { width: 10, height: 10 } }])).toThrow(/outside/);
+    expect(() => checkLookup([place("lost", ["Away"], "missing")], [])).toThrow(/no view/);
+    expect(() => checkLookup([], [{ id: "bare", svg: "<svg></svg>" }])).toThrow(/viewBox/);
+  });
+
+  test("a file that does not parse fails, and an empty book does not", () => {
+    expect(() => parsePlace("x", "no header\n")).toThrow();
+    expect(() => parsePlace("x", "---\nnames:\n  - Here\n---\n\nBody.\n")).toThrow(/drawing/);
+    expect(viewBoxOf("<svg></svg>")).toBeUndefined();
+    expect(() => checkLookup([], [])).not.toThrow();
+  });
+
+  test("the body is the note reader, and a tag stays text", () => {
+    const person = parsePerson("marked", "---\nnames:\n  - Marked\n---\n\nShe is *here*, and <script>alert(1)</script> is not.\n");
+    const body = renderBlocks(person.blocks);
+    expect(body.querySelector("script")).toBeNull();
+    expect(body.querySelector("em")?.textContent).toBe("here");
+    expect(body.textContent).toContain("<script>alert(1)</script>");
+  });
+});
+
+describe("the slip", () => {
+  test("a sitting with no match still renders, and no slip is present", () => {
+    show("#/ulysses/1/1");
+    expect(document.querySelector(".prose")?.textContent?.length).toBeGreaterThan(100);
+    expect(document.querySelector(".slip")).toBeNull();
+  });
+
+  test("the release opens the match beside the note and leaves it open", () => {
+    show(sittingHash("Strasburg terrace"));
+    const target = selectPhrase("Strasburg");
+    press(target);
+    release(target);
+    const slip = document.querySelector(".side .slip");
+    expect(slip).not.toBeNull();
+    expect(document.querySelector(".prose .slip")).toBeNull();
+    expect(slip?.querySelector("h2")?.textContent).toBe("Strasburg terrace");
+    expect(document.activeElement).toBe(slip?.querySelector("h2"));
+    expect(slip?.querySelector("svg")).not.toBeNull();
+    expect(slip?.textContent).toContain("The Strand");
+    expect(slip?.textContent).toContain("does not go");
+    const notesTab = document.querySelector<HTMLButtonElement>("#tab-notes");
+    const lookupTab = document.querySelector<HTMLButtonElement>("#tab-lookup");
+    expect(notesTab?.textContent).toBe("Notes");
+    expect(lookupTab?.textContent).toBe("Strasburg terrace");
+    expect(lookupTab?.getAttribute("aria-selected")).toBe("true");
+    expect(document.querySelector("#panel-notes")?.hasAttribute("hidden")).toBe(true);
+    notesTab?.click();
+    expect(notesTab?.getAttribute("aria-selected")).toBe("true");
+    expect(document.querySelector("#panel-lookup")?.hasAttribute("hidden")).toBe(true);
+    expect(document.querySelector(".notes")).not.toBeNull();
+    lookupTab?.click();
+    expect(document.querySelector("#panel-lookup")?.hasAttribute("hidden")).toBe(false);
+    const heading = document.querySelector("h1");
+    if (!(heading instanceof HTMLElement)) throw new Error("no heading");
+    press(heading);
+    release(heading);
+    expect(document.querySelector(".slip")).not.toBeNull();
+  });
+
+  test("Escape closes the slip and returns focus to the passage", () => {
+    show(sittingHash("aunt Sally"));
+    release(selectPhrase("Sally"));
+    expect(document.querySelector(".slip svg")).toBeNull();
+    expect(document.querySelector(".slip")?.textContent).toContain("Stephen's aunt");
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    expect(document.querySelector(".slip")).toBeNull();
+    expect(document.querySelector(".side-tabs")).toBeNull();
+    expect(document.querySelector(".notes")).not.toBeNull();
+    expect(document.activeElement).toBe(document.querySelector(".prose"));
+  });
+
+  test("John Rogerson opens the quay, and Lime street opens the city board", () => {
+    show(sittingHash("Lime street"));
+    release(selectPhrase("John Rogerson"));
+    const quay = document.querySelector(".slip");
+    expect(quay?.querySelector("h2")?.textContent).toBe("sir John Rogerson's quay");
+    expect(quay?.querySelector("svg")).not.toBeNull();
+    expect(quay?.textContent).toContain("lord mayor");
+    expect(quay?.textContent).not.toContain("The Strand");
+    release(selectPhrase("Lime street"));
+    const street = document.querySelector(".slip");
+    expect(document.querySelectorAll(".slip").length).toBe(1);
+    expect(street?.querySelector("h2")?.textContent).toBe("Lime street");
+    expect(street?.textContent).toContain("Townsend street");
+    expect(street?.textContent).toContain("Westland row");
+  });
+});

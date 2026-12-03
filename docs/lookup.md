@@ -1,12 +1,16 @@
 # Places and people
 
-**Status.** Specified, not built. A selection in the passage still only selects.
-The first place is Strasburg terrace. The first person is Aunt Sally.
+**Status.** A known name, selected in the passage, opens a slip.
+The first place is Strasburg terrace. The first person is Aunt Sally. The bay
+does not hold the walk in Lotus Eaters, so Sir John Rogerson's quay and Lime
+street are places in this same spec, on a second drawing.
 
 Two lookups share one gesture. The reader selects a word in the passage. If
 that word is a place, a map shows where it is. If it is a person, a short entry
-says who they are. The 1922 text is not marked up to make this happen: the
-files in `text/` stay the printing, and the match is a list we write.
+says who they are. The files in `people/` are the characters. The drawings are
+the map. Both are read from the word. The 1922 text is not marked up to make
+this happen: the files in `text/` stay the printing, and the match is a list
+we write.
 
 This is the same rule as a note. The exposition sits beside the passage and
 does not rewrite it. A place and a person sit on the word the reader chose, and
@@ -20,30 +24,43 @@ still turns the page: a slow drag is a selection, as `src/reader/swipe.ts`
 already decides, and this feature uses that drag. It does not add a second
 target over the prose, and it does not underline names in advance.
 
-The selected string is trimmed, and case is ignored. It matches a name when it
-is that name, or when it is a whole word of that name. `Strasburg` matches
-`Strasburg terrace`. `Sally` matches `aunt Sally`. `rich` does not match
-`Richie`, and `burg` does not match `Strasburg`.
+The selected string is trimmed, and case is ignored. A word is a run of
+letters. An apostrophe, straight or curled as in the 1922 text, and a
+possessive *s* after it, are not part of the word. The selection matches a
+name when it is that name, or a whole word of it, or a contiguous run of its
+words. `Strasburg` matches `Strasburg terrace`. `Sally` matches `aunt Sally`.
+`John Rogerson` matches `sir John Rogerson's quay`, and so does `Rogerson`.
+`rich` does not match `Richie`, `burg` does not match `Strasburg`, and
+`John quay` does not match the quay: those two words are not contiguous in
+the name.
 
 A selection longer than the longest name matches nothing. The reader who
 drags out the whole sentence keeps a selection and gets no slip. A selection
-that matches no name does what a selection does today.
+that matches no name does what a selection does today. A selection that two
+entries would claim matches nothing either. Once two streets are listed,
+`street` is that case. It is a miss. It is not the error below.
 
-One string belongs to one entry. A name claimed by two entries is an error, and
-a test fails on it. `Sara` and `Sally` are two names of one person, so both
-open her. They are not two people.
+One listed name belongs to one entry. The same name written twice, in one
+file or across two, ignoring case, is an error, and a test fails on it.
+`Sara` and `Sally` are two names of one person, so both open her. They are
+not two people.
 
 ## The slip
 
-A match opens a slip on the page, under the word, in the passage column. It is
-part of the page: the same paper, the same type, a heading and then the body.
-It is not a second column, and it does not cover the passage. The note, when
-the sitting has one, stays where it is.
+A match opens in the side column, the one that holds the note. Wide screens
+put that column beside the passage. A narrow screen and the printed page put
+it after. The passage is not rewritten, and the slip does not cover it.
 
-The slip has a heading, so a reader who cannot see it lands on the name. Escape
-closes it and returns to the passage. A click on the page outside it closes it.
-A new selection replaces it. Turning the page drops it, because the sitting is
-gone.
+When the sitting has a note, the column gains two tabs: **Notes**, and the
+name. The name tab is selected. **Notes** shows the exposition again and
+leaves the name tab in place. A sitting with no note has no column until a
+match, and then the column is the slip alone.
+
+The heading is the longest listed name the selection matched, so a reader who
+cannot see the slip lands on `Strasburg terrace` from `Strasburg`, and on the
+quay's name from `John Rogerson`. Escape closes the lookup, restores the note
+when there is one, and returns focus to the passage. A new selection replaces
+the name tab. Turning the page drops it, because the sitting is gone.
 
 A place and a person use the same slip. A place shows the map and then the
 prose. A person shows the prose. A place whose drawing does not contain it
@@ -54,26 +71,44 @@ shows the prose alone.
 The map is a drawing of ours, an SVG bundled with the page. It uses the ink
 and the paper of the theme. It does not call a tile server, and it does not
 need a key. The phone reads with no network, and the text is already on the
-device; the map travels the same way.
+device; the map travels the same way. A scanned sheet of 1904 would be
+someone else's map, and it would not take this ink.
 
 There is no geocoder. The letters `Strasburg` are the terrace in Irishtown
 because that is the name we listed. They are not sent out to be resolved, and
 they cannot land on the city that shares them.
 
-Each drawing names its corners as two coordinates, a north-west and a
-south-east. A place is a latitude and a longitude, projected into that frame,
-so a new place inside the frame is a new file and not a new picture. A place
-outside every drawing is still an entry: the slip gives the prose and leaves
-the map out, rather than pin the point on the wrong sheet.
+Each drawing is a board: an SVG with a viewBox, drawn from lines and labels,
+in the ink of the theme. A place names the board and a position on it. `x`
+and `y` are fractions of that box, from the top left. The pin is that
+position. It is chosen so the association reads — the terrace inland of the
+strand, Lime street turning off the quay — and a yard either way does not
+matter. The lines and the pin share the viewBox. A new place on the same
+board is a new file and not a new picture. A place outside its board is still
+an entry: the slip gives the prose and leaves the map out, rather than pin
+the point off the sheet.
 
-The first drawing is the south shore of Dublin Bay, wide enough to hold the
-Tower, Sandymount strand, Irishtown, and the Pigeon House. The selected place
-is the mark. When the episode's place is itself an entry on that drawing, it
-is a second, quieter mark, so the reader can see the two together.
+The mark is the place, not a footprint. Proteus stands on the strand. The
+text says *Here* and does not give a step we can survey, so the strand is
+marked as the strand. The selected place is the mark. When the episode's
+place is itself another entry on that drawing, it is a second, quieter mark,
+labeled with the episode's place, so the reader can see the two together.
 
-The mark is the place, not a footprint. Proteus stands on the strand. The text
-says *Here* and does not give a step we can survey, so the strand is marked as
-the strand.
+### The bay
+
+The bay is the south shore of Dublin Bay, wide enough to hold the Tower,
+Sandymount strand, Irishtown, and the Pigeon House. It is the sheet for
+Proteus. It is the wrong scale for a street: Lime street on that sheet would
+be too small to see. The bay does not hold the quay.
+
+### The city
+
+The city is the south bank Bloom walks in the first sitting of Lotus Eaters,
+and no further: Sir John Rogerson's quay, Lime street running south from it,
+Townsend street, and Westland row. Those four are drawn, so the turn inland
+can be seen. The quay and Lime street are entries. Townsend street and
+Westland row are on the sheet for the sake of that turn; each becomes a file
+when a selection needs it, and the sheet is already large enough.
 
 ### Strasburg terrace
 
@@ -83,7 +118,7 @@ The terrace is the first place.
 | --- | --- |
 | Names | `Strasburg`, `Strasburg terrace` |
 | Where | Irishtown, Dublin, a short terrace off Strand Street |
-| Point | 53.34006 N, 6.22191 W, the terrace as it stands |
+| On the board | inland of the strand |
 | Drawing | the bay |
 
 In this sitting Stephen is on the strand and asks whether he is going to his
@@ -98,6 +133,44 @@ Its names are `Sandymount` and `Sandymount strand`. It is the place the episode
 already calls `The Strand`. One entry may stand for one episode place. Two
 entries standing for `The Strand` are an error.
 
+### Sir John Rogerson's quay
+
+The quay is a place. The man it is named for is not a person in `people/`,
+and he is not in the book. One selection opens one slip: the map, then who
+he was.
+
+| | |
+| --- | --- |
+| Names | `sir John Rogerson's quay` |
+| Where | the south bank of the Liffey, at the corner where Lime street leaves it |
+| On the board | the corner where Lime street leaves the quay |
+| Drawing | the city |
+
+Sir John Rogerson (1648–1724) was a Dublin merchant and lord mayor. In 1713
+the city leased him the strand here so that he would build the quay, and the
+quay carries his name. Bloom walks along it at the opening of Lotus Eaters,
+the funeral still ahead at eleven, and turns away from the quayside through
+Lime street. The pin is the corner he turns. The man is a century and a half
+gone.
+
+`John Rogerson`, `Rogerson`, and the whole name open this slip. A person file
+for him would claim the same words, and the test would fail.
+
+### Lime street
+
+| | |
+| --- | --- |
+| Names | `Lime street` |
+| Where | a short street south off the quay, toward Townsend street |
+| On the board | on Lime street, inland of that corner |
+| Drawing | the city |
+
+Bloom walks through it from the morning noises of the quayside, by Brady's
+cottages, and afterwards crosses Townsend street on the way to Westland row.
+The street was already that turn in 1904. The pin is the street at the quay.
+The line drawn south from it is the street, so the mark and the quay's mark
+can be told apart, and the way inland can be seen.
+
 ## People
 
 A person is one markdown file, written by hand and committed, the way a note
@@ -110,6 +183,12 @@ behind them is a fact, who that was. A date, a street, and a relation may be
 stated. Another book's sentences may not be copied: not Gilbert, not a
 commentator's note, not an index entry. `npm run doc` does not write these
 files.
+
+These files are the characters. The page does not open them as a list. A
+character is read by selecting the name.
+
+A name the text uses as a place stays a place. The quay's prose says who
+Rogerson was. He has no file here.
 
 ### Aunt Sally
 
@@ -135,8 +214,11 @@ so the same file serves every time the name is selected.
 ```
 places/strasburg-terrace.md
 places/sandymount-strand.md
+places/sir-john-rogersons-quay.md
+places/lime-street.md
 people/sara-goulding.md
 assets/dublin-bay.svg
+assets/dublin-city.svg
 ```
 
 Places and people live beside `notes/` and `text/`, one file each, bundled at
@@ -150,15 +232,15 @@ A place file:
 names:
   - Strasburg
   - Strasburg terrace
-lat: 53.34006
-lng: -6.22191
 drawing: dublin-bay
+x: 0.46
+y: 0.68
 ---
 
 A short terrace in Irishtown, off Strand Street. ...
 ```
 
-`names`, `lat`, `lng`, and `drawing` are the header. A place that stands for
+`names`, `drawing`, `x`, and `y` are the header. A place that stands for
 an episode's place adds one field, `episodePlace: The Strand`. The body is the
 prose of the slip, after the map.
 
@@ -178,20 +260,20 @@ Sara Goulding, Stephen's aunt. ...
 
 `names` is the only header field a person needs. The body is the slip.
 
-The drawing records its frame next to the SVG, in the same commit: the two
-corners, in coordinates, that the projection uses. A pin is computed from
-those corners and the place. It is not positioned by hand in the file.
+The drawing's viewBox is the board, recorded in the SVG. A pin is the place's
+fraction of that box.
 
-## What the page does once this is built
+## What the page does
 
 The passage is rendered as it is now. On selection end, the selected string is
-tested against the names. A miss leaves the selection. A hit opens the slip
-under the word and moves focus to its heading.
+tested against the names. A miss leaves the selection. A hit opens the name
+tab in the side column and moves focus to its heading.
 
-The map is the bay drawing with the projected pin. While the episode's place
-has an entry on that drawing, that pin is drawn too, quieter, and labeled with
-the episode's place. Proteus therefore shows the terrace and the strand on the
-one sheet.
+On the bay, Proteus shows the terrace and the strand on the one sheet. The
+strand's pin is the quieter one, labeled with the episode's place. In the
+first sitting of Lotus Eaters, `John Rogerson` opens the quay on the city
+sheet, and the prose says who he was. `Lime street` opens that street on the
+same sheet, with the quay, Townsend street, and Westland row drawn around it.
 
 No new route. The slip is not a page, and the hash does not change. The last
 place and the theme stay the only things the page writes.
@@ -202,22 +284,32 @@ place and the theme stay the only things the page writes.
   not, and a string that is only the city in France matches nothing, because
   that city is not an entry.
 - `Sally`, `Sara`, `Aunt Sara`, and `aunt Sally` match one person.
+- `John Rogerson` and `Rogerson` match the quay, and no person. `John quay`
+  matches nothing.
+- `Lime` and `Lime street` match Lime street.
 - A selection longer than the longest name matches nothing.
+- A selection that two entries would claim matches nothing.
 - A name listed twice, in one file or across two, fails.
 - Two places with `episodePlace: The Strand` fail.
-- A place without a point, or with a point outside every drawing it names,
-  fails. A drawing without its two corners fails.
-- The terrace's point falls inside the bay frame, and the projected pin falls
-  inside the drawing's view.
+- A place without a position, or with a position outside its board, fails. A
+  drawing without a viewBox fails.
+- The terrace's position falls inside the bay board, and its pin falls inside
+  that view. Lime street's position falls inside the city board, and its pin
+  falls inside that view.
 - The body parses with the note reader, and text is never treated as HTML.
 - A `.md` file in `places/` or `people/` that does not parse fails. An empty
   folder is not an error: a book with no places yet still reads.
 - A sitting with no match still renders, and no slip is present.
+- The release that opens a match leaves it open, in the side column, on a tab
+  beside Notes. Notes shows the exposition again. Escape closes the lookup
+  and returns focus to the passage.
 
 ## Not this
 
 The text is not linked. The note is not a map. The map is not a walk we invent
 for him: the strand is the episode's place, the terrace is the house, and the
-prose says he does not go. Paris, the Tower, and Eccles street wait until a
-selection needs them. Each one is a file, and a drawing only when the bay no
-longer holds it.
+prose says he does not go. The map is not a scan of a 1904 sheet, and the
+characters are not a page of their own. Paris and Eccles street wait until a
+selection needs them. The Tower waits as a file; the bay already holds that
+ground. Each one is a file, and a new drawing only when none of the sheets
+holds the point.

@@ -5,6 +5,7 @@ import { episodeCount, findEpisode, sittingCount, type Work, type WorkEpisode } 
 import { clampSitting, neighbor, resolve } from "./navigation";
 import { applyTheme, effectiveTheme, readTheme, writeTheme } from "./theme";
 import { faviconHref, paperColor, readerMark, themeIcon, workMark } from "./mark";
+import { bindLookup } from "./lookup-view";
 import { renderNotes } from "./note-view";
 import { startShell, syncShell } from "./native";
 import { bindFlicks } from "./swipe";
@@ -235,27 +236,25 @@ function renderSitting(work: Work, episode: WorkEpisode, sittingNumber: number):
   const sitting = episode.sittings[position - 1];
   writePlace({ workId: work.id, episode: episode.number, sitting: position });
 
-  // A note is the exposition of this sitting. Wide screens put it beside the
-  // passage; a narrow screen and the printed page put it after. A sitting
-  // with no note is the passage alone: no empty column, no placeholder.
-  const notes = sitting.note ? renderNotes(sitting.note) : null;
-  if (notes) {
-    const reading = el("div", { className: "reading" });
-    const passage = el("div", { className: "passage" });
-    if (sitting.sectionTitle) passage.append(el("p", { className: "section-label", text: sitting.sectionTitle }));
-    passage.append(prose(sitting.text, sitting.note?.beats ?? []));
-    if (position === count && episode.colophon) {
-      passage.append(el("p", { className: "colophon", text: episode.colophon }));
-    }
-    reading.append(passage, notes);
-    page.append(reading);
-  } else {
-    if (sitting.sectionTitle) page.append(el("p", { className: "section-label", text: sitting.sectionTitle }));
-    page.append(prose(sitting.text));
-    if (position === count && episode.colophon) {
-      page.append(el("p", { className: "colophon", text: episode.colophon }));
-    }
+  // A note is the exposition of this sitting. Wide screens put the side column
+  // beside the passage; a narrow screen and the printed page put it after. A
+  // sitting with no note has no column until a name is selected.
+  const reading = el("div", { className: "reading" });
+  const passage = el("div", { className: "passage" });
+  if (sitting.sectionTitle) passage.append(el("p", { className: "section-label", text: sitting.sectionTitle }));
+  const block = prose(sitting.text, sitting.note?.beats ?? []);
+  block.dataset.place = episode.place;
+  passage.append(block);
+  if (position === count && episode.colophon) {
+    passage.append(el("p", { className: "colophon", text: episode.colophon }));
   }
+  reading.append(passage);
+  if (sitting.note) {
+    const side = el("div", { className: "side" });
+    side.append(renderNotes(sitting.note));
+    reading.append(side);
+  }
+  page.append(reading);
 
   const nav = el("nav", { className: "nav" });
   nav.setAttribute("aria-label", "Sitting");
@@ -337,7 +336,9 @@ function current(): Route {
 /** True when the key press belongs to a text field rather than to the reader. */
 function typing(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
-  return target.isContentEditable || target.closest("input, textarea, select") !== null;
+  return target.isContentEditable
+    || target.getAttribute("role") === "tab"
+    || target.closest("input, textarea, select") !== null;
 }
 
 /**
@@ -374,5 +375,6 @@ export function start(): void {
     if (turn(step)) event.preventDefault();
   });
   bindFlicks(document, turn);
+  bindLookup();
   render(current());
 }

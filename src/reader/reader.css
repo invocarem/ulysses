@@ -325,8 +325,12 @@ h2 {
   margin-top: 0;
 }
 
-.notes {
+.side {
   margin-top: 2.25rem;
+}
+
+.notes {
+  margin-top: 0;
 }
 
 .notes h2 {
@@ -424,6 +428,67 @@ h2 {
   font-size: 0.92em;
 }
 
+/* The tab row appears when a name is selected. Notes stays; the match is the
+   other tab. The "Notes" label would repeat the tab. */
+.side-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0 0 0.85rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.side-tabs button {
+  margin: 0;
+  padding: 0 0 0.2rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.side-tabs button[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: currentColor;
+}
+
+.side:has(.side-tabs) .notes-label {
+  display: none;
+}
+
+/* A place or a person, in the side column. Same paper, same type as the note. */
+.slip h2 {
+  font-size: 1.35rem;
+  margin: 0.35rem 0 0.75rem;
+}
+
+.slip-map {
+  margin: 0 0 1rem;
+}
+
+.slip-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ink);
+}
+
+.slip-map text {
+  font-family: var(--sans);
+  fill: currentColor;
+}
+
+.slip-map .map-quiet {
+  opacity: 0.55;
+}
+
 .colophon {
   margin-top: 3rem;
   text-align: center;
@@ -468,22 +533,22 @@ h2 {
 /* 40rem of passage, a 3rem gap, and 30rem of note. Below this the page is one
    column and keeps the passage's measure; the note follows it. */
 @media (min-width: 76rem) {
-  .page:has(.notes) {
+  .page:has(.side) {
     max-width: calc(40rem + 3rem + 30rem + 2 * var(--page-pad));
   }
 
-  .reading {
+  .reading:has(.side) {
     display: grid;
     grid-template-columns: 40rem 30rem;
     column-gap: 3rem;
     align-items: start;
   }
 
-  .page:has(.notes) .nav {
+  .page:has(.side) .nav {
     max-width: 40rem;
   }
 
-  .notes { margin-top: 0; }
+  .side { margin-top: 0; }
 }
 
 @media print {
@@ -497,9 +562,9 @@ h2 {
   }
 
   .page,
-  .page:has(.notes) { max-width: none; padding: 0; }
+  .page:has(.side) { max-width: none; padding: 0; }
   .reading { display: block; }
-  .notes { margin-top: 1.5rem; }
+  .side { margin-top: 1.5rem; }
   .nav,
   .theme-toggle { display: none; }
   .prose p { font-size: 11pt; }

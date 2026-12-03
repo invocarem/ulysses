@@ -60,6 +60,15 @@ function beatOf(children: Inline[], beats?: string[]): number | undefined {
   return undefined;
 }
 
+/** The body of a note, a place, or a person. Every string is inserted as text. */
+export function renderBlocks(blocks: Block[]): HTMLElement {
+  const body = document.createElement("div");
+  for (const block of blocks) {
+    body.append(block.type === "paragraph" ? renderParagraph(block.children) : renderBlock(block));
+  }
+  return body;
+}
+
 function renderBlock(block: Block): HTMLElement {
   if (block.type === "paragraph") return renderParagraph(block.children);
   if (block.type === "list") return renderList(block.ordered, block.items);

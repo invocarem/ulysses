@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250">
+  <text x="24" y="28" font-size="12" fill="currentColor">the Liffey</text>
+  <line x1="24" y1="44" x2="336" y2="44" stroke="currentColor" stroke-width="1"/>
+  <text x="24" y="64" font-size="12" fill="currentColor">the quay</text>
+  <line x1="24" y1="70" x2="336" y2="70" stroke="currentColor" stroke-width="1.75"/>
+  <line x1="187.2" y1="70" x2="187.2" y2="155" stroke="currentColor" stroke-width="1.75"/>
+  <text x="200" y="112" font-size="12" fill="currentColor">Lime street</text>
+  <line x1="24" y1="155" x2="336" y2="155" stroke="currentColor" stroke-width="1.5"/>
+  <text x="24" y="174" font-size="12" fill="currentColor">Townsend street</text>
+  <line x1="187.2" y1="155" x2="96" y2="214" stroke="currentColor" stroke-width="1.5"/>
+  <text x="24" y="232" font-size="12" fill="currentColor">Westland row</text>
+</svg>
