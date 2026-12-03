@@ -27,12 +27,18 @@ describe("openEpisode", () => {
     }
   });
 
-  test("Penelope is eight sittings and ends Yes", () => {
+  test("Penelope is twenty-eight sittings, cut at turns, and ends Yes", () => {
     const penelope = episodes.find((episode) => episode.number === 18);
     if (!penelope) throw new Error("No episode 18");
     const opened = openEpisode(penelope, source(18));
-    expect(opened.sittings).toHaveLength(8);
-    expect(opened.sittings[7].text.endsWith("Yes.")).toBe(true);
+    expect(opened.sittings).toHaveLength(28);
+    expect(opened.sittings.map((sitting) => countWords(sitting.text))).toEqual([
+      935, 901, 917, 986, 882, 816, 862, 924, 920, 929, 854, 849, 469, 700, 778, 857, 875, 873, 877,
+      981, 832, 810, 788, 779, 933, 943, 920, 882,
+    ]);
+    // The first sitting opens the sentence; the second opens at a turn.
+    expect(opened.sittings[1].text.startsWith("O no thank you")).toBe(true);
+    expect(opened.sittings[27].text.endsWith("Yes.")).toBe(true);
     expect(opened.colophon).toBe("Trieste-Zurich-Paris,\n1914-1921.");
     expect(opened.sittings.some((sitting) => sitting.text.includes("Trieste-Zurich-Paris"))).toBe(false);
   });

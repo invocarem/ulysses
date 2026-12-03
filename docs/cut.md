@@ -6,11 +6,12 @@ sitting counts are what the ingest makes of them. The rules are in `PLAN.md`.
 
 A section is cut as a whole. It stays one sitting while it fits its target;
 a longer one is divided equally at paragraph breaks, and a section that names
-its later sittings is cut there instead. A section with `words: 0` is one
-sitting however long it runs. Ithaca opens each sitting on a question, and the
-answer stays with it.
+its later sittings is cut there instead. A break begins a paragraph unless the
+section sets `midSentence`, and then a later sitting may begin mid-sentence, at
+a turn of thought. A section with `words: 0` is one sitting however long it
+runs. Ithaca opens each sitting on a question, and the answer stays with it.
 
-18 episodes, 94 sections, 306 sittings.
+18 episodes, 94 sections, 326 sittings.
 
 ## I · The Telemachia
 
@@ -182,6 +183,8 @@ The return, the kitchen, their talk, the garden, the house after Stephen leaves,
 
 *∞ · The Bed · Monologue (female)*
 
-Penelope has 8 sections and 8 sittings, one each.
+Penelope has 8 sections and 28 sittings.
 
-Eight sentences, eight paragraphs in the 1922 text, and almost no punctuation. A full stop ends the fourth and the eighth only, so the paragraph break is the sentence. The dateline after the eighth is not a sentence. The schema's hour is infinity. One sentence is one sitting, and the pass counts eight. A sentence too long for a phone is a window inside that sitting, cut by hand at a turn of thought. A slice does not begin mid-sentence.
+4 sittings go to Sentence I, 5 to Sentence II, 3 to Sentence IV, 3 to Sentence V, 4 to Sentence VI, 4 to Sentence VII, and 4 to Sentence VIII; the remaining section is one sitting.
+
+Eight sentences, eight paragraphs in the 1922 text, and almost no punctuation. A full stop ends the fourth and the eighth only, so the paragraph break is the sentence. The dateline after the eighth is not a sentence. The schema's hour is infinity. The sentence is the section, and the table of breaks is the cut: a sitting begins at a turn of thought (yes, no, O, besides, suppose, Mulveys) and a later one begins mid-sentence, because a sentence has no paragraph break to fall on. The first sitting of a sentence opens the sentence. Sentence III fits and stays one sitting.

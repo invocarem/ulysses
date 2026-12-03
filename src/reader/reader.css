@@ -300,6 +300,25 @@ h2 {
   margin: 2.5rem 0;
 }
 
+/* A beat is a phrase the note names: marked in the passage and numbered to
+   match the note paragraph that opens with it. The mark is a reading aid; the
+   words are untouched. */
+.beat {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.beat .beat-number {
+  font-family: var(--sans);
+  font-size: 0.6em;
+  line-height: 0;
+  vertical-align: super;
+  color: var(--muted);
+  margin-right: 0.12em;
+  text-decoration: none;
+}
+
 /* The note is the exposition of the sitting. It is part of the page: open,
    not a panel, and absent entirely when the sitting has no note. */
 .reading .section-label {
@@ -325,6 +344,21 @@ h2 {
 
 .notes p {
   margin: 0 0 1rem;
+}
+
+.notes .note-span {
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: -0.15rem 0 1.1rem;
+}
+
+.notes .beat-number {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  vertical-align: baseline;
+  color: var(--muted);
+  margin-right: 0.4em;
 }
 
 .notes .notes-label {

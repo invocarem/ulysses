@@ -24,19 +24,44 @@ function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
-function prose(text: string): HTMLElement {
+/**
+ * The passage. A beat is an exact phrase the note names: it is marked in the
+ * passage and numbered, and the note paragraph that opens with it carries the
+ * same number. A beat that is not in the passage is left unmarked.
+ */
+function prose(text: string, beats: string[] = []): HTMLElement {
   const block = el("div", { className: "prose" });
+  let beat = 0;
   for (const paragraph of text.split(/\n[ \t]*\n/)) {
     const p = el("p");
     if (paragraph.trim() === "∎") p.className = "point";
-    const lines = paragraph.split("\n");
-    lines.forEach((line, index) => {
-      if (index > 0) p.append(document.createElement("br"));
-      p.append(document.createTextNode(line));
-    });
+    let cursor = 0;
+    while (beat < beats.length) {
+      const at = paragraph.indexOf(beats[beat], cursor);
+      if (at === -1) break;
+      appendLines(p, paragraph.slice(cursor, at));
+      const mark = el("span", { className: "beat" });
+      mark.setAttribute("data-beat", String(beat + 1));
+      const number = el("span", { className: "beat-number", text: String(beat + 1) });
+      number.setAttribute("aria-hidden", "true");
+      mark.append(number);
+      appendLines(mark, beats[beat]);
+      p.append(mark);
+      cursor = at + beats[beat].length;
+      beat += 1;
+    }
+    appendLines(p, paragraph.slice(cursor));
     block.append(p);
   }
   return block;
+}
+
+/** Text with a line break kept: a line break inside a paragraph is verse or a prefix. */
+function appendLines(parent: HTMLElement, text: string): void {
+  text.split("\n").forEach((line, index) => {
+    if (index > 0) parent.append(document.createElement("br"));
+    parent.append(document.createTextNode(line));
+  });
 }
 
 /**
@@ -218,7 +243,7 @@ function renderSitting(work: Work, episode: WorkEpisode, sittingNumber: number):
     const reading = el("div", { className: "reading" });
     const passage = el("div", { className: "passage" });
     if (sitting.sectionTitle) passage.append(el("p", { className: "section-label", text: sitting.sectionTitle }));
-    passage.append(prose(sitting.text));
+    passage.append(prose(sitting.text, sitting.note?.beats ?? []));
     if (position === count && episode.colophon) {
       passage.append(el("p", { className: "colophon", text: episode.colophon }));
     }

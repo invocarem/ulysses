@@ -19,8 +19,45 @@ export function renderNotes(note: Note): HTMLElement {
     aside.append(title);
   }
 
-  for (const block of note.blocks) aside.append(renderBlock(block));
+  if (note.span) {
+    const span = document.createElement("p");
+    span.className = "note-span";
+    span.textContent = note.span;
+    aside.append(span);
+  }
+
+  for (const block of note.blocks) {
+    if (block.type === "paragraph") {
+      aside.append(renderParagraph(block.children, beatOf(block.children, note.beats)));
+    } else {
+      aside.append(renderBlock(block));
+    }
+  }
   return aside;
+}
+
+/** The plain words of a paragraph, for matching it to a beat. */
+function plainText(children: Inline[]): string {
+  return children
+    .map((node) => {
+      if (node.type === "text" || node.type === "code") return node.text;
+      return plainText(node.children);
+    })
+    .join("");
+}
+
+/**
+ * The number of the beat a paragraph opens with, if any. A beat is the exact
+ * phrase from the sitting, and the note paragraph that reads it begins with
+ * those words; case does not matter.
+ */
+function beatOf(children: Inline[], beats?: string[]): number | undefined {
+  if (!beats?.length) return undefined;
+  const text = plainText(children).trim().toLowerCase();
+  for (let i = 0; i < beats.length; i += 1) {
+    if (text.startsWith(beats[i].toLowerCase())) return i + 1;
+  }
+  return undefined;
 }
 
 function renderBlock(block: Block): HTMLElement {
@@ -29,8 +66,15 @@ function renderBlock(block: Block): HTMLElement {
   return renderTable(block.align, block.header, block.rows);
 }
 
-function renderParagraph(children: Inline[]): HTMLParagraphElement {
+function renderParagraph(children: Inline[], beat?: number): HTMLParagraphElement {
   const p = document.createElement("p");
+  if (beat !== undefined) {
+    const number = document.createElement("span");
+    number.className = "beat-number";
+    number.textContent = String(beat);
+    number.setAttribute("aria-hidden", "true");
+    p.append(number, document.createTextNode(" "));
+  }
   appendInlines(p, children);
   return p;
 }

@@ -1,9 +1,11 @@
 ---
-title: Sentence III
+title: Sentence III, one sitting
+span: From "yes I think he made them a bit firmer" to "two Sunday three O Lord I cant wait till Monday."
+beats: ["yes I think he made them a bit firmer", "theres the mark of his teeth still"]
 ---
 
-**Yes, she thinks he made them a bit firmer, sucking them like that so long he
-made her thirsty.** Titties, he calls them. She had to laugh. This one anyhow,
+**Yes I think he made them a bit firmer, sucking them like that so long he
+made me thirsty.** Titties, he calls them. She had to laugh. This one anyhow,
 stiff the nipple gets for the least thing. She'll get him to keep that up, and
 she'll take those eggs beaten up with marsala, fatten them out for him. Two the
 same, in case of twins. They're supposed to represent beauty, placed up there
@@ -31,7 +33,7 @@ hoses in it, and he came out with some jawbreakers about the incarnation. He
 never can explain a thing simply. Then he goes and burns the bottom out of the
 pan, all for his kidney, the page giving the meat a capital.
 
-There's the mark of his teeth still, where he tried to bite the nipple. She had
+Theres the mark of his teeth still, where he tried to bite the nipple. She had
 to scream out. A great breast of milk with Milly, enough for two. He said she
 could have got a pound a week as a wet nurse. That delicate looking student that
 stopped in number 28 with the Citrons, Penrose, nearly caught her washing

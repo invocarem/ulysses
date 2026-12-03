@@ -111,7 +111,7 @@ describe("episodes", () => {
     expect(episode(7).technique).toBe("Enthymemic");
   });
 
-  test("Penelope is eight sentences, one sitting each", () => {
+  test("Penelope is eight sentences, each cut at a turn", () => {
     const penelope = episode(18);
     expect(penelope.hour).toBe("∞");
     expect(penelope.sections).toHaveLength(8);
@@ -125,7 +125,42 @@ describe("episodes", () => {
       "VII",
       "VIII",
     ]);
-    expect(penelope.sections.every((s) => s.words === 0)).toBe(true);
+    for (const section of penelope.sections) {
+      expect(section.words, section.id).toBe(1000);
+      if (section.id === "penelope-III") {
+        expect(section.breaks, section.id).toBeUndefined();
+        expect(section.midSentence, section.id).toBeUndefined();
+        continue;
+      }
+      expect(section.midSentence, section.id).toBe(true);
+      expect(section.breaks?.length, section.id).toBeGreaterThan(0);
+    }
+  });
+
+  test("Penelope's eight sentences make twenty-eight sittings, each at a named turn", () => {
+    const penelope = episode(18);
+    const text = readFileSync(join(textDir, "18-penelope.txt"), "utf8");
+    const sentences = text
+      .trim()
+      .split(/\n[ \t]*\n/)
+      .map((paragraph) => paragraph.trim())
+      .filter(Boolean)
+      .slice(0, 8);
+    const sittings = sentences.flatMap((sentence, index) =>
+      sliceSection(sentence, penelope.sections[index]),
+    );
+
+    expect(sittings).toHaveLength(28);
+    expect(sittings.every((slice) => countWords(slice) <= 1000)).toBe(true);
+    expect(sittings.join(" ")).toBe(sentences.join(" "));
+
+    // Each later sitting opens on its break, so it begins mid-sentence.
+    penelope.sections.forEach((section, index) => {
+      const own = sliceSection(sentences[index], section);
+      (section.breaks ?? []).forEach((opening, k) => {
+        expect(own[k + 1].startsWith(opening), opening).toBe(true);
+      });
+    });
   });
 
   test("Wandering Rocks is nineteen scenes, one sitting each", () => {
@@ -243,7 +278,9 @@ describe("anchors", () => {
         for (const opening of section.breaks ?? []) {
           const breakAt = text.indexOf(opening, from);
           expect(breakAt, `${section.id} ${opening}`).toBeGreaterThanOrEqual(0);
-          expect(text.slice(breakAt - 2, breakAt), section.id).toBe("\n\n");
+          const paragraph = breakAt > 0 && text.slice(breakAt - 2, breakAt) === "\n\n";
+          const word = breakAt > 0 && /\s/.test(text[breakAt - 1]);
+          expect(paragraph || (section.midSentence === true && word), section.id).toBe(true);
           from = breakAt + opening.length;
         }
       });
@@ -322,6 +359,41 @@ describe("cutParagraphs", () => {
   test("a sentence with no internal stop stays one slice", () => {
     const text = Array.from({ length: 2000 }, () => "yes").join(" ");
     expect(cutParagraphs(text, 900)).toEqual([text]);
+  });
+
+  test("a mid-sentence break cuts inside a paragraph", () => {
+    const text = "one two three four five six seven eight";
+    expect(
+      sliceSection(text, {
+        id: "x",
+        n: "",
+        title: "",
+        words: 1000,
+        midSentence: true,
+        breaks: ["five six"],
+      }),
+    ).toEqual(["one two three four", "five six seven eight"]);
+  });
+
+  test("a break inside a paragraph needs midSentence", () => {
+    const text = "one two three four five six seven eight";
+    expect(() =>
+      sliceSection(text, { id: "x", n: "", title: "", words: 1000, breaks: ["five six"] }),
+    ).toThrow();
+  });
+
+  test("a mid-sentence break must start a word", () => {
+    const text = "one two three four five six seven eight";
+    expect(() =>
+      sliceSection(text, {
+        id: "x",
+        n: "",
+        title: "",
+        words: 1000,
+        midSentence: true,
+        breaks: ["ive six"],
+      }),
+    ).toThrow();
   });
 
   test("keeps a line break inside a sentence", () => {

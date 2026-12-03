@@ -528,15 +528,72 @@ export const episodes: Episode[] = [
     place: "The Bed",
     technique: "Monologue (female)",
     sections: [
-      part("penelope", "I", "Sentence I", 0, { anchor: "Yes because he never did a thing like" }),
-      part("penelope", "II", "Sentence II", 0, { anchor: "theyre all so different Boylan talking about the" }),
-      part("penelope", "III", "Sentence III", 0, { anchor: "yes I think he made them a bit" }),
-      part("penelope", "IV", "Sentence IV", 0, { anchor: "frseeeeeeeefronnnng train somewhere whistling" }),
-      part("penelope", "V", "Sentence V", 0, { anchor: "Mulveys was the first when I was in" }),
-      part("penelope", "VI", "Sentence VI", 0, { anchor: "that was a relief wherever you be let" }),
-      part("penelope", "VII", "Sentence VII", 0, { anchor: "who knows is there anything the matter with" }),
-      part("penelope", "VIII", "Sentence VIII", 0, { anchor: "no thats no way for him has he" }),
+      part("penelope", "I", "Sentence I", 1000, {
+        anchor: "Yes because he never did a thing like",
+        midSentence: true,
+        breaks: [
+          "O no thank you not in my house",
+          "no danger with a priest if youre married",
+          "yes because he must have come 3 or 4 times",
+        ],
+      }),
+      part("penelope", "II", "Sentence II", 1000, {
+        anchor: "theyre all so different Boylan talking about the",
+        midSentence: true,
+        breaks: [
+          "yes till I took off my glove slowly watching him",
+          "besides something always happens with him",
+          "besides scrooching down on me like that",
+          "no Im what am I at all Ill be 33",
+        ],
+      }),
+      part("penelope", "III", "Sentence III", 1000, {
+        anchor: "yes I think he made them a bit",
+      }),
+      part("penelope", "IV", "Sentence IV", 1000, {
+        anchor: "frseeeeeeeefronnnng train somewhere whistling",
+        midSentence: true,
+        breaks: [
+          "Mulveys photo in it so as he see",
+          "no visitors or post ever except his cheques",
+        ],
+      }),
+      part("penelope", "V", "Sentence V", 1000, {
+        anchor: "Mulveys was the first when I was in",
+        midSentence: true,
+        breaks: [
+          "yes the sea and the sky you could do what you liked",
+          "Lord knows after the lovely one she had Lunita Laredo",
+        ],
+      }),
+      part("penelope", "VI", "Sentence VI", 1000, {
+        anchor: "that was a relief wherever you be let",
+        midSentence: true,
+        breaks: [
+          "no love lost between us thats 1 consolation",
+          "Milly come out please shes in great demand",
+          "well of course shes old she cant help it",
+        ],
+      }),
+      part("penelope", "VII", "Sentence VII", 1000, {
+        anchor: "who knows is there anything the matter with",
+        midSentence: true,
+        breaks: [
+          "suppose he used to sleep at the foot of the bed",
+          "no use of course and thats the way his money goes",
+          "no chicken nor a stranger either besides my face",
+        ],
+      }),
+      part("penelope", "VIII", "Sentence VIII", 1000, {
+        anchor: "no thats no way for him has he",
+        midSentence: true,
+        breaks: [
+          "Lord knows what he does that I dont know",
+          "sure Im not going to take in lodgers off the street",
+          "no no Fridays an unlucky day first I want",
+        ],
+      }),
     ],
-    note: "Eight sentences, eight paragraphs in the 1922 text, and almost no punctuation. A full stop ends the fourth and the eighth only, so the paragraph break is the sentence. The dateline after the eighth is not a sentence. The schema's hour is infinity. One sentence is one sitting, and the pass counts eight. A sentence too long for a phone is a window inside that sitting, cut by hand at a turn of thought. A slice does not begin mid-sentence.",
+    note: "Eight sentences, eight paragraphs in the 1922 text, and almost no punctuation. A full stop ends the fourth and the eighth only, so the paragraph break is the sentence. The dateline after the eighth is not a sentence. The schema's hour is infinity. The sentence is the section, and the table of breaks is the cut: a sitting begins at a turn of thought (yes, no, O, besides, suppose, Mulveys) and a later one begins mid-sentence, because a sentence has no paragraph break to fall on. The first sitting of a sentence opens the sentence. Sentence III fits and stays one sitting.",
   },
 ];

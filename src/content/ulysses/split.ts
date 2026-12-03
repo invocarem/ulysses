@@ -23,8 +23,11 @@
  *
  * Penelope is the exception the other way. In the 1922 text the eight
  * sentences are eight paragraphs, and a full stop ends only the fourth
- * and the eighth, so a sentence run cannot see them. `words: 0` keeps
- * each of those paragraphs whole.
+ * and the eighth, so a sentence run cannot see them. There is no
+ * paragraph break inside a sentence to fall on either, so the section
+ * names its later sittings in `breaks` and sets `midSentence`: a sitting
+ * begins at a turn of thought, mid-sentence, and the table in
+ * `episodes.ts` is the cut.
  */
 
 import type { SectionPlan } from "./types";
@@ -290,10 +293,12 @@ function questionParagraphs(paragraphs: string[]): string[] {
 }
 
 /**
- * Sittings at named paragraph openings. The first sitting is the start of
- * the section; each break opens the next.
+ * Sittings at named openings. The first sitting is the start of the section;
+ * each break opens the next. A break begins a paragraph, except where the
+ * section sets `midSentence`: then it may open inside a paragraph, at a word
+ * boundary, and the sitting begins mid-sentence.
  */
-function cutAtBreaks(text: string, breaks: string[]): string[] {
+function cutAtBreaks(text: string, breaks: string[], midSentence = false): string[] {
   const source = text.trim();
   if (!source) return [];
 
@@ -301,8 +306,10 @@ function cutAtBreaks(text: string, breaks: string[]): string[] {
   let from = 0;
   for (const opening of breaks) {
     const at = source.indexOf(opening, from);
-    if (at <= 0 || source.slice(at - 2, at) !== "\n\n") {
-      throw new Error(`Sitting break is not a later paragraph: ${opening}`);
+    const paragraph = at > 0 && source.slice(at - 2, at) === "\n\n";
+    const word = at > 0 && /\s/.test(source[at - 1]);
+    if (!paragraph && !(midSentence && word)) {
+      throw new Error(`Sitting break is not a later opening: ${opening}`);
     }
     starts.push(at);
     from = at + opening.length;
@@ -318,12 +325,12 @@ function cutAtBreaks(text: string, breaks: string[]): string[] {
 }
 
 /**
- * One section's text as slices. `breaks` names the sittings. `words: 0`
- * keeps the section whole: a Penelope sentence is one sitting however long
- * it runs. Otherwise the section is divided equally at paragraph breaks.
+ * One section's text as slices. `breaks` names the sittings; a section with
+ * `midSentence` may break inside a paragraph. `words: 0` keeps the section
+ * whole. Otherwise the section is divided equally at paragraph breaks.
  */
 export function sliceSection(text: string, plan: SectionPlan): string[] {
-  if (plan.breaks?.length) return cutAtBreaks(text, plan.breaks);
+  if (plan.breaks?.length) return cutAtBreaks(text, plan.breaks, plan.midSentence === true);
   if (plan.words <= 0) {
     const whole = text.trim();
     return whole ? [whole] : [];

@@ -19,7 +19,7 @@ divided equally at paragraph breaks. A section of 1,187 words becomes about 600 
 paragraph is kept whole up to twice the target, so it can push a sitting past it.
 Where that even cut falls in the wrong place, the section names its later
 sittings, and the equal cut is not used. Calypso does this: four sections, and
-the sittings begin at the turns.
+the sittings begin at the turns. Penelope does it too, inside the sentence.
 
 Three sections are deliberate exceptions, and each is a decision, not an accident:
 
@@ -27,7 +27,7 @@ Three sections are deliberate exceptions, and each is a decision, not an acciden
 | --- | --- | --- |
 | Wandering Rocks | the nineteen scenes | one vignette, kept whole |
 | Circe | five movements | ~1,200 words, cut at the movement |
-| Penelope | eight sentences | one sentence, however long |
+| Penelope | eight sentences | ~1,000 words, cut at a named turn |
 
 A pass counts slices, so the number of sittings is known only once the text is in.
 Eighteen episodes at two pages a sitting is a few hundred sittings: a year of one a
@@ -47,7 +47,8 @@ or the text. Three of them have a shape of their own:
   prose styles. The month is the section. The later months name the turns of style,
   so a sitting does not mix two voices. The number of styles is not nine.
 - **Penelope (18)** is eight sentences, the first eight paragraphs of the file, one
-  of them the longest in the book. One sentence is one sitting.
+  of them the longest in the book. The sentence is the section, and a sitting is
+  about a thousand words cut at a named turn of thought inside it.
 
 Five chapters keep a rhythm inside those sections:
 
@@ -82,10 +83,13 @@ eighth ("Yes."). The other six end on the paragraph break. A sentence cutter can
 see them. The dateline, "Trieste-Zurich-Paris, 1914-1921.", is a ninth paragraph and
 not a sentence.
 
-One sentence is one sitting (`words: 0`). The pass counts eight. A sentence that is too
-long for a phone is a window inside that sitting, cut later by hand at a turn of
-thought. A slice does not begin mid-sentence. Raising `words` does not split these
-sections: take the paragraph whole.
+The sentence is the section. A sitting is about a thousand words, and the cut is a
+table of turns in `episodes.ts`: the words that open a new thought, "O no thank you
+not in my house", "no danger with a priest", "besides scrooching down on me". The
+first sitting of a sentence opens the sentence; a later sitting begins mid-sentence,
+at its turn, and the section sets `midSentence` so the ingest allows it. A sentence
+has no paragraph break, so a turn is the only cut there is. Sentence III is 929
+words and stays one sitting. The pass counts twenty-eight.
 
 ## Anchors
 
@@ -111,7 +115,9 @@ one sitting up to the target, then equal sittings above it, at the paragraph bou
 that make them most even. A paragraph more than twice the target is cut at sentence ends
 first, so a section that arrives as one block can still be divided. An episode with no
 paragraph breaks and no sentence ends falls back to one long slice — which is the signal
-that the ingest needs a different cut for that episode.
+that the ingest needs a different cut for that episode. A section that names `breaks` is
+cut there instead, and with `midSentence` a break may fall inside a paragraph: that is
+how Penelope's turns are cut.
 
 ## Open questions
 

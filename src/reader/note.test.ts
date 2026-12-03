@@ -29,6 +29,16 @@ function show(nodes: Inline[]): string {
     .join("");
 }
 
+/** The words of a paragraph, marks stripped. */
+function plain(nodes: Inline[]): string {
+  return nodes
+    .map((node) => {
+      if (node.type === "text" || node.type === "code") return node.text;
+      return plain(node.children);
+    })
+    .join("");
+}
+
 function paragraph(block: Block | undefined): string {
   if (block?.type !== "paragraph") throw new Error("expected a paragraph");
   return show(block.children);
@@ -74,6 +84,67 @@ describe("note names", () => {
       expect(sitting.note).toBeUndefined();
     } finally {
       sitting.note = note;
+    }
+  });
+});
+
+describe("note beats", () => {
+  test("a span and beats are read from the header", () => {
+    const note = parseNote(`---
+title: Sample
+span: From "one" to "two"
+beats: ["one", "two"]
+---
+
+One is first.
+
+Two is second.
+`);
+    expect(note.title).toBe("Sample");
+    expect(note.span).toBe('From "one" to "two"');
+    expect(note.beats).toEqual(["one", "two"]);
+  });
+
+  test("a malformed beats line is no beats", () => {
+    const note = parseNote(`---
+title: Sample
+beats: one, two
+---
+
+Body.
+`);
+    expect(note.beats).toBeUndefined();
+  });
+
+  test("every beat is in its sitting, in order, and opens a note paragraph", () => {
+    const files = readdirSync(notesDir).filter((file) => file.endsWith(".md"));
+    const opened = new Map(
+      episodes.map((episode) => [episode.number, openEpisode(episode, source(episode.number))]),
+    );
+    for (const file of files) {
+      const named = parseNoteName(file);
+      if (!named) continue;
+      const note = parseNote(readFileSync(join(notesDir, file), "utf8"));
+      if (!note.beats?.length) continue;
+      const sitting = opened.get(named.episode)?.sittings.find((item) => item.id === named.sittingId);
+      expect(sitting, file).toBeDefined();
+      if (!sitting) continue;
+      let from = 0;
+      for (const beat of note.beats) {
+        expect(beat, `${file}: ${beat}`).not.toContain("\n");
+        const at = sitting.text.indexOf(beat, from);
+        expect(at, `${file}: ${beat}`).toBeGreaterThanOrEqual(0);
+        from = at + beat.length;
+      }
+      const paragraphs = note.blocks.filter((block) => block.type === "paragraph");
+      for (const beat of note.beats) {
+        const opens = paragraphs.some(
+          (block) =>
+            block.type === "paragraph" &&
+            plain(block.children).trim().toLowerCase().startsWith(beat.toLowerCase()),
+        );
+        expect(opens, `${file}: ${beat}`).toBe(true);
+      }
     }
   });
 });

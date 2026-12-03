@@ -86,9 +86,10 @@ export function renderCutDoc(counts: SittingCounts): string {
     "",
     "A section is cut as a whole. It stays one sitting while it fits its target;",
     "a longer one is divided equally at paragraph breaks, and a section that names",
-    "its later sittings is cut there instead. A section with `words: 0` is one",
-    "sitting however long it runs. Ithaca opens each sitting on a question, and the",
-    "answer stays with it.",
+    "its later sittings is cut there instead. A break begins a paragraph unless the",
+    "section sets `midSentence`, and then a later sitting may begin mid-sentence, at",
+    "a turn of thought. A section with `words: 0` is one sitting however long it",
+    "runs. Ithaca opens each sitting on a question, and the answer stays with it.",
     "",
     `${episodes.length} episodes, ${sectionTotal} sections, ${sittingTotal} sittings.`,
   ];

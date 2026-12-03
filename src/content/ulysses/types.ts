@@ -60,6 +60,12 @@ export type SectionPlan = {
    * its question. Ithaca's catechism.
    */
   atQuestion?: boolean;
+  /**
+   * A `breaks` entry may fall inside a paragraph, at a word boundary, so a
+   * later sitting begins mid-sentence. Penelope's sentences have no paragraph
+   * break to cut at; the table of turns is the only cut.
+   */
+  midSentence?: boolean;
   /** What is awkward here, or how the text wants to be cut. */
   note?: string;
 };

@@ -59,16 +59,23 @@ Plain UTF-8 markdown. An optional header, then the note:
 
 ```
 ---
-title: The kitchen, first sitting
+title: A sample note
+span: From "the sitting's first words" to "its last words"
+beats: ["the sitting's first words", "a turn in the middle"]
 ---
 
-**Before the day.** The kitchen is the first room of Bloom's day, and he is
-already at home in it...
+**A bold opening.** The note's body follows the sitting, beat by beat...
 ```
 
-`title` is the only header field. It is shown above the note when it is there;
-when it is absent the note has no title line. The header is fenced by `---` at
-the top of the file, as in the Lectio notes.
+`title` is shown above the note. `span` is the sitting's first and last words,
+shown in italics under the title: it says where the note begins and ends.
+`beats` is a JSON array of exact phrases from one paragraph of the sitting, in
+reading order. Each one opens a paragraph of the note; the reader marks the
+phrase in the passage with its number and puts the same number on the note
+paragraph that opens with it, so the note can be traced to the text. A beat
+that is not in the sitting, or a note paragraph that does not open with its
+beat, fails a test. A malformed `beats` line is no beats. The header is fenced
+by `---` at the top of the file, as in the Lectio notes.
 
 ## What the body may use
 
@@ -104,6 +111,11 @@ A summary for a first read and a commentary for a second are the same note at
 different depths. The sitting decides the length; a short sitting does not need
 a long note.
 
+When a note names beats, its paragraphs follow them in order, one beat to a
+paragraph, and the hand-on paragraph comes last without a beat. The first words
+of the paragraph are the beat's words; that is what lets the reader's eye go
+from the mark in the passage to the paragraph in the note.
+
 ## Where the note appears
 
 Wide screens read in two columns: the passage on the left, the note on the
@@ -112,6 +124,10 @@ the note takes about 30rem, with a 3rem gap. The note begins level with the
 passage, and the whole page scrolls as one — the note is not a panel with its
 own scroll. A small "Notes" label heads the column, and the note's own title,
 when it has one, follows.
+
+A beat is a dotted underline in the passage with its number, and the same
+number opens the note paragraph that reads it. The numbers are the trace
+between the two columns; the words of the passage are not changed.
 
 Below about 76rem there is not room for both measures, so the page is one
 column: the passage first, the note under it. The note is open, part of the
@@ -134,6 +150,9 @@ can be reviewed like the episodes. The notes are written, not generated:
 
 - Every `.md` file in `notes/` parses, and its name binds to a sitting that
   exists. An orphan note fails.
+- A note's beats are exact phrases of its sitting, in order, and each one opens
+  a note paragraph. A beat that is missing from the sitting, or a paragraph that
+  does not open with its beat, fails.
 - The markdown reader parses paragraphs, lists, tables, and the inline marks,
   and never treats text as HTML.
 - A sitting with no note still renders, and the notes region is absent.

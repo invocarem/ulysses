@@ -21,6 +21,14 @@ export type ListItem = { blocks: Block[] };
 
 export type Note = {
   title?: string;
+  /** The sitting's first and last words, shown under the title. */
+  span?: string;
+  /**
+   * Exact phrases from the sitting, in reading order. Each one opens a
+   * paragraph of the note; the reader marks it in the passage and numbers the
+   * note paragraph to match, so a note can be traced to the text.
+   */
+  beats?: string[];
   blocks: Block[];
 };
 
@@ -41,14 +49,19 @@ export function parseNoteName(fileName: string): { episode: number; sittingId: s
   return { episode: Number(match[1]), sittingId: `${match[2]}:${match[3]}` };
 }
 
-/** Read one note file: an optional title, then the blocks of the body. */
+/** Read one note file: an optional header, then the blocks of the body. */
 export function parseNote(source: string): Note {
   const text = source.replace(/\r\n?/g, "\n");
   const matter = frontMatter(text);
-  return { title: matter.title, blocks: parseBlocks(matter.body) };
+  return { title: matter.title, span: matter.span, beats: matter.beats, blocks: parseBlocks(matter.body) };
 }
 
-function frontMatter(text: string): { title?: string; body: string } {
+function frontMatter(text: string): {
+  title?: string;
+  span?: string;
+  beats?: string[];
+  body: string;
+} {
   if (!text.startsWith("---\n")) return { body: text };
   const lines = text.split("\n");
   let close = -1;
@@ -60,11 +73,33 @@ function frontMatter(text: string): { title?: string; body: string } {
   }
   if (close === -1) return { body: text };
   let title: string | undefined;
+  let span: string | undefined;
+  let beats: string[] | undefined;
   for (const line of lines.slice(1, close)) {
-    const match = /^title:\s*(.*)$/.exec(line);
-    if (match && title === undefined && match[1].trim()) title = match[1].trim();
+    const titleMatch = /^title:\s*(.*)$/.exec(line);
+    if (titleMatch && title === undefined && titleMatch[1].trim()) title = titleMatch[1].trim();
+    const spanMatch = /^span:\s*(.*)$/.exec(line);
+    if (spanMatch && span === undefined && spanMatch[1].trim()) span = spanMatch[1].trim();
+    const beatsMatch = /^beats:\s*(.*)$/.exec(line);
+    if (beatsMatch && beats === undefined) beats = readBeats(beatsMatch[1]);
   }
-  return { title, body: lines.slice(close + 1).join("\n") };
+  return { title, span, beats, body: lines.slice(close + 1).join("\n") };
+}
+
+/** A `beats` line is a JSON array of phrases; a malformed line is no beats. */
+function readBeats(raw: string): string[] | undefined {
+  try {
+    const value: unknown = JSON.parse(raw);
+    if (Array.isArray(value) && value.length > 0) {
+      const phrases = value.filter((item): item is string => typeof item === "string");
+      if (phrases.length === value.length && phrases.every((phrase) => phrase.trim())) {
+        return phrases.map((phrase) => phrase.trim());
+      }
+    }
+  } catch {
+    // no beats
+  }
+  return undefined;
 }
 
 function parseBlocks(source: string): Block[] {

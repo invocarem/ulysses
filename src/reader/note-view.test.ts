@@ -47,6 +47,28 @@ See <script>alert(1)</script> and <em>no</em>.
     expect(region.querySelector("td.align-right")?.textContent).toBe("right");
     expect(region.querySelector("th")?.textContent).toBe("A");
   });
+
+  test("a span is a line, and a beat numbers the paragraph that opens with it", () => {
+    const note = parseNote(`---
+title: Sample
+span: From "one" to "two"
+beats: ["one", "two"]
+---
+
+One is first.
+
+Two is second.
+
+Hand on.
+`);
+    const region = renderNotes(note);
+    expect(region.querySelector(".note-span")?.textContent).toBe('From "one" to "two"');
+    const paragraphs = region.querySelectorAll("p:not(.notes-label):not(.note-span)");
+    expect(paragraphs).toHaveLength(3);
+    expect(paragraphs[0]?.querySelector(".beat-number")?.textContent).toBe("1");
+    expect(paragraphs[1]?.querySelector(".beat-number")?.textContent).toBe("2");
+    expect(paragraphs[2]?.querySelector(".beat-number")).toBeNull();
+  });
 });
 
 function show(hash: string): void {
@@ -84,5 +106,36 @@ describe("a sitting page", () => {
     expect(notes?.querySelector("table")).not.toBeNull();
     expect(notes?.querySelector("script")).toBeNull();
     expect(notes?.textContent).not.toContain("Mr Leopold Bloom ate with relish");
+  });
+
+  test("Penelope's first sitting marks its beats, and the note is numbered to match", () => {
+    show("#/ulysses/18/1");
+    const marks = document.querySelectorAll(".prose .beat");
+    expect(marks).toHaveLength(5);
+    expect(marks[0]?.querySelector(".beat-number")?.textContent).toBe("1");
+    expect(marks[0]?.textContent).toContain("Yes because he never did a thing like that before");
+    expect(marks[1]?.textContent).toContain("since the City Arms hotel");
+    expect(marks[4]?.textContent).toContain("the day before yesterday he was scribbling something");
+
+    const notes = document.querySelector(".notes");
+    expect(notes?.querySelector(".note-span")?.textContent).toContain("if you please.");
+    const paragraphs = notes?.querySelectorAll("p:not(.notes-label):not(.note-span)") ?? [];
+    expect(paragraphs).toHaveLength(6);
+    expect(paragraphs[0]?.querySelector(".beat-number")?.textContent).toBe("1");
+    expect(paragraphs[1]?.querySelector(".beat-number")?.textContent).toBe("2");
+    expect(paragraphs[4]?.querySelector(".beat-number")?.textContent).toBe("5");
+    expect(paragraphs[5]?.querySelector(".beat-number")).toBeNull();
+  });
+
+  test("every Penelope beat is marked in its passage and numbered in its note", () => {
+    const penelope = ulysses.books.flatMap((book) => book.episodes).find((episode) => episode.number === 18);
+    if (!penelope) throw new Error("No Penelope");
+    penelope.sittings.forEach((sitting, index) => {
+      show(`#/ulysses/18/${index + 1}`);
+      const beats = sitting.note?.beats ?? [];
+      expect(beats.length, sitting.id).toBeGreaterThan(0);
+      expect(document.querySelectorAll(".prose .beat"), sitting.id).toHaveLength(beats.length);
+      expect(document.querySelectorAll(".notes p > .beat-number"), sitting.id).toHaveLength(beats.length);
+    });
   });
 });
