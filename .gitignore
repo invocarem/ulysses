@@ -4,6 +4,10 @@ dist
 .DS_Store
 .capacitor
 
+# Editor swap files
+*.swp
+*.swo
+
 # Python bytecode
 __pycache__/
 *.py[cod]

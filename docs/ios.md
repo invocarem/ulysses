@@ -10,6 +10,11 @@ The iPhone app is this reader in a shell. Capacitor copies the built page
 contents, the sitting, and its note — the same files, the same cut, the same
 notes. There is no second reader and no second text to keep in step.
 
+The name is **Joyce**: the reader's name, not one book's, and the label under the
+icon, the page title, and `appName` all say it. *Ulysses* is the first work on
+the shelf. A store listing needs a name no other app holds, so if **Joyce** is
+taken there, the listing can be *Joyce Reader* while the icon still reads Joyce.
+
 Four things are the phone's own, and only the first is in the page's stylesheet:
 
 | On the phone | Where it is written |

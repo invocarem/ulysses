@@ -1,8 +1,8 @@
-# Ulysses
+# Joyce
 
-A reader for James Joyce's works. *Ulysses* is the first book on the shelf: the
-1922 Shakespeare and Company text, cut into sittings. A sitting can carry a
-note beside the passage. Calypso is the first episode that has them.
+The reader is Joyce. *Ulysses* is the first book on its shelf: the 1922
+Shakespeare and Company text, cut into sittings. A sitting can carry a note
+beside the passage, and a sitting without one still opens and reads.
 
 ## What is here
 

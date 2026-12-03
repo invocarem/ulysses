@@ -1,12 +1,12 @@
 # Ulysses — the cut
 
-**Status.** Ulysses opens in our own reader. Calypso's notes sit with the passage. The other episodes' exposition, and the meditation, wait.
+**Status.** Ulysses opens in our own reader, and every sitting's note sits with the passage. The meditation waits.
 Tick a box when a piece lands, and move the current-step line with it.
 
 - [x] 0. Plan
 - [x] 1. Text: one file per episode in `text/`
 - [x] 2. Anchors: find each section's first words
-- [ ] 3. Exposition — Calypso is in the reader; the other episodes are still to be written
+- [x] 3. Exposition — a note for every sitting, all eighteen episodes
 - [ ] 4. Meditation — later
 - [x] 5. Reader: our own, for Joyce's works
 
@@ -128,11 +128,10 @@ that the ingest needs a different cut for that episode.
 
 ## Order
 
-The checklist at the top is the tracker. Exposition and meditation are still to
-be written, one episode at a time, and they are not required for a sitting to
-open. The notes' format and placement are in [`docs/notes.md`](docs/notes.md):
-one markdown file per sitting, read beside the passage. A selected word that
-is a place or a person is specified in [`docs/lookup.md`](docs/lookup.md), and
-not built yet. The reader is our own,
+The checklist at the top is the tracker. The meditation is still to be written,
+and it is not required for a sitting to open. The notes' format and placement
+are in [`docs/notes.md`](docs/notes.md): one markdown file per sitting, read
+beside the passage. A selected word that is a place or a person is specified in
+[`docs/lookup.md`](docs/lookup.md), and not built yet. The reader is our own,
 for Joyce's works. Ulysses is the first work on the shelf. An unfinished
 exposition does not go into a release.
