@@ -105,7 +105,9 @@ describe("a sitting page", () => {
     expect(notes?.querySelector("h2")?.textContent).toBe("The kitchen, first sitting");
     expect(notes?.querySelector("table")).not.toBeNull();
     expect(notes?.querySelector("script")).toBeNull();
-    expect(notes?.textContent).not.toContain("Mr Leopold Bloom ate with relish");
+    const marks = document.querySelectorAll(".prose .beat");
+    expect(marks[0]?.textContent).toContain("Mr Leopold Bloom ate with relish");
+    expect(notes?.querySelector("p .beat-number")?.textContent).toBe("1");
   });
 
   test("Penelope's first sitting marks its beats, and the note is numbered to match", () => {

@@ -1,24 +1,45 @@
 ---
 title: The church, third sitting
+beats: ["Blessed Michael, archangel", "two buttons of my waistcoat", "cold black marble bowl", "the recipe is in the other trousers", "The alchemists", "About a fortnight ago, sir"]
 ---
 
-**The mass ends with the prayer to Saint Michael and Bloom goes out into the
-morning.** *Blessed Michael, archangel, defend us in the hour of conflict.* The
-women stay behind for thanksgiving; Bloom stands, finds *two buttons of my
-waistcoat open*, and buttons them *discreetly* on the way out. The detail is the
+**Blessed Michael, archangel, defend us in the hour of conflict.** Be our
+safeguard against the wickedness and snares of the devil. And do thou, O prince
+of the heavenly host, thrust Satan down to hell and with him those other wicked
+spirits who wander through the world for the ruin of souls. The priest and the
+massboy stood up and walked off. All over. The women remained behind:
+thanksgiving. Better be shoving along. The mass ends, and Bloom goes out into
+the morning.
+
+**Two buttons of my waistcoat** open all the time. Hello. Woman enjoy it.
+Annoyed if you don't. Why didn't you tell me before. Still like you better
+untidy. Good job it wasn't farther south. He passed, discreetly buttoning, down
+the aisle and out through the main door into the light. The detail is the
 sitting's comedy: the body's small untidiness in the middle of the sacred.
 
-At the door he pauses by the *cold black marble bowl* while two worshippers dip
-*furtive hands* in the holy water. A tram passes, a widow in her weeds; he
-notices her because *I'm in mourning myself*. Then the clock: *Quarter past.
-Time enough yet.* The funeral is at eleven, and there is time for the chemist.
+**Cold black marble bowl.** He stood a moment unseeing by it while before him
+and behind two worshippers dipped furtive hands in the low tide of holy water.
+Trams: a car of Prescott's dyeworks: a widow in her weeds. Notice because I'm in
+mourning myself. How goes the time? Quarter past. Time enough yet. Better get
+that lotion made up. Sweny's in Lincoln place. Chemists rarely move. Their green
+and gold beaconjars too heavy to stir. The funeral is at eleven, and there is
+time for the chemist.
 
-The last movement is the turn to Sweny's. The recipe is *in the other trousers*;
-he forgot the latchkey too; the funeral *bore* him. At the chemist's the
-prescriptions book is turned *page after page*, and the chemist himself seems to
-have a *sandy shrivelled smell*, a *shrunken skull*, *old*. Bloom thinks of the
-alchemists and the *philosopher's stone*, of *sleeping draughts* and
-*lovephiltres*, of *remedy where you least expect it*. The sitting ends on the
-chemist's question: *About a fortnight ago, sir?* — *Yes, Mr Bloom said.*
+**The recipe is in the other trousers.** O, and I forgot that latchkey too. Bore
+this funeral affair. O well, poor fellow, it's not his fault. When was it I got
+it made up last? Wait. I changed a sovereign I remember. First of the month it
+must have been or the second. O he can look it up in the prescriptions book. He
+walked southward along Westland row.
+
+**The alchemists.** The chemist turned back page after page. Sandy shrivelled
+smell he seems to have. Shrunken skull. And old. Quest for the philosopher's
+stone. Drugs age you after mental excitement. Lethargy then. Why? Reaction. A
+lifetime in a night. Living all the day among herbs, ointments, disinfectants.
+All his alabaster lilypots. Mortar and pestle. The first fellow that picked an
+herb to cure himself had a bit of pluck. Enough stuff here to chloroform you.
+Sleeping draughts. Lovephiltres. Poisons the only cures. Remedy where you least
+expect it. Clever of nature.
+
+**About a fortnight ago, sir?** Yes, Mr Bloom said.
 
 The next sitting is the counter and the lotion.
