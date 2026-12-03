@@ -3,6 +3,7 @@
  */
 import { parseNote } from "./note";
 import { renderNotes } from "./note-view";
+import { ulysses } from "./ulysses";
 
 document.body.innerHTML = '<div id="app"></div>';
 window.location.hash = "#/ulysses/1/1";
@@ -59,10 +60,15 @@ describe("a sitting page", () => {
   });
 
   test("a sitting with no note still reads, and the notes region is absent", () => {
-    show("#/ulysses/1/1");
-    expect(document.querySelector(".prose")?.textContent).toContain("Stately, plump Buck Mulligan");
+    const bare = ulysses.books.flatMap((book) => book.episodes).flatMap((episode) =>
+      episode.sittings.map((sitting, index) => ({ episode, sitting, index })),
+    ).find((item) => item.sitting.note === undefined);
+    if (!bare) throw new Error("every sitting has a note");
+    show(`#/ulysses/${bare.episode.number}/${bare.index + 1}`);
+    const opening = bare.sitting.text.trim().split(/\s+/).slice(0, 4).join(" ");
+    expect(document.querySelector(".prose")?.textContent).toContain(opening);
     expect(document.querySelector(".notes")).toBeNull();
-    expect(document.querySelector(".section-label")?.textContent).toBe("The tower");
+    expect(document.querySelector(".section-label")?.textContent).toBe(bare.sitting.sectionTitle);
   });
 
   test("Calypso's first sitting shows its note with the passage", () => {

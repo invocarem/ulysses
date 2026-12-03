@@ -66,9 +66,11 @@ describe("note names", () => {
   });
 
   test("a sitting with no note is still a sitting", () => {
-    const telemachus = findEpisode(ulysses, 1);
-    expect(telemachus?.sittings.length).toBeGreaterThan(0);
-    expect(telemachus?.sittings.every((sitting) => sitting.note === undefined)).toBe(true);
+    const bare = ulysses.books
+      .flatMap((book) => book.episodes)
+      .flatMap((episode) => episode.sittings)
+      .find((sitting) => sitting.note === undefined);
+    expect(bare?.text.length).toBeGreaterThan(0);
   });
 });
 
