@@ -66,11 +66,15 @@ describe("note names", () => {
   });
 
   test("a sitting with no note is still a sitting", () => {
-    const bare = ulysses.books
-      .flatMap((book) => book.episodes)
-      .flatMap((episode) => episode.sittings)
-      .find((sitting) => sitting.note === undefined);
-    expect(bare?.text.length).toBeGreaterThan(0);
+    const sitting = ulysses.books.flatMap((book) => book.episodes).flatMap((episode) => episode.sittings)[0];
+    const note = sitting.note;
+    sitting.note = undefined;
+    try {
+      expect(sitting.text.length).toBeGreaterThan(0);
+      expect(sitting.note).toBeUndefined();
+    } finally {
+      sitting.note = note;
+    }
   });
 });
 
