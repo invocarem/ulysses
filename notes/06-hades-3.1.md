@@ -1,39 +1,23 @@
 ---
 title: The graves, first sitting
+beats: ["Let us go round by the chief’s grave", "Mr Bloom walked unheeded", "Have a gramophone in every grave", "An obese grey rat toddled"]
 ---
 
-**The mourners drift, and Hynes wants the chief's grave.** *We have time.*
-Power's voice is blank, and awed. *Some say he is not in that grave at all.
-That the coffin was filled with stones. That one day he will come again.* Hynes
-shakes his head. *Parnell will never come again. He's there, all that was
-mortal of him. Peace to his ashes.*
+**Let us go round by the chief’s grave.** Some say the coffin was filled
+with stones, and that he will come again. Hynes will not have it. *Parnell
+will never come again.* Peace to his ashes.
 
-Bloom walks unheeded among the angels and the broken pillars. *More sensible to
-spend the money on some charity for the living. Pray for the repose of the soul
-of. Does anybody really?* *Who passed away. Who departed this life. As if they
-did it of their own accord. Got the shove, all of them.* Better if the stone
-said what they were. *So and so, wheelwright. I travelled for cork lino.* *Or a
-woman's with her saucepan. I cooked good Irish stew.* The poem ought to be that
-one, *of whose is it Wordsworth or Thomas Campbell*. The protestants have it
-neater. *Entered into rest.* *Immortelles* never wither, and express nothing.
-The flowers are more poetical.
+**Mr Bloom walked unheeded.** Angels, broken pillars, stone hopes. More
+sensible to spend the money on the living. Plant him and have done with him.
+The inscriptions say they departed of their own accord. They got the shove.
+Immortelles never wither and express nothing. A bird sits like a stuffed
+wedding present. Milly buried a dead bird in a matchbox.
 
-A bird sits on a poplar, *like stuffed*. *Like the wedding present alderman
-Hooper gave us.* Milly buried a little dead bird in a kitchen matchbox, with a
-daisychain and bits of broken china. The Sacred Heart shows itself. *Heart on
-his sleeve.* *Ireland was dedicated to it or whatever that. Seems anything but
-pleased.*
+**Have a gramophone in every grave.** Eyes, walk, voice. The voice, yes.
+Otherwise you could not remember the face after fifteen years. *As you are
+now so once were we.*
 
-*How many! All these here once walked round Dublin. Faithful departed. As you
-are now so once were we.*
+**An obese grey rat toddled.** An old stager. He knows the ropes. He
+crushes himself in under the plinth. A good hidingplace for treasure.
 
-How remember them all? Eyes, walk, voice. *Well, the voice, yes: gramophone.
-Have a gramophone in every grave.* After dinner on a Sunday. *Put on poor old
-greatgrandfather.* *Kraahraark! Hellohellohello amawfullyglad.* Otherwise the
-face is gone after fifteen years.
-
-*Rtststr! A rattle of pebbles.* He looks into a stone crypt. An obese grey rat
-toddles the side of it. *An old stager: greatgrandfather: he knows the ropes.*
-It wriggles in under the plinth. *Good hidingplace for treasure.*
-
-The next sitting asks who lives there. The rat's tail is already gone.
+The gates are still open.

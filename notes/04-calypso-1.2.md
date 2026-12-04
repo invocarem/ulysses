@@ -1,41 +1,36 @@
 ---
 title: The kitchen, second sitting
-beats: ["No. She did not want anything.", "White slip of paper", "Potato I have", "Somewhere in the east", "Probably not a bit like it really", "homerule sun rising up in the northwest"]
+beats: ["No. She did not want anything.", "His hand took his hat from the peg", "On the doorstep he felt in his hip pocket for the latchkey.", "He crossed to the bright side", "Somewhere in the east", "Probably not a bit like it really."]
 ---
 
-**No. She did not want anything.** The answer to *Mn* is the first sentence,
-and Bloom is out of the house by the end of the sitting. He hears Molly turn
-over, the loose brass quoits of the bedstead jingle, and his mind runs back
-through the bed's history — Gibraltar, the governor's auction, old Tweedy,
-Plevna, the corner in stamps — while he checks himself for the street.
+**No. She did not want anything.** The grunt is translated, and the sitting
+takes him out of the house. She turns, and the bed becomes a history:
+Gibraltar, and her father driving a bargain. The quoits still want settling.
+He is already leaving them.
 
-**White slip of paper.** Quite safe, inside the leather headband. The sweated
-legend in the crown told him mutely: *Plasto's high grade ha*. Stamps:
-stickyback pictures. Daresay lots of officers are in the swim too.
+**His hand took his hat from the peg.** The stamp thought follows Tweedy out
+of the bedroom. Under it, he checks a paper that has to stay hidden.
 
-**Potato I have.** The latchkey is not in the hip pocket. In the trousers he
-left off. Creaky wardrobe. No use disturbing her. He pulls the halldoor to
-after him very quietly, a limp lid. Looked shut. *All right till I come back
-anyhow.* The potato is the oddest item, carried without explanation; the book
-will keep it with him.
+**On the doorstep he felt in his hip pocket for the latchkey.** He leaves it
+where it is. Going back would wake her. The potato goes with him, and nothing
+here says why.
 
 - the hat: *Plasto's high grade ha*, with the white slip of paper still safe
   inside the headband;
-- the latchkey: not in the hip pocket, left in the trousers he took off;
-- the potato: *Potato I have.*
+- the latchkey: left in the trousers, so the wardrobe stays shut;
+- the potato: carried, and not explained.
 
-**Somewhere in the east:** early morning, set off at dawn, travel round in
-front of the sun, steal a day's march on him. Keep it up for ever never grow a
-day older technically. The sun, the black clothes, the heat. The imagined city
-has turbaned faces, carpet shops, a coiled pipe, water scented with fennel,
-and it fades into the colour of Molly's new garters. Dulcimers. I pass.
+**He crossed to the bright side.** The black clothes make a picnic of the
+heat, and the breadvan makes him feel young. That is the door into the
+daydream.
 
-**Probably not a bit like it really.** Kind of stuff you read: in the track of
-the sun. He smiled, pleasing himself.
+**Somewhere in the east.** One stretch walks a whole day ahead of the sun,
+and the sentry at the gate wears Tweedy's moustaches: the bed's soldier, come
+back. It ends on Molly, *colour of Molly's new garters*, and on passing.
 
-**Homerule sun rising up in the northwest.** What Arthur Griffith said about
-the headpiece over the *Freeman* leader, from the laneway behind the bank of
-Ireland. Bloom repeats it and smiles. Ikey touch that.
+**Probably not a bit like it really.** He knows the dream is a book, *in the
+track of the sun*. The smile he keeps is Griffith's, over the *Freeman*:
+*a homerule sun rising up in the northwest*. *Ikey touch that.*
 
-The sitting hands the smile to the shop. The next sitting goes to Dlugacz's,
-and the eastern daydream will meet a printed advertisement for Palestine.
+The next sitting opens on the street, at Larry O'Rourke's. The east comes
+back there as a printed farm.

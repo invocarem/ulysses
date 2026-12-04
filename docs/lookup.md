@@ -209,6 +209,42 @@ the same slip. A later sitting that says only `Sally` — Hades, *Down with his
 aunt Sally* — opens it too. The entry is a person, not a note on one sitting,
 so the same file serves every time the name is selected.
 
+### Maud Gonne
+
+| | |
+| --- | --- |
+| Names | `Maud Gonne` |
+| In the book | Bloom remembers her letter about taking the soldiers off O'Connell Street at night, *disgrace to our Irish capital*; Stephen hears her name in Kevin Egan's Paris talk |
+| In the life | Born 1866 in Surrey; founded Inghinidhe na hÉireann in 1900; married John MacBride in 1903; died 1953 |
+
+### M'Coy
+
+| | |
+| --- | --- |
+| Names | `M'Coy`, `C. P. M'Coy` |
+| In the book | The acquaintance Bloom meets in Lotus Eaters, who asks to be put down for Dignam's funeral; the name comes back in Hades and Lestrygonians |
+
+Both are read in Lotus Eaters. M'Coy has no life to state beyond the book: his
+slip carries the initials and the talk.
+
+### Bob Doran
+
+| | |
+| --- | --- |
+| Names | `Bob Doran` |
+| In the book | M'Coy's companion on a bend in Lotus Eaters; the bottle shoulders in Lestrygonians; the drunk who weeps for Dignam in Cyclops; the barstool in Circe |
+| In Dubliners | The lodger of *The Boarding House*, manoeuvred into marrying Polly Mooney by her mother |
+
+Bob Doran is the one person here who is Joyce's already: he comes from
+Dubliners, and Ulysses takes him as it finds him.
+
+### Red Murray
+
+| | |
+| --- | --- |
+| Names | `Red Murray` |
+| In the book | The Freeman's Journal man with the long shears: he cuts Keyes's advertisement out and points out Brayden in Aeolus; one of the crowd in Circe |
+
 ## The files
 
 ```
@@ -217,6 +253,10 @@ places/sandymount-strand.md
 places/sir-john-rogersons-quay.md
 places/lime-street.md
 people/sara-goulding.md
+people/maud-gonne.md
+people/mcoy.md
+people/bob-doran.md
+people/red-murray.md
 assets/dublin-bay.svg
 assets/dublin-city.svg
 ```

@@ -1,32 +1,26 @@
 ---
 title: Ineluctable modality, second sitting
+beats: ["Am I going to Aunt Sara’s or not?", "I pull the wheezy bell", "Houses of decay, mine, his and all.", "Cousin Stephen, you will never be a saint."]
 ---
 
-**The pace slackens, and his father's voice takes the question.** *Am I going
-to Aunt Sara's or not?* *My consubstantial father's voice.* The theological
-word has come down into talk. The voice mocks the artist son who might be *down
-in Strasburg terrace with his aunt Sally*: the hayloft, the costdrawer and the
-cornet player, *skeweyed Walter* saying sir. Stephen composes the visit as a
-scene.
+**Am I going to Aunt Sara’s or not?** His pace slackens, and his father's
+voice takes the question. *My consubstantial father's voice.* The
+theological word has come down into talk. The voice mocks the artist son
+who might be no higher than his aunt Sally's.
 
-He pulls the bell. They take him for a dun. Walter lets him in. Nuncle Richie
-is pillowed in the broad bed, the lapboard of bills across his knees, Wilde's
-*Requiescat* in a bogoak frame above him, calling for malt, *Whusky!*, a
-Chippendale chair, a bite of something. *We have nothing in the house but
-backache pills.* He whistles Ferrando's aria, bigdrumming on his knees.
-*This wind is sweeter.* The air on the strand is the better music, and the
-made visit ends.
+**I pull the wheezy bell.** He composes the visit he is asking about. They
+take him for a dun. Richie is pillowed in the broad bed, and the house has
+nothing but backache pills. *This wind is sweeter.* The made visit ends.
 
-The thought runs on. *Houses of decay, mine, his and all.* He had told the
-Clongowes gentry of an uncle a judge and an uncle a general. *Come out of them,
-Stephen.* Marsh's library, the prophecies of Joachim Abbas, and Swift, *a hater
-of his kind*, gone *to the wood of madness*, Mulligan's face among the
-horse-faces. Somewhere at this moment a priest is elevating, and another, the
-bells *twang in diphthong*. *Cousin Stephen, you will never be a saint.* The
-boy prayed to be spared a red nose, and prayed on Serpentine avenue that the
-widow in front might lift her clothes still more. On the top of the Howth tram
-he cried *naked women* into the rain. The sitting ends on the answer he gives
-that cry: *what else were they invented for?*
+**Houses of decay, mine, his and all.** His own among them. *Come out of
+them, Stephen.* The uncle a judge and the uncle a general were for the
+Clongowes gentry. The way out goes by Marsh's library, by Swift gone to the
+wood of madness, and by a mass heard as bells that *twang in diphthong*.
 
-The next sitting keeps this voice and turns it onto the books he was going to
-write. The sand comes back under his feet.
+**Cousin Stephen, you will never be a saint.** The prayers undo the claim:
+not to have a red nose, the widow on Serpentine avenue, and *naked women*
+cried into the rain from the Howth tram. The answer he gives that cry is
+*what else were they invented for?*
+
+The next sitting keeps this voice and turns it onto the books. The sand
+comes back under his feet.

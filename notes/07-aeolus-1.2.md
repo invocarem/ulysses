@@ -1,43 +1,20 @@
 ---
 title: The Freeman, second sitting
+beats: ["Strange he never saw his real country.", "If you want to draw the cashier is just going to lunch", "WE SEE THE CANVASSER AT WORK"]
 ---
 
-**The crown is Nannetti's, and he has never seen the country his name comes
-from.** *Ireland my country. Member for College green.* What sells a weekly is
-the ads and the side features, not the stale news. *Queen Anne is dead.* Bloom
-would like the answers to readers. *Dear Mr Editor, what is a good cure for
-flatulence?* *Learn a lot teaching others.*
+**Strange he never saw his real country.** Nannetti boomed the workaday
+worker, and it is the ads that sell a paper, not the gazette. *Queen Anne
+is dead.* The machines in three-four time would clank on if he were
+paralysed. Want a cool head.
 
-The machines clank in threefour time. If he were paralysed there and no one
-knew how to stop them, they would print the same thing over and over.
-*Monkeydoodle the whole thing. Want a cool head.*
+**If you want to draw the cashier is just going to lunch.** Hynes's par will
+make the evening edition. Bloom points him toward the three bob lent in
+Meagher's, three weeks ago. The third hint.
 
-Hynes wants his funeral account in the evening edition. *Soon be calling him
-my lord mayor.* The foreman scribbles *press* on the sheet and hands it over
-the dirty glass without a word. Bloom stands in Hynes's way. The cashier is
-just going to lunch. *Look sharp and you'll catch him.* *I'll tap him too.*
+**WE SEE THE CANVASSER AT WORK.** Keyes, for July, and changed: two keys
+crossed at the top. *The house of keys.* The Manx parliament, an innuendo of
+home rule, for the tourists. Nannetti can do it. Bloom can get the design
+from a Kilkenny paper, and a little par of the usual sort. Longfelt want.
 
-*Three bob I lent him in Meagher's. Three weeks. Third hint.*
-
-*WE SEE THE CANVASSER AT WORK.* The cutting goes down on the desk. Keyes wants
-it in for July. *He doesn't hear it. Nannan. Iron nerves.* The pencil moves.
-Bloom stops him. Keyes wants it changed: two keys at the top. The foreman
-scratches in the armpit of his alpaca jacket and turns to hear. Bloom crosses
-his forefingers. *Let him take that in first.* Beyond the sallow face, *think
-he has a touch of jaundice*, the reels feed in huge webs of paper. *What
-becomes of it after? O, wrap up meat, parcels.*
-
-He draws on the scarred wood in the pauses of the clank.
-
-*HOUSE OF KEY(E)S*
-
-*Two crossed keys here. A circle. Then here the name.* *Better not teach him
-his own business.* Round the top, in leaded type, *the house of keys*. *The
-Manx parliament. Innuendo of home rule. Tourists, you know, from the isle of
-Man.* He could ask how to pronounce *voglio*. *Better not.*
-
-*We can do that. Have you the design?* It was in a Kilkenny paper. Bloom will
-run out and ask. A little paragraph too. *High class licensed premises.
-Longfelt want. So on.*
-
-The next sitting is the foreman thinking, and the price.
+The condition is still to come.

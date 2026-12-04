@@ -1,43 +1,25 @@
 ---
 title: Molly, first sitting
-beats: ["Two letters and a card lay on", "Mrs Marion Bloom", "tuck it under her pillow", "glancing down the page and over", "O, Milly Bloom, you are my darling", "What a time you were"]
+beats: ["Two letters and a card lay on", "tuck it under her pillow", "glancing down the page and over", "What a time you were?"]
 ---
 
-**Two letters and a card lay on the hallfloor.** He stopped and gathered them.
-The sitting begins with the mail and ends at the bedroom door with Molly's
-complaint. One letter for Bloom from Milly, a card for Molly, and a letter for
-Molly in a bold hand.
+**Two letters and a card lay on.** He stops for them. One is addressed *Mrs
+Marion Bloom*, in a bold hand, and his heart slows. He tells her carefully
+which is which.
 
-**Mrs Marion Bloom.** His quick heart slowed at once. Bold hand. Mrs Marion.
-The address is enough; Bloom knows the hand before he knows the contents, and
-the sitting lets him know it too. Poldy! Who are the letters for? A letter for
-me from Milly, he said carefully, and a card to you. And a letter for you.
+- Milly's letter, to him;
+- a card, to Molly;
+- the bold hand, to Molly.
 
-**Tuck it under her pillow.** Letting the blind up, his backward eye saw her
-glance at the letter and hide it. He does not ask. She was reading the card,
-propped on her elbow. She got the things, she said. Hurry up with that tea.
-I'm parched. Scald the teapot. He goes down, puts the kidney in the pan, and
-the cat mews against him. Give her too much meat she won't mouse. Kosher.
+**tuck it under her pillow.** He sees her do it, and does not ask. The card
+is only that the things arrived. He goes down to scald the pot and put the
+kidney on.
 
-**Glancing down the page and over.** Thanks: new tam: Mr Coghlan: lough Owel
-picnic: young student: Blazes Boylan's seaside girls. The letter is cheerful
-and young. Silly Milly's birthday gift. Only five she was then. No, wait:
-four. The amberoid necklace she broke. Putting pieces of folded brown paper
-in the letterbox for her.
+**glancing down the page and over.** Milly's letter is cheerfulness. The
+child breaks into it: a song, and a mirror found in a silk hat. *Sex breaking
+out even then.*
 
-- Milly's letter, to Bloom: read in the kitchen;
-- Milly's card, to Molly: *She got the things*;
-- the bold hand, to Molly: tucked under the pillow.
+**What a time you were?** The tray is late, and she says so.
 
-**O, Milly Bloom, you are my darling.** You are my looking glass from night to
-morning. I'd rather have you without a farthing than Katey Keogh with her ass
-and garden. Poor old professor Goodwin. And the little mirror in his silk hat.
-The night Milly brought it into the parlour. All we laughed. Sex breaking out
-even then. Pert little piece she was.
-
-**What a time you were?** He carries the tray up — bread and butter, four,
-sugar, spoon, her cream — and sets it on the chair by the bedhead. The
-question is the sitting's last line.
-
-The next sitting's first subject is the letter under the pillow, the programme,
-and the man who will bring it.
+The letter under the pillow is the next sitting's subject. A man is bringing
+the programme.

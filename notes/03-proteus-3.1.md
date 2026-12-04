@@ -1,30 +1,25 @@
 ---
 title: The cocklepickers
+beats: ["Cocklepickers.", "Ah, poor dogsbody.", "Haroun al Raschid.", "the red Egyptians", "Passing now."]
 ---
 
-**The pair are cocklepickers, and the dog is Tatters.** They wade in a little
-way, souse the bags, and wade out. Tatters rears and paws and is unheeded, lopes
-ahead, and finds the carcase on his path. He stalks it, *brother*, sniffing the
-dead dog's fell. *Ah, poor dogsbody. Here lies poor dogsbody's body.* The word
-is Mulligan's, from the tower, said of Stephen. It falls here on the dead dog,
-and both are in it.
+**Cocklepickers.** The pair have their work, in the water and out. The dog
+runs ahead of them and meets the dead one.
 
-*Tatters! Out of that, you mongrel.* A kick sends him across the sand,
-unscathed. He pisses against a rock, *the simple pleasures of the poor*, and
-digs, *something he buried there, his grandmother*, until the seeing of him
-changes: *a pard, a panther*, *vulturing the dead*. Then the dream of the night,
-nearly caught. *Open hallway. Street of harlots. Remember. Haroun al Raschid. I
-am almosting it.* A man led him, a melon held to his face, creamfruit smell, a
-red carpet. *You will see who.* The who stays behind the sentence.
+**Ah, poor dogsbody.** The word is Mulligan's, from the tower, said of
+Stephen. It falls on the dead dog, and both are in it. The master calls him
+Tatters and kicks him off. *Something he buried there, his grandmother.*
+The seeing of him changes: *a pard, a panther*.
 
-They come up shouldering the bags, *the red Egyptians*: his blued feet, the
-muffler, her hair trailed about a *windraw face*, the spoils on her back.
-Stephen follows her into the cant of the roads, *strolling mort*, *dimber
-wapping dell*, Fumbally's lane and the tanyard, and into the song, *White thy
-fambles, red thy gan*. Aquinas's name for staying with such a picture is
-*morose delectation*. Stephen sets the cant next to the Latin. *Language no
-whit worse than his.*
+**Haroun al Raschid.** The dream of the night, nearly caught. A man led him,
+a melon against his face, a red carpet. *You will see who.* The who stays
+behind the sentence.
 
-*Passing now.*
+**the red Egyptians.** They come up shouldering the bags, and he follows her
+into the cant. Aquinas's name for staying with the picture is *morose
+delectation*. He sets the cant next to the Latin. *Language no whit worse
+than his.*
 
-The next sitting is the look as they go by: *a side-eye at my Hamlet hat.*
+**Passing now.** They are going by.
+
+The next sitting is the look as they go: *a side-eye at my Hamlet hat.*

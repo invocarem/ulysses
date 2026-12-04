@@ -16,8 +16,10 @@ reads. The page says nothing about the missing note — no placeholder, no empty
 column.
 
 The note does not repeat the passage. It may quote a phrase, but the text is
-beside it. Facts — the hour, the place, the technique — may be stated.
-Gilbert's prose may not be copied, and no section title is presented as Joyce's.
+beside it. The beat's line is the one phrase copied whole, and the note turns
+away from it at once. Facts — the hour, the place, the technique — may be
+stated. Gilbert's prose may not be copied, and no section title is presented as
+Joyce's.
 
 ## The filename is the binding key
 
@@ -61,21 +63,24 @@ Plain UTF-8 markdown. An optional header, then the note:
 ---
 title: A sample note
 span: From "the sitting's first words" to "its last words"
-beats: ["the sitting's first words", "a turn in the middle"]
+beats: ["the line that opens the sitting", "the line that opens the turn"]
 ---
 
-**A bold opening.** The note's body follows the sitting, beat by beat...
+**The line that opens the sitting.** The note reads that turn.
+
+**The line that opens the turn.** The note reads that turn to the next mark.
 ```
 
 `title` is shown above the note. `span` is the sitting's first and last words,
 shown in italics under the title: it says where the note begins and ends.
-`beats` is a JSON array of exact phrases from one paragraph of the sitting, in
-reading order. Each one opens a paragraph of the note; the reader marks the
-phrase in the passage with its number and puts the same number on the note
-paragraph that opens with it, so the note can be traced to the text. A beat
-that is not in the sitting, or a note paragraph that does not open with its
-beat, fails a test. A malformed `beats` line is no beats. The header is fenced
-by `---` at the top of the file, as in the Lectio notes.
+`beats` is a JSON array of exact phrases, in reading order. Each phrase is the
+line that opens a turn, copied from within one paragraph of the sitting. Each
+one opens a paragraph of the note; the reader marks the phrase in the passage
+with its number and puts the same number on the note paragraph that opens with
+it, so the note can be traced to the text. A beat that is not in the sitting,
+or a note paragraph that does not open with its beat, fails a test. A malformed
+`beats` line is no beats. The header is fenced by `---` at the top of the file,
+as in the Lectio notes.
 
 ## What the body may use
 
@@ -111,9 +116,27 @@ A summary for a first read and a commentary for a second are the same note at
 different depths. The sitting decides the length; a short sitting does not need
 a long note.
 
-When a note names beats, its paragraphs follow them in order, one beat to a
-paragraph, and the hand-on paragraph comes last without a beat. The first words
-of the paragraph are the beat's words; that is what lets the reader's eye go
+The note is written first, and its rungs are the beats. A beat is a turn: the
+sentences that are one happening, grouped. A rung is the paragraph that reads
+one turn, from its first word to the next rung. The Lectio notes take the rungs
+from the office, which lines the psalm into sung lines; `the rungs of the two
+ways` is that table. A prose sitting has no such lining, so its rungs are read
+from the turns. The word count cuts the sitting, as `docs/cut.md` describes,
+and it does not choose them. A clause inside the previous movement is not a
+rung, and two rungs do not split one happening. The count follows the turns: a
+short sitting may have two. Beats are not spaced through the words. Even
+spacing would make each paragraph retell whatever stretch falls between two
+marks, and the turns are not evenly spaced.
+
+The rungs are the note's; the words are the passage's. For each rung, take the
+line that opens its turn, exactly, from within one paragraph of the sitting,
+and set that line at the front of the paragraph. It is the one place the
+passage is copied whole into the note. The sentences after it are the note's
+own: the passage's clause is not continued, and its words are not spliced into
+the note's sentence. List the phrases in `beats` in the order the paragraphs
+already have. The lines between beats stay in the passage. A table of words is
+not a beat. The hand-on comes last and has no beat. The first words of the
+beat's paragraph are the beat's words; that is what lets the reader's eye go
 from the mark in the passage to the paragraph in the note.
 
 ## Where the note appears
@@ -152,7 +175,10 @@ can be reviewed like the episodes. The notes are written, not generated:
   exists. An orphan note fails.
 - A note's beats are exact phrases of its sitting, in order, and each one opens
   a note paragraph. A beat that is missing from the sitting, or a paragraph that
-  does not open with its beat, fails.
+  does not open with its beat, fails. The test checks the trace. It does not
+  judge whether a phrase is a turn, and it does not see a beat that spans a
+  paragraph break: the page marks a beat within one paragraph, so such a beat
+  draws no mark.
 - The markdown reader parses paragraphs, lists, tables, and the inline marks,
   and never treats text as HTML.
 - A sitting with no note still renders, and the notes region is absent.

@@ -224,8 +224,9 @@ A [link](http://example.test) stays text.
     expect(kitchen.title).toBe("The kitchen, first sitting");
     const table = kitchen.blocks.find((block) => block.type === "table");
     if (table?.type !== "table") throw new Error("expected Calypso's table");
-    expect(table.rows).toHaveLength(3);
+    expect(table.rows).toHaveLength(5);
     expect(show(table.rows[0][0])).toBe("<em>Mkgnao</em>");
+    expect(show(table.rows[4][0])).toBe("<em>Mn</em>");
     const list = street.blocks.find((block) => block.type === "list");
     if (list?.type !== "list") throw new Error("expected Calypso's list");
     expect(list.items).toHaveLength(3);

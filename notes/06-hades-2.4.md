@@ -1,46 +1,24 @@
 ---
 title: The burial, fourth sitting
+beats: ["Far away a donkey brayed.", "The gravediggers took up their spades", "I am just taking the names", "Clay, brown, damp"]
 ---
 
-**The donkey brays, and they say you never see a dead one.** *Shame of death.
-They hide. Also poor papa went away.* A sweet air whispers round the bare
-heads. The boy holds the wreath and stares into the black open space. Bloom
-moves behind the caretaker and imagines the room. *Then darkened deathchamber.*
-*Watching is his nose pointed is his jaw sinking are the soles of his feet
-yellow.* *Last act of Lucia.* *Gone at last.* They talk about you a bit, then
-forget. *Even Parnell. Ivy day dying out. Then they follow: dropping into a
-hole one after the other.*
+**Far away a donkey brayed.** They hide the dead. Poor papa went away. Bloom
+thinks the struggle through: the priest, the delirium, the pillow pulled
+away. Then they follow, one after another, into a hole. His own plot is
+towards Finglas. Mamma, and little Rudy.
 
-*We are praying now for the repose of his soul. Hoping you're well and not in
-hell. Nice change of air. Out of the fryingpan of life into the fire of
-purgatory.*
+**The gravediggers took up their spades.** The clods go in. He turns his
+face. If the man were alive all the time. They ought to pierce the heart and
+make sure. The clay falls softer. Out of sight, out of mind. Hats go on. The
+caretaker knows his ground.
 
-Does the caretaker think of his own hole? *Someone walking over it.* Bloom's
-plot is towards Finglas. *Mamma, poor mamma, and little Rudy.*
+**I am just taking the names.** Leopold. And M'Coy, who asked. Charley.
+Hynes writes the macintosh down as M'Intosh. Bloom calls after him. He does
+not hear. The man has vanished.
 
-The spades fling clods in. Bloom turns his face. *And if he was alive all the
-time?* *No, no: he is dead, of course. Of course he is dead. Monday he died.*
-They ought to pierce the heart, or put a telephone in the coffin. *Flag of
-distress.* The clay falls softer. *Begin to be forgotten. Out of sight, out of
-mind.*
+**Clay, brown, damp.** The mound rises. The wreaths are propped. A gravedigger
+coils the coffinband. *His navelcord.* Something is put in his hand, for
+themselves.
 
-The caretaker has had enough. He puts on his hat and goes deftly through the
-maze. Hynes is jotting names. He comes to Bloom. *What is your christian name?
-I'm not sure.* *L. Leopold. And you might put down M'Coy's name too. He asked
-me to.* *Charley. I know. He was on the Freeman once.* Before the morgue, under
-Louis Byrne. *Levanted with the cash of a few ads.* *That was why he asked me
-to. Leave him under an obligation: costs nothing.*
-
-*And tell us, do you know that fellow in the, fellow was over there in the…*
-*Macintosh. Yes I saw him. Where is he now?* *M'Intosh*, Hynes writes. *I don't
-know who he is. Is that his name?* Bloom turns. *I say, Hynes!* He does not
-hear. *Where has he disappeared to? Not a sign.* *Kay ee double ell. Become
-invisible. Good Lord, what became of him?*
-
-A gravedigger comes for an idle spade. *O, excuse me!* The clay rises in the
-hole. Nearly over. The boy props his wreath. The blades are knocked clean on
-the turf. One man walks off with the shouldered spade, *its blade
-blueglancing*. Another coils the coffinband. *His navelcord.* The brother-in-law
-puts something in a free hand. Thanks in silence.
-
-The next sitting leaves the grave. They go round by the chief's.
+They move away without aim.

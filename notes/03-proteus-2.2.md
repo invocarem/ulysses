@@ -1,32 +1,27 @@
 ---
 title: Paris, second sitting
+beats: ["The flood is following me.", "Lord, is he going to attack me?", "Their blood is in me, their lusts my waves.", "I could not save her.", "A woman and a man."]
 ---
 
-**The flood is the tide at his back, and he sits on a rock to watch it.** Over
-the sedge and the oarweeds, the ashplant set in a grike. A bloated dog lies on
-the bladderwrack. A boat's gunwale is sunk in the sand. *Un coche ensablé*,
-Louis Veuillot's phrase for Gautier's prose: Stephen puts it on the shore.
-*These heavy sands are language tide and wind have silted here.* The stoneheaps
-are *Sir Lout's toys*. He takes the giant's voice. *Feefawfum. I zmellz de
-bloodz odz an Iridzman.*
+**The flood is following me.** He sits on a rock to watch it pass. *These
+heavy sands are language tide and wind have silted here.* He tries the
+giant's voice. *Feefawfum.*
 
-A live dog grows out of a point and runs. *Lord, is he going to attack me?*
-Stephen has the stick, and the principle: *You will not be master of others or
-their slave.* Two figures walk shoreward. He calls them *the two maries*. The
-dog is running back to them. *Who?* For a paragraph the beach is older landings.
-Galleys of the Lochlanns, Malachi's collar of gold, whales stranded, the city
-coming down with flayers' knives into the blubber. *Their blood is in me, their
-lusts my waves.*
+**Lord, is he going to attack me?** A live dog grows out of a point. He has
+the stick, and a principle against being master or slave. Two figures walk
+shoreward. He calls them *the two maries*. The dog runs back to them.
 
-The bark reaches him. He stands *pale, silent, bayed about*, and the fear fills
-with pretenders, silken knights and a scullion crowned. Against them he sets
-Mulligan, who saved men from drowning, and himself, shaking at a cur. The
-question is asked in so many words. Would he go in? *I would want to. I would
-try. I am not a strong swimmer.* The basin at Clongowes, the face down in the
-water, *Out quickly, quickly!* Then his mother, in that water. *I could not
-save her. Waters: bitter death: lost.*
+**Their blood is in me, their lusts my waves.** For a moment the beach is
+older landings, the Lochlanns and a stranded whale. He takes the blood as
+his.
 
-*A woman and a man. I see her skirties. Pinned up, I bet.* The dog is drawn
-like a shield, *on a field tenney a buck, trippant, proper, unattired*, and at
-the edge it barks at the waves, *herds of seamorse*. The next sitting gives the
-pair their work, and the dog a name.
+**I could not save her.** The bark reaches him. Mulligan saved men from
+drowning, and he shakes at a cur. Would he go in after the man off Maiden's
+rock? He would want to, and he is not a strong swimmer. The water is his
+mother's. *Waters: bitter death: lost.*
+
+**A woman and a man.** The skirt is pinned up. The dog is drawn as a shield,
+*on a field tenney a buck, trippant, proper, unattired*, and barks at the
+waves.
+
+The next sitting gives the pair their work, and the dog a name.
