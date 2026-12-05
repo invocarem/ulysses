@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <line x1="148" y1="112" x2="288" y2="112" stroke="currentColor" stroke-width="1.75"/>
+  <line x1="288" y1="112" x2="314" y2="112" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="36" y="60" width="112" height="104" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="36" y="52" font-size="12" fill="currentColor">St Stephen's green</text>
+  <text x="156" y="104" font-size="12" fill="currentColor">Hume street</text>
+  <text x="246" y="132" font-size="12" fill="currentColor">Ely place</text>
+</svg>

@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
     "doc": "vitest run --mode doc src/reader/cut-doc.test.ts",
+    "map": "node scripts/map.mjs",
     "cap:sync": "npm run build && npx cap sync ios",
     "ios:open": "npx cap open ios",
     "ios:run": "npx cap run ios",

@@ -88,6 +88,9 @@ board is a new file and not a new picture. A place outside its board is still
 an entry: the slip gives the prose and leaves the map out, rather than pin
 the point off the sheet.
 
+The sheets themselves — how a board is written, generated, and checked — are in
+`docs/maps.md`. The drawing is ours, and the pin is the place.
+
 The mark is the place, not a footprint. Proteus stands on the strand. The
 text says *Here* and does not give a step we can survey, so the strand is
 marked as the strand. The selected place is the mark. When the episode's
@@ -109,6 +112,43 @@ Townsend street, and Westland row. Those four are drawn, so the turn inland
 can be seen. The quay and Lime street are entries. Townsend street and
 Westland row are on the sheet for the sake of that turn; each becomes a file
 when a selection needs it, and the sheet is already large enough.
+
+### The green
+
+The green is the ground south of the Liffey that the city sheet does not hold:
+St Stephen's green, and Hume street running east from it into Ely place. The
+city sheet is the walk in Lotus Eaters and no further, so a street that is a
+thought in Hades and not a step is drawn here. The pin is Hume street, where
+Tweedy had his office; the book gives the street and no door.
+
+### The canal
+
+The canal is the way in from the west that no city sheet holds: the Royal canal
+running east to Dublin, with Leixlip and Clonsilla on it, the locks ticked below
+the line, and Crossguns bridge at the city end. Bloom sends a barge down it in
+Hades, *lock by lock to Dublin*; the carriage crosses the bridge on its way to
+Glasnevin, turning right at Dunphy's corner a moment before it. The pins are
+Clonsilla at its lock and Dunphy's at the corner.
+
+### Dorset street
+
+Dorset street is the road north out of Dublin that no sheet holds. The sheet
+joins it to the streets it meets: the North Circular road at the north, where
+the road runs on as Phibsborough road, and Blessington street, where the upper
+half becomes the lower. O'Rourke's pub is drawn at the lower end, on the
+doorway side. Bloom turns into it in Calypso and greets Larry O'Rourke through
+that doorway, then walks back along it reading the Agendath Netaim
+advertisement; the car jingles into it in Sirens, and in Circe its shopkeepers
+throw their wares at Bloom. The pin is the street.
+
+### Berkeley road
+
+Berkeley road is the street north of the city that the Dorset street sheet does
+not hold. The sheet joins it at both ends: Blessington street at the south, the
+North Circular road at the north, with the Basin off Blessington street between
+the two roads. In Calypso the morning comes running from it, *in slim sandals,
+along the brightening footpath*. The pin is the street. The Berkeley street of
+Hades is another street, and it has no file.
 
 ### Strasburg terrace
 
@@ -315,7 +355,10 @@ place and the theme stay the only things the page writes.
   drawing without a viewBox fails.
 - The terrace's position falls inside the bay board, and its pin falls inside
   that view. Lime street's position falls inside the city board, and its pin
-  falls inside that view.
+  falls inside that view. Hume street's position falls inside the green board.
+  Clonsilla's falls inside the canal board, and so does Dunphy's corner's.
+  Dorset street's falls inside its own board. Berkeley road's falls inside its
+  own, and O'Rourke's inside the Dorset street board.
 - The body parses with the note reader, and text is never treated as HTML.
 - A `.md` file in `places/` or `people/` that does not parse fails. An empty
   folder is not an error: a book with no places yet still reads.

@@ -16,9 +16,11 @@ beside the passage, and a sitting without one still opens and reads.
 | `docs/cut.md` | the cut as it stands: each episode's sections and sittings, generated |
 | `docs/notes.md` | what a note is, how it is named, and where it appears |
 | `docs/lookup.md` | a selected word: a map for a place, an entry for a person |
+| `docs/maps.md` | the drawings: a board's tables, `npm run map`, and the pin rule |
 | `docs/ios.md` | the iPhone app: what the shell is, and how to build it on a Mac |
+| `maps/` | the drawings' geometry: one markdown table per board, rendered by `npm run map` |
 | `capacitor.config.ts` | the app id, the name, and the folder the phone is handed |
-| `assets/` | the drawings the icon and the splash are cut from |
+| `assets/` | the drawings, generated from `maps/`, and the icon and splash sources |
 | `ios/` | the Xcode project the app is built from |
 | `index.html` | the page |
 

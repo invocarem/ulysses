@@ -169,6 +169,252 @@ describe("matching a name", () => {
     expect(matchEntry("Kinch", lookupEntries, "telemachus")).toBeUndefined();
   });
 
+  test("Corny Kelleher is the undertaker's man, and crosses the book", () => {
+    for (const episode of [
+      "lotus-eaters",
+      "hades",
+      "lestrygonians",
+      "wandering-rocks",
+      "cyclops",
+      "circe",
+      "eumaeus",
+    ]) {
+      expect(matchEntry("Corny Kelleher", lookupEntries, episode)?.entry.id).toBe("corny-kelleher");
+    }
+    expect(matchEntry("Kelleher", lookupEntries, "hades")?.entry.id).toBe("corny-kelleher");
+    expect(matchEntry("Kelleher", lookupEntries, "hades")?.heading).toBe("Cornelius Kelleher");
+    expect(matchEntry("Cornelius Kelleher", lookupEntries, "cyclops")?.entry.id).toBe("corny-kelleher");
+    expect(matchEntry("Corny", lookupEntries, "lotus-eaters")?.entry.id).toBe("corny-kelleher");
+  });
+
+  test("Martin Cunningham is the carriage and the whip, across the book", () => {
+    for (const episode of [
+      "hades",
+      "wandering-rocks",
+      "cyclops",
+      "circe",
+      "eumaeus",
+      "lotus-eaters",
+      "aeolus",
+      "ithaca",
+      "penelope",
+    ]) {
+      expect(matchEntry("Martin Cunningham", lookupEntries, episode)?.entry.id).toBe("martin-cunningham");
+    }
+    expect(matchEntry("Cunningham", lookupEntries, "circe")?.heading).toBe("Martin Cunningham");
+    expect(matchEntry("Martin", lookupEntries, "hades")?.entry.id).toBe("martin-cunningham");
+  });
+
+  test("Power is the man and not the whiskey, and Fleming is the charwoman", () => {
+    for (const episode of [
+      "hades",
+      "wandering-rocks",
+      "cyclops",
+      "circe",
+      "lestrygonians",
+      "ithaca",
+      "eumaeus",
+      "penelope",
+    ]) {
+      expect(matchEntry("Jack Power", lookupEntries, episode)?.entry.id).toBe("jack-power");
+    }
+    expect(matchEntry("Power", lookupEntries, "hades")?.heading).toBe("Jack Power");
+    expect(matchEntry("Power", lookupEntries, "sirens")).toBeUndefined();
+    expect(matchEntry("Mr Power", lookupEntries, "hades")).toBeUndefined();
+    expect(matchEntry("John", lookupEntries, "eumaeus")?.entry.id).toBe("sir-john-rogersons-quay");
+    for (const episode of ["hades", "ithaca", "penelope"]) {
+      expect(matchEntry("Fleming", lookupEntries, episode)?.entry.id).toBe("mrs-fleming");
+    }
+    expect(matchEntry("Fleming", lookupEntries, "lotus-eaters")).toBeUndefined();
+    expect(matchEntry("Mrs", lookupEntries, "hades")).toBeUndefined();
+  });
+
+  test("Hume street is the place on the green board", () => {
+    const hit = matchEntry("Hume street", lookupEntries, "hades");
+    expect(hit?.entry.kind).toBe("place");
+    expect(hit?.entry.id).toBe("hume-street");
+    expect(hit?.heading).toBe("Hume street");
+    expect(matchEntry("Hume", lookupEntries, "hades")?.entry.id).toBe("hume-street");
+    const hume = lookupEntries.find((entry) => entry.id === "hume-street");
+    if (hume?.kind !== "place") throw new Error("expected Hume street");
+    expect(hume.drawing).toBe("dublin-green");
+    const board = lookupBoards.find((item) => item.id === "dublin-green");
+    if (!board?.view) throw new Error("expected the green board");
+    expect(board.view.width).toBeGreaterThan(0);
+    expect(hume.x).toBeGreaterThanOrEqual(0);
+    expect(hume.x).toBeLessThanOrEqual(1);
+    expect(hume.y).toBeGreaterThanOrEqual(0);
+    expect(hume.y).toBeLessThanOrEqual(1);
+  });
+
+  test("Mary Anderson is the touring artist of Hades, and no other Anderson", () => {
+    expect(matchEntry("Mary Anderson", lookupEntries, "hades")?.entry.id).toBe("mary-anderson");
+    expect(matchEntry("Mary Anderson", lookupEntries, "hades")?.heading).toBe("Mary Anderson");
+    expect(matchEntry("Anderson", lookupEntries, "hades")?.entry.id).toBe("mary-anderson");
+    expect(matchEntry("Mary", lookupEntries, "hades")?.entry.id).toBe("mary-anderson");
+    expect(matchEntry("Anderson", lookupEntries, "wandering-rocks")).toBeUndefined();
+    expect(matchEntry("Anderson", lookupEntries, "cyclops")).toBeUndefined();
+    expect(matchEntry("Mary", lookupEntries, "circe")).toBeUndefined();
+  });
+
+  test("Smith O'Brien is the statue and the duellist, and no other O'Brien", () => {
+    expect(matchEntry("Smith O'Brien", lookupEntries, "hades")?.entry.id).toBe("smith-obrien");
+    expect(matchEntry("Smith O'Brien", lookupEntries, "circe")?.entry.id).toBe("smith-obrien");
+    expect(matchEntry("O'Brien", lookupEntries, "hades")?.entry.id).toBe("smith-obrien");
+    expect(matchEntry("O'Brien", lookupEntries, "ithaca")).toBeUndefined();
+    expect(matchEntry("O'Brien", lookupEntries, "eumaeus")).toBeUndefined();
+    expect(matchEntry("O'Brien", lookupEntries, "calypso")).toBeUndefined();
+  });
+
+  test("Hugh Boylan is the real name, and Blazes crosses the book", () => {
+    for (const episode of [
+      "calypso",
+      "hades",
+      "lestrygonians",
+      "sirens",
+      "wandering-rocks",
+      "cyclops",
+      "circe",
+      "eumaeus",
+      "ithaca",
+      "penelope",
+    ]) {
+      expect(matchEntry("Blazes Boylan", lookupEntries, episode)?.entry.id).toBe("hugh-boylan");
+    }
+    expect(matchEntry("Hugh Boylan", lookupEntries, "penelope")?.entry.id).toBe("hugh-boylan");
+    expect(matchEntry("Hugh Boylan", lookupEntries, "penelope")?.heading).toBe("Hugh Boylan");
+    expect(matchEntry("Boylan", lookupEntries, "sirens")?.heading).toBe("Blazes Boylan");
+    expect(matchEntry("Blazes", lookupEntries, "penelope")?.entry.id).toBe("hugh-boylan");
+    expect(matchEntry("Hugh", lookupEntries, "wandering-rocks")?.entry.id).toBe("hugh-boylan");
+  });
+
+  test("Werner, Doyle and MacCormack are the tour's hopes, each where it is meant", () => {
+    expect(matchEntry("Louis Werner", lookupEntries, "hades")?.entry.id).toBe("louis-werner");
+    expect(matchEntry("Lewis Werner", lookupEntries, "wandering-rocks")?.entry.id).toBe("louis-werner");
+    expect(matchEntry("Werner", lookupEntries, "wandering-rocks")?.heading).toBe("Louis Werner");
+    expect(matchEntry("Werner", lookupEntries, "sirens")).toBeUndefined();
+
+    expect(matchEntry("J. C. Doyle", lookupEntries, "hades")?.entry.id).toBe("j-c-doyle");
+    expect(matchEntry("J. C. Doyle", lookupEntries, "calypso")?.entry.id).toBe("j-c-doyle");
+    expect(matchEntry("Doyle", lookupEntries, "hades")?.heading).toBe("J. C. Doyle");
+    expect(matchEntry("Doyle", lookupEntries, "ithaca")).toBeUndefined();
+    expect(matchEntry("Doyle", lookupEntries, "penelope")).toBeUndefined();
+
+    expect(matchEntry("John MacCormack", lookupEntries, "hades")?.entry.id).toBe("john-maccormack");
+    expect(matchEntry("MacCormack", lookupEntries, "hades")?.heading).toBe("John MacCormack");
+    expect(matchEntry("MacCormack", lookupEntries, "calypso")).toBeUndefined();
+  });
+
+  test("John Barleycorn is the drink, and John is now a miss in Hades", () => {
+    expect(matchEntry("John Barleycorn", lookupEntries, "hades")?.entry.id).toBe("john-barleycorn");
+    expect(matchEntry("Barleycorn", lookupEntries, "hades")?.heading).toBe("John Barleycorn");
+    expect(matchEntry("Barleycorn", lookupEntries, "sirens")).toBeUndefined();
+    expect(matchEntry("John", lookupEntries, "hades")).toBeUndefined();
+    expect(matchEntry("John", lookupEntries, "eumaeus")?.entry.id).toBe("sir-john-rogersons-quay");
+  });
+
+  test("Kernan is the tea merchant of the funeral, and no other Kernan", () => {
+    for (const episode of [
+      "hades",
+      "lotus-eaters",
+      "lestrygonians",
+      "sirens",
+      "wandering-rocks",
+      "circe",
+      "eumaeus",
+      "ithaca",
+      "penelope",
+    ]) {
+      expect(matchEntry("Tom Kernan", lookupEntries, episode)?.entry.id).toBe("thomas-kernan");
+    }
+    expect(matchEntry("Kernan", lookupEntries, "hades")?.heading).toBe("Thomas Kernan");
+    expect(matchEntry("Thomas Kernan", lookupEntries, "ithaca")?.entry.id).toBe("thomas-kernan");
+    expect(matchEntry("Tom", lookupEntries, "sirens")?.entry.id).toBe("thomas-kernan");
+    expect(matchEntry("Thomas", lookupEntries, "cyclops")?.entry.id).toBe("thomas-kernan");
+    expect(matchEntry("McKernan", lookupEntries, "nestor")).toBeUndefined();
+  });
+
+  test("Clonsilla is the place on the canal board", () => {
+    const hit = matchEntry("Clonsilla", lookupEntries, "hades");
+    expect(hit?.entry.kind).toBe("place");
+    expect(hit?.entry.id).toBe("clonsilla");
+    expect(hit?.heading).toBe("Clonsilla");
+    const place = lookupEntries.find((entry) => entry.id === "clonsilla");
+    if (place?.kind !== "place") throw new Error("expected Clonsilla");
+    expect(place.drawing).toBe("dublin-canal");
+    const board = lookupBoards.find((item) => item.id === "dublin-canal");
+    if (!board?.view) throw new Error("expected the canal board");
+    expect(place.x).toBeGreaterThanOrEqual(0);
+    expect(place.x).toBeLessThanOrEqual(1);
+    expect(place.y).toBeGreaterThanOrEqual(0);
+    expect(place.y).toBeLessThanOrEqual(1);
+  });
+
+  test("Dunphy's corner is the place on the canal board", () => {
+    const hit = matchEntry("Dunphy's corner", lookupEntries, "hades");
+    expect(hit?.entry.kind).toBe("place");
+    expect(hit?.entry.id).toBe("dunphys-corner");
+    expect(hit?.heading).toBe("Dunphy's corner");
+    expect(matchEntry("Dunphy’s", lookupEntries, "hades")?.entry.id).toBe("dunphys-corner");
+    expect(matchEntry("Dunphy", lookupEntries, "hades")?.heading).toBe("Dunphy's corner");
+    const place = lookupEntries.find((entry) => entry.id === "dunphys-corner");
+    if (place?.kind !== "place") throw new Error("expected Dunphy's corner");
+    expect(place.drawing).toBe("dublin-canal");
+  });
+
+  test("Dorset street is the place on its own board", () => {
+    const hit = matchEntry("Dorset street", lookupEntries, "calypso");
+    expect(hit?.entry.kind).toBe("place");
+    expect(hit?.entry.id).toBe("dorset-street");
+    expect(hit?.heading).toBe("Dorset street");
+    expect(matchEntry("Dorset", lookupEntries, "sirens")?.entry.id).toBe("dorset-street");
+    const place = lookupEntries.find((entry) => entry.id === "dorset-street");
+    if (place?.kind !== "place") throw new Error("expected Dorset street");
+    expect(place.drawing).toBe("dublin-dorset");
+    const board = lookupBoards.find((item) => item.id === "dublin-dorset");
+    if (!board?.view) throw new Error("expected the Dorset street board");
+    expect(place.x).toBeGreaterThanOrEqual(0);
+    expect(place.x).toBeLessThanOrEqual(1);
+    expect(place.y).toBeGreaterThanOrEqual(0);
+    expect(place.y).toBeLessThanOrEqual(1);
+  });
+
+  test("Berkeley road is the place on its own board, and Berkeley street is not it", () => {
+    const hit = matchEntry("Berkeley road", lookupEntries, "calypso");
+    expect(hit?.entry.kind).toBe("place");
+    expect(hit?.entry.id).toBe("berkeley-road");
+    expect(hit?.heading).toBe("Berkeley road");
+    expect(matchEntry("Berkeley", lookupEntries, "calypso")?.entry.id).toBe("berkeley-road");
+    expect(matchEntry("Berkeley street", lookupEntries, "hades")).toBeUndefined();
+    const place = lookupEntries.find((entry) => entry.id === "berkeley-road");
+    if (place?.kind !== "place") throw new Error("expected Berkeley road");
+    expect(place.drawing).toBe("dublin-berkeley");
+    const board = lookupBoards.find((item) => item.id === "dublin-berkeley");
+    if (!board?.view) throw new Error("expected the Berkeley road board");
+    expect(place.x).toBeGreaterThanOrEqual(0);
+    expect(place.x).toBeLessThanOrEqual(1);
+    expect(place.y).toBeGreaterThanOrEqual(0);
+    expect(place.y).toBeLessThanOrEqual(1);
+  });
+
+  test("O'Rourke's is the pub on the Dorset street board", () => {
+    const hit = matchEntry("Larry O'Rourke's", lookupEntries, "calypso");
+    expect(hit?.entry.kind).toBe("place");
+    expect(hit?.entry.id).toBe("larry-orourkes");
+    expect(hit?.heading).toBe("Larry O'Rourke's");
+    expect(matchEntry("O'Rourke's", lookupEntries, "calypso")?.entry.id).toBe("larry-orourkes");
+    expect(matchEntry("O’Rourke’s", lookupEntries, "calypso")?.entry.id).toBe("larry-orourkes");
+    const place = lookupEntries.find((entry) => entry.id === "larry-orourkes");
+    if (place?.kind !== "place") throw new Error("expected O'Rourke's");
+    expect(place.drawing).toBe("dublin-dorset");
+    const board = lookupBoards.find((item) => item.id === "dublin-dorset");
+    if (!board?.view) throw new Error("expected the Dorset street board");
+    expect(place.x).toBeGreaterThanOrEqual(0);
+    expect(place.x).toBeLessThanOrEqual(1);
+    expect(place.y).toBeGreaterThanOrEqual(0);
+    expect(place.y).toBeLessThanOrEqual(1);
+  });
+
   test("John Rogerson is the quay, and John quay is not", () => {
     const hit = matchEntry("John Rogerson", lookupEntries);
     expect(hit?.entry.id).toBe("sir-john-rogersons-quay");
@@ -291,6 +537,53 @@ describe("the files", () => {
     expect(body.querySelector("script")).toBeNull();
     expect(body.querySelector("em")?.textContent).toBe("here");
     expect(body.textContent).toContain("<script>alert(1)</script>");
+  });
+});
+
+describe("the boards", () => {
+  function distanceToSegment(
+    x: number,
+    y: number,
+    line: { x1: number; y1: number; x2: number; y2: number },
+  ): number {
+    const dx = line.x2 - line.x1;
+    const dy = line.y2 - line.y1;
+    const length = dx * dx + dy * dy;
+    if (length === 0) return Math.hypot(x - line.x1, y - line.y1);
+    const t = Math.max(0, Math.min(1, ((x - line.x1) * dx + (y - line.y1) * dy) / length));
+    return Math.hypot(x - (line.x1 + t * dx), y - (line.y1 + t * dy));
+  }
+
+  test("every pin sits on a line or in a box of its own board", () => {
+    for (const entry of lookupEntries) {
+      if (entry.kind !== "place") continue;
+      const board = lookupBoards.find((item) => item.id === entry.drawing);
+      if (!board?.view) throw new Error(`${entry.id} names no board with a view`);
+      const doc = new DOMParser().parseFromString(board.svg, "image/svg+xml");
+      const x = entry.x * board.view.width;
+      const y = entry.y * board.view.height;
+      const lines = Array.from(doc.querySelectorAll("line")).map((line) => ({
+        x1: Number(line.getAttribute("x1")),
+        y1: Number(line.getAttribute("y1")),
+        x2: Number(line.getAttribute("x2")),
+        y2: Number(line.getAttribute("y2")),
+      }));
+      const rects = Array.from(doc.querySelectorAll("rect")).map((rect) => ({
+        x: Number(rect.getAttribute("x")),
+        y: Number(rect.getAttribute("y")),
+        width: Number(rect.getAttribute("width")),
+        height: Number(rect.getAttribute("height")),
+      }));
+      const onLine = lines.some((line) => distanceToSegment(x, y, line) <= 1);
+      const inBox = rects.some(
+        (rect) =>
+          x >= rect.x - 1 &&
+          x <= rect.x + rect.width + 1 &&
+          y >= rect.y - 1 &&
+          y <= rect.y + rect.height + 1,
+      );
+      expect(onLine || inBox, `${entry.id} floats on ${board.id}`).toBe(true);
+    }
   });
 });
 
@@ -435,5 +728,156 @@ describe("the slip", () => {
     show(sittingHash("Dr Malachi Mulligan, sex specialist"));
     release(selectPhrase("Mulligan"));
     expect(document.querySelector(".slip h2")?.textContent).toBe("Malachi Mulligan");
+  });
+
+  test("Corny Kelleher opens in Lotus Eaters, on the job he bagged", () => {
+    show(sittingHash("Daresay Corny Kelleher"));
+    release(selectPhrase("Corny Kelleher"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Corny Kelleher");
+    expect(slip?.textContent).toContain("O'Neill");
+    expect(slip?.querySelector("svg")).toBeNull();
+  });
+
+  test("Martin Cunningham opens in Hades, at the carriage", () => {
+    show(sittingHash("poked his silkhatted head"));
+    release(selectPhrase("Martin Cunningham"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Martin Cunningham");
+    expect(slip?.textContent).toContain("whip");
+    expect(slip?.querySelector("svg")).toBeNull();
+  });
+
+  test("Mr Power opens in the carriage, and Mrs Fleming at her darning", () => {
+    show(sittingHash("poked his silkhatted head"));
+    release(selectPhrase("Power"));
+    const power = document.querySelector(".slip");
+    expect(power?.querySelector("h2")?.textContent).toBe("Jack Power");
+    expect(power?.textContent).toContain("G man");
+
+    show(sittingHash("Mrs Fleming had darned these socks better"));
+    release(selectPhrase("Fleming"));
+    const fleming = document.querySelector(".slip");
+    expect(fleming?.querySelector("h2")?.textContent).toBe("Fleming");
+    expect(fleming?.textContent).toContain("charwoman");
+    expect(fleming?.querySelector("svg")).toBeNull();
+  });
+
+  test("Hume street opens in Hades, with the green board and its pin", () => {
+    show(sittingHash("Had his office in Hume street"));
+    release(selectPhrase("Hume street"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Hume street");
+    expect(slip?.querySelector("svg")).not.toBeNull();
+    expect(slip?.textContent).toContain("Tweedy");
+    expect(slip?.textContent).toContain("crown solicitor");
+  });
+
+  test("Mary Anderson opens in the carriage, on the concert tour", () => {
+    show(sittingHash("Mary Anderson is up there now"));
+    release(selectPhrase("Mary Anderson"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Mary Anderson");
+    expect(slip?.textContent).toContain("concert tour");
+    expect(slip?.querySelector("svg")).toBeNull();
+  });
+
+  test("Smith O'Brien opens in Hades, at the flowers", () => {
+    show(sittingHash("Must be his deathday"));
+    release(selectPhrase("Smith O’Brien"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Smith O'Brien");
+    expect(slip?.textContent).toContain("Van Diemen's Land");
+    expect(slip?.querySelector("svg")).toBeNull();
+  });
+
+  test("Boylan opens in Hades, airing his quiff", () => {
+    show(sittingHash("There he is airing his quiff"));
+    release(selectPhrase("Blazes Boylan"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Blazes Boylan");
+    expect(slip?.textContent).toContain("tan shoes");
+    expect(slip?.querySelector("svg")).toBeNull();
+  });
+
+  test("MacCormack opens in Hades, and Doyle again in Calypso", () => {
+    show(sittingHash("John MacCormack I hope"));
+    release(selectPhrase("John MacCormack"));
+    const mac = document.querySelector(".slip");
+    expect(mac?.querySelector("h2")?.textContent).toBe("John MacCormack");
+    expect(mac?.textContent).toContain("Feis Ceoil");
+
+    show(sittingHash("Là ci darem with J. C. Doyle"));
+    release(selectPhrase("J. C. Doyle"));
+    const doyle = document.querySelector(".slip");
+    expect(doyle?.querySelector("h2")?.textContent).toBe("J. C. Doyle");
+    expect(doyle?.textContent).toContain("Là ci darem");
+  });
+
+  test("John Barleycorn opens in Hades, on the blazing face", () => {
+    show(sittingHash("Too much John Barleycorn"));
+    release(selectPhrase("John Barleycorn"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("John Barleycorn");
+    expect(slip?.textContent).toContain("personification");
+    expect(slip?.querySelector("svg")).toBeNull();
+  });
+
+  test("Kernan opens in Hades, on the insurance and the tea", () => {
+    show(sittingHash("the policy was heavily mortgaged"));
+    release(selectPhrase("Kernan"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Thomas Kernan");
+    expect(slip?.textContent).toContain("Pulbrook");
+    expect(slip?.querySelector("svg")).toBeNull();
+  });
+
+  test("Clonsilla opens in Hades, with the canal board and its lock", () => {
+    show(sittingHash("dicky meat off the train at Clonsilla"));
+    release(selectPhrase("Clonsilla"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Clonsilla");
+    expect(slip?.querySelector("svg")).not.toBeNull();
+    expect(slip?.textContent).toContain("Royal canal");
+    expect(slip?.textContent).toContain("Leixlip");
+  });
+
+  test("Dunphy's opens in Hades, at the corner before the bridge", () => {
+    show(sittingHash("as the carriage turned right"));
+    release(selectPhrase("Dunphy’s"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Dunphy's corner");
+    expect(slip?.querySelector("svg")).not.toBeNull();
+    expect(slip?.textContent).toContain("Crossguns");
+    expect(slip?.textContent).toContain("Tiptop position");
+  });
+
+  test("Dorset street opens in Calypso, on the walk back", () => {
+    show(sittingHash("Turning into Dorset street"));
+    release(selectPhrase("Dorset street"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Dorset street");
+    expect(slip?.querySelector("svg")).not.toBeNull();
+    expect(slip?.textContent).toContain("Agendath Netaim");
+    expect(slip?.textContent).toContain("O'Rourke");
+  });
+
+  test("Berkeley road opens in Calypso, on the sunlight", () => {
+    show(sittingHash("Quick warm sunlight came running from Berkeley Road"));
+    release(selectPhrase("Berkeley Road"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Berkeley road");
+    expect(slip?.querySelector("svg")).not.toBeNull();
+    expect(slip?.textContent).toContain("slim sandals");
+    expect(slip?.textContent).toContain("the Basin");
+  });
+
+  test("O'Rourke's opens in Calypso, on the doorway", () => {
+    show(sittingHash("He approached Larry O’Rourke"));
+    release(selectPhrase("Larry O’Rourke’s"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Larry O'Rourke's");
+    expect(slip?.querySelector("svg")).not.toBeNull();
+    expect(slip?.textContent).toContain("city traffic");
   });
 });
