@@ -1,9 +1,10 @@
 /**
  * A place or a person opened from a selection in the passage. The files are
- * written by hand, like notes. The match is the list of names. The 1922 text
- * is not marked up.
+ * written by hand, like notes. The match is the list of names, and a person may
+ * name the episodes its slip opens in. The 1922 text is not marked up.
  */
 
+import { episodes } from "../content/ulysses/episodes";
 import { parseNote, type Block } from "./note";
 
 export type Place = {
@@ -24,6 +25,8 @@ export type Person = {
   kind: "person";
   id: string;
   names: string[];
+  /** The episodes the slip opens in, by slug. Absent means every episode. */
+  episodes?: string[];
   blocks: Block[];
 };
 
@@ -106,21 +109,27 @@ function covers(selection: string[], name: string[]): boolean {
 }
 
 /**
- * The one entry a selection names. A miss, a selection longer than every
- * listed name, and a selection two entries would claim all return nothing.
+ * The one entry a selection names, in the episode the reader is in. A person
+ * listed for some episodes opens in those only, and one with no list opens
+ * everywhere. A miss, a selection longer than every listed name, and a
+ * selection two entries would claim all return nothing.
  */
-export function matchEntry(selection: string, entries: Entry[]): Hit | undefined {
+export function matchEntry(selection: string, entries: Entry[], episode?: string): Hit | undefined {
   const trimmed = selection.trim();
   if (!trimmed) return undefined;
+  const open = entries.filter(
+    (entry) =>
+      entry.kind !== "person" || !entry.episodes || (episode !== undefined && entry.episodes.includes(episode)),
+  );
   let longest = 0;
-  for (const entry of entries) {
+  for (const entry of open) {
     for (const name of entry.names) longest = Math.max(longest, name.length);
   }
   if (trimmed.length > longest) return undefined;
   const wanted = wordsOf(trimmed);
   if (wanted.length === 0) return undefined;
   const hits: Hit[] = [];
-  for (const entry of entries) {
+  for (const entry of open) {
     const matched = entry.names.filter((name) => covers(wanted, wordsOf(name)));
     if (matched.length === 0) continue;
     const heading = matched.reduce((best, name) => (name.length > best.length ? name : best));
@@ -183,6 +192,7 @@ function fraction(fields: Map<string, Field>, key: string): number {
 
 export function parsePlace(id: string, source: string): Place {
   const { fields, body } = readHeader(source);
+  if (fields.has("episodes")) throw new Error(`${id} lists episodes, and a place does not`);
   const drawing = fields.get("drawing");
   if (typeof drawing !== "string" || !drawing) throw new Error(`${id} names no drawing`);
   const episodePlace = fields.get("episodePlace");
@@ -199,9 +209,26 @@ export function parsePlace(id: string, source: string): Place {
   return place;
 }
 
+/** The episodes a person file lists. Absent means every episode. */
+function episodesOf(fields: Map<string, Field>, id: string): string[] | undefined {
+  const listed = fields.get("episodes");
+  if (listed === undefined) return undefined;
+  if (!Array.isArray(listed)) throw new Error(`${id} writes episodes as one value, and it is a list`);
+  if (listed.length === 0) throw new Error(`${id} lists episodes and names none`);
+  return listed;
+}
+
 export function parsePerson(id: string, source: string): Person {
   const { fields, body } = readHeader(source);
-  return { kind: "person", id, names: namesOf(fields), blocks: parseNote(body).blocks };
+  for (const key of fields.keys()) {
+    if (key !== "names" && key !== "episodes") {
+      throw new Error(`${id} has a header field that is neither names nor episodes: ${key}`);
+    }
+  }
+  const person: Person = { kind: "person", id, names: namesOf(fields), blocks: parseNote(body).blocks };
+  const listed = episodesOf(fields, id);
+  if (listed) person.episodes = listed;
+  return person;
 }
 
 /** The viewBox size. Missing or empty means the drawing cannot hold a pin. */
@@ -215,9 +242,9 @@ export function viewBoxOf(svg: string): { width: number; height: number } | unde
 }
 
 /**
- * Listed names are unique, one entry stands for one episode place, and every
- * place sits on a board that can hold it. An empty list is a book with no
- * places yet, and that is allowed.
+ * Listed names are unique, one entry stands for one episode place, every place
+ * sits on a board that can hold it, and a person opens only in episodes the
+ * book has. An empty list is a book with no places yet, and that is allowed.
  */
 export function checkLookup(entries: Entry[], drawings: Board[]): void {
   const seen = new Map<string, string>();
@@ -229,12 +256,19 @@ export function checkLookup(entries: Entry[], drawings: Board[]): void {
       seen.set(key, entry.id);
     }
   }
-  const episodes = new Map<string, string>();
+  const known = new Set(episodes.map((episode) => episode.slug));
+  for (const entry of entries) {
+    if (entry.kind !== "person" || !entry.episodes) continue;
+    for (const slug of entry.episodes) {
+      if (!known.has(slug)) throw new Error(`${entry.id} lists ${slug}, which is no episode`);
+    }
+  }
+  const episodePlaces = new Map<string, string>();
   for (const entry of entries) {
     if (entry.kind !== "place" || !entry.episodePlace) continue;
-    const prior = episodes.get(entry.episodePlace);
+    const prior = episodePlaces.get(entry.episodePlace);
     if (prior) throw new Error(`${entry.episodePlace} is on ${prior} and ${entry.id}`);
-    episodes.set(entry.episodePlace, entry.id);
+    episodePlaces.set(entry.episodePlace, entry.id);
   }
   const boards = new Map(drawings.map((drawing) => [drawing.id, drawing]));
   for (const drawing of drawings) {

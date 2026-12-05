@@ -18,6 +18,8 @@ export type WorkBook = {
 
 export type WorkEpisode = {
   number: number;
+  /** Stable id, the name a person file lists in `episodes`. */
+  slug: string;
   title: string;
   hour: string;
   place: string;

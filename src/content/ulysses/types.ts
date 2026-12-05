@@ -72,6 +72,11 @@ export type SectionPlan = {
 
 export type Episode = {
   number: number;
+  /**
+   * Stable id, and the name a person file lists in `episodes`: `nestor` for
+   * the sections `nestor-1` and `nestor-2`. It is not the title.
+   */
+  slug: string;
   book: BookId;
   title: string;
   /** Gilbert's schema, facts only. See the note at the head of `episodes.ts`. */

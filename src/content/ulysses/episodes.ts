@@ -33,6 +33,7 @@ export const books: Book[] = [
 export const episodes: Episode[] = [
   {
     number: 1,
+    slug: "telemachus",
     book: "i",
     title: "Telemachus",
     hour: "8.00 a.m.",
@@ -52,6 +53,7 @@ export const episodes: Episode[] = [
   },
   {
     number: 2,
+    slug: "nestor",
     book: "i",
     title: "Nestor",
     hour: "10.00 a.m.",
@@ -68,6 +70,7 @@ export const episodes: Episode[] = [
   },
   {
     number: 3,
+    slug: "proteus",
     book: "i",
     title: "Proteus",
     hour: "11.00 a.m.",
@@ -91,6 +94,7 @@ export const episodes: Episode[] = [
   },
   {
     number: 4,
+    slug: "calypso",
     book: "ii",
     title: "Calypso",
     hour: "8.00 a.m.",
@@ -123,6 +127,7 @@ export const episodes: Episode[] = [
   },
   {
     number: 5,
+    slug: "lotus-eaters",
     book: "ii",
     title: "Lotus Eaters",
     hour: "10.00 a.m.",
@@ -146,6 +151,7 @@ export const episodes: Episode[] = [
   },
   {
     number: 6,
+    slug: "hades",
     book: "ii",
     title: "Hades",
     hour: "11.00 a.m.",
@@ -165,6 +171,7 @@ export const episodes: Episode[] = [
   },
   {
     number: 7,
+    slug: "aeolus",
     book: "ii",
     title: "Aeolus",
     hour: "12.00 noon",
@@ -188,6 +195,7 @@ export const episodes: Episode[] = [
   },
   {
     number: 8,
+    slug: "lestrygonians",
     book: "ii",
     title: "Lestrygonians",
     hour: "1.00 p.m.",
@@ -211,6 +219,7 @@ export const episodes: Episode[] = [
   },
   {
     number: 9,
+    slug: "scylla-and-charybdis",
     book: "ii",
     title: "Scylla and Charybdis",
     hour: "2.00 p.m.",
@@ -234,6 +243,7 @@ export const episodes: Episode[] = [
   },
   {
     number: 10,
+    slug: "wandering-rocks",
     book: "ii",
     title: "Wandering Rocks",
     hour: "3.00 p.m.",
@@ -302,6 +312,7 @@ export const episodes: Episode[] = [
   },
   {
     number: 11,
+    slug: "sirens",
     book: "ii",
     title: "Sirens",
     hour: "4.00 p.m.",
@@ -325,6 +336,7 @@ export const episodes: Episode[] = [
   },
   {
     number: 12,
+    slug: "cyclops",
     book: "ii",
     title: "Cyclops",
     hour: "5.00 p.m.",
@@ -348,6 +360,7 @@ export const episodes: Episode[] = [
   },
   {
     number: 13,
+    slug: "nausicaa",
     book: "ii",
     title: "Nausicaa",
     hour: "8.00 p.m.",
@@ -365,6 +378,7 @@ export const episodes: Episode[] = [
   },
   {
     number: 14,
+    slug: "oxen-of-the-sun",
     book: "ii",
     title: "Oxen of the Sun",
     hour: "10.00 p.m.",
@@ -434,6 +448,7 @@ export const episodes: Episode[] = [
   },
   {
     number: 15,
+    slug: "circe",
     book: "ii",
     title: "Circe",
     hour: "12.00 midnight",
@@ -460,6 +475,7 @@ export const episodes: Episode[] = [
   },
   {
     number: 16,
+    slug: "eumaeus",
     book: "iii",
     title: "Eumaeus",
     hour: "1.00 a.m.",
@@ -483,6 +499,7 @@ export const episodes: Episode[] = [
   },
   {
     number: 17,
+    slug: "ithaca",
     book: "iii",
     title: "Ithaca",
     hour: "2.00 a.m.",
@@ -522,6 +539,7 @@ export const episodes: Episode[] = [
   },
   {
     number: 18,
+    slug: "penelope",
     book: "iii",
     title: "Penelope",
     hour: "∞",

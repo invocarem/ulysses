@@ -203,7 +203,7 @@ function openFromSelection(target: EventTarget | null): void {
   if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
   const anchor = selection.anchorNode;
   if (!anchor || !prose.contains(anchor)) return;
-  const hit = matchEntry(selection.toString(), lookupEntries);
+  const hit = matchEntry(selection.toString(), lookupEntries, prose.dataset.episode);
   if (!hit) return;
   const slip = mountLookup(hit, prose.dataset.place ?? "");
   const heading = slip?.querySelector("h2");

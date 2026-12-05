@@ -102,6 +102,50 @@ describe("matching a name", () => {
     expect(matchEntry("Sara", lookupEntries)?.heading).toBe("Aunt Sara");
   });
 
+  test("Cochrane is the boy in Nestor, and the hoarding is not him", () => {
+    const hit = matchEntry("Cochrane", lookupEntries, "nestor");
+    expect(hit?.entry.kind).toBe("person");
+    expect(hit?.entry.id).toBe("cochrane");
+    expect(hit?.heading).toBe("Cochrane");
+    expect(matchEntry("Cochrane", lookupEntries, "lotus-eaters")).toBeUndefined();
+    expect(matchEntry("Cochrane", lookupEntries)).toBeUndefined();
+  });
+
+  test("Armstrong, Comyn and Talbot are the other boys in the classroom", () => {
+    for (const [name, id] of [
+      ["Armstrong", "armstrong"],
+      ["Comyn", "comyn"],
+      ["Talbot", "talbot"],
+    ] as const) {
+      const hit = matchEntry(name, lookupEntries, "nestor");
+      expect(hit?.entry.kind).toBe("person");
+      expect(hit?.entry.id).toBe(id);
+      expect(hit?.heading).toBe(name);
+      expect(matchEntry(name, lookupEntries, "telemachus")).toBeUndefined();
+    }
+  });
+
+  test("O'Connell is the Liberator where the man is meant, and not the street", () => {
+    for (const episode of ["nestor", "hades", "circe"]) {
+      expect(matchEntry("O'Connell", lookupEntries, episode)?.entry.id).toBe("daniel-oconnell");
+    }
+    expect(matchEntry("O'Connell", lookupEntries, "hades")?.heading).toBe("Daniel O'Connell");
+    expect(matchEntry("Daniel O'Connell", lookupEntries, "nestor")?.entry.id).toBe("daniel-oconnell");
+    expect(matchEntry("Liberator", lookupEntries, "hades")?.heading).toBe("Liberator");
+    expect(matchEntry("O'Connell", lookupEntries, "aeolus")).toBeUndefined();
+    expect(matchEntry("O'Connell", lookupEntries, "lestrygonians")).toBeUndefined();
+  });
+
+  test("Deasy is the master, and Mr is not one of his names", () => {
+    for (const episode of ["nestor", "proteus", "aeolus", "scylla-and-charybdis", "circe"]) {
+      expect(matchEntry("Deasy", lookupEntries, episode)?.entry.id).toBe("garrett-deasy");
+    }
+    expect(matchEntry("Deasy", lookupEntries, "nestor")?.heading).toBe("Garrett Deasy");
+    expect(matchEntry("Garrett Deasy", lookupEntries, "aeolus")?.entry.id).toBe("garrett-deasy");
+    expect(matchEntry("Mr", lookupEntries, "nestor")).toBeUndefined();
+    expect(matchEntry("Deasy", lookupEntries, "telemachus")).toBeUndefined();
+  });
+
   test("John Rogerson is the quay, and John quay is not", () => {
     const hit = matchEntry("John Rogerson", lookupEntries);
     expect(hit?.entry.id).toBe("sir-john-rogersons-quay");
@@ -186,6 +230,38 @@ describe("the files", () => {
     expect(() => checkLookup([], [])).not.toThrow();
   });
 
+  test("a person opens in the episodes listed, and a place lists none", () => {
+    const boy = parsePerson("boy", "---\nnames:\n  - Boy\nepisodes:\n  - nestor\n---\n\nA boy.\n");
+    expect(boy.episodes).toEqual(["nestor"]);
+    expect(matchEntry("Boy", [boy], "nestor")?.entry.id).toBe("boy");
+    expect(matchEntry("Boy", [boy], "telemachus")).toBeUndefined();
+    expect(matchEntry("Boy", [boy])).toBeUndefined();
+    const two = parsePerson(
+      "two",
+      "---\nnames:\n  - Two\nepisodes:\n  - nestor\n  - lotus-eaters\n---\n\nTwo.\n",
+    );
+    expect(two.episodes).toEqual(["nestor", "lotus-eaters"]);
+    expect(() => checkLookup([two], [])).not.toThrow();
+    expect(matchEntry("Two", [two], "nestor")?.entry.id).toBe("two");
+    expect(matchEntry("Two", [two], "lotus-eaters")?.entry.id).toBe("two");
+    expect(matchEntry("Two", [two], "telemachus")).toBeUndefined();
+    const all = parsePerson("all", "---\nnames:\n  - All\n---\n\nEverywhere.\n");
+    expect(all.episodes).toBeUndefined();
+    expect(matchEntry("All", [all], "telemachus")?.entry.id).toBe("all");
+    expect(matchEntry("All", [all])?.entry.id).toBe("all");
+    const nowhere = parsePerson("nowhere", "---\nnames:\n  - Nowhere\nepisodes:\n  - no-such-episode\n---\n\nBody.\n");
+    expect(() => checkLookup([nowhere], [])).toThrow(/no-such-episode/);
+    expect(() =>
+      parsePlace(
+        "p",
+        "---\nnames:\n  - P\nepisodes:\n  - nestor\ndrawing: dublin-city\nx: 0.5\ny: 0.5\n---\n\nBody.\n",
+      ),
+    ).toThrow(/episodes/);
+    expect(() => parsePerson("empty", "---\nnames:\n  - Empty\nepisodes:\n---\n\nBody.\n")).toThrow(/names none/);
+    expect(() => parsePerson("scalar", "---\nnames:\n  - Scalar\nepisodes: nestor\n---\n\nBody.\n")).toThrow(/one value/);
+    expect(() => parsePerson("typo", "---\nnames:\n  - Typo\nepisode:\n  - nestor\n---\n\nBody.\n")).toThrow(/neither names nor episodes/);
+  });
+
   test("the body is the note reader, and a tag stays text", () => {
     const person = parsePerson("marked", "---\nnames:\n  - Marked\n---\n\nShe is *here*, and <script>alert(1)</script> is not.\n");
     const body = renderBlocks(person.blocks);
@@ -260,5 +336,56 @@ describe("the slip", () => {
     expect(street?.querySelector("h2")?.textContent).toBe("Lime street");
     expect(street?.textContent).toContain("Townsend street");
     expect(street?.textContent).toContain("Westland row");
+  });
+
+  test("Cochrane opens the boy beside the classroom note", () => {
+    show(sittingHash("Cochrane, what city sent for him?"));
+    release(selectPhrase("Cochrane"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Cochrane");
+    expect(slip?.querySelector("svg")).toBeNull();
+    expect(slip?.textContent).toContain("Dalkey");
+    expect(slip?.textContent).toContain("Asculum");
+    expect(document.querySelector("#tab-lookup")?.textContent).toBe("Cochrane");
+  });
+
+  test("Armstrong, Comyn and Talbot open their boys in the classroom", () => {
+    show(sittingHash("Cochrane, what city sent for him?"));
+    release(selectPhrase("Armstrong"));
+    const boy = document.querySelector(".slip");
+    expect(boy?.querySelector("h2")?.textContent).toBe("Armstrong");
+    expect(boy?.textContent).toContain("figrolls");
+    release(selectPhrase("Comyn"));
+    expect(document.querySelectorAll(".slip").length).toBe(1);
+    expect(document.querySelector(".slip h2")?.textContent).toBe("Comyn");
+    release(selectPhrase("Talbot"));
+    expect(document.querySelectorAll(".slip").length).toBe(1);
+    const reader = document.querySelector(".slip");
+    expect(reader?.querySelector("h2")?.textContent).toBe("Talbot");
+    expect(reader?.textContent).toContain("Lycidas");
+  });
+
+  test("Cochrane opens nothing in Lotus Eaters, where the name is a ginger ale", () => {
+    show(sittingHash("Cantrell and Cochrane"));
+    release(selectPhrase("Cochrane"));
+    expect(document.querySelector(".slip")).toBeNull();
+  });
+
+  test("the Liberator opens in Hades, on the form the carriage passes under", () => {
+    show(sittingHash("hugecloaked Liberator"));
+    release(selectPhrase("Liberator"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Liberator");
+    expect(slip?.textContent).toContain("Glasnevin");
+    expect(slip?.querySelector("svg")).toBeNull();
+  });
+
+  test("Deasy opens in the study, on the settlement", () => {
+    show(sittingHash("our little financial settlement"));
+    release(selectPhrase("Deasy"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Garrett Deasy");
+    expect(slip?.textContent).toContain("savingsbox");
+    expect(slip?.querySelector("svg")).toBeNull();
   });
 });

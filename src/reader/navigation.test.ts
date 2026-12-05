@@ -4,6 +4,7 @@ import type { Work, WorkEpisode } from "./work";
 function makeEpisode(number: number, sittings: number): WorkEpisode {
   return {
     number,
+    slug: `e${number}`,
     title: `Episode ${number}`,
     hour: "8.00 a.m.",
     place: "Somewhere",

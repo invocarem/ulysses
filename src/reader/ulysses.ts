@@ -45,6 +45,7 @@ export const ulysses: Work = {
         const opened = openEpisode(episode, textFor(episode.number));
         return {
           number: episode.number,
+          slug: episode.slug,
           title: episode.title,
           hour: episode.hour,
           place: episode.place,

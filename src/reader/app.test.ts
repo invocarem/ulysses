@@ -47,6 +47,17 @@ describe("the page starts", () => {
     expect(document.querySelector(".nav .next")?.getAttribute("href")).toBe("#/ulysses/1/2");
     expect(document.querySelector(".nav .count")?.textContent).toBe("1 / 8");
   });
+
+  test("the passage carries the episode's slug and place, for the lookup", () => {
+    show("#/ulysses/1/1");
+    const first = document.querySelector(".prose");
+    expect(first?.getAttribute("data-episode")).toBe("telemachus");
+    expect(first?.getAttribute("data-place")).toBe("The Tower");
+    show("#/ulysses/2/1");
+    const second = document.querySelector(".prose");
+    expect(second?.getAttribute("data-episode")).toBe("nestor");
+    expect(second?.getAttribute("data-place")).toBe("The School");
+  });
 });
 
 describe("turning the page", () => {

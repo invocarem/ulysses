@@ -58,6 +58,18 @@ describe("episodes", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  test("every episode has a slug, the slugs are unique, and its sections begin with it", () => {
+    const slugs = episodes.map((e) => e.slug);
+    expect(slugs).toHaveLength(18);
+    for (const slug of slugs) expect(slug).toMatch(/^[a-z]+(-[a-z]+)*$/);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const e of episodes) {
+      for (const section of e.sections) {
+        expect(section.id.startsWith(`${e.slug}-`)).toBe(true);
+      }
+    }
+  });
+
   test("a slice is one sitting: the ordinary target stays between 250 and 1500 words", () => {
     for (const e of episodes) {
       for (const section of e.sections) {

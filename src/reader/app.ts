@@ -244,6 +244,7 @@ function renderSitting(work: Work, episode: WorkEpisode, sittingNumber: number):
   if (sitting.sectionTitle) passage.append(el("p", { className: "section-label", text: sitting.sectionTitle }));
   const block = prose(sitting.text, sitting.note?.beats ?? []);
   block.dataset.place = episode.place;
+  block.dataset.episode = episode.slug;
   passage.append(block);
   if (position === count && episode.colophon) {
     passage.append(el("p", { className: "colophon", text: episode.colophon }));
