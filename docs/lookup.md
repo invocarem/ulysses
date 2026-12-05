@@ -173,199 +173,67 @@ can be told apart, and the way inland can be seen.
 
 ## People
 
-A person is one markdown file, written by hand and committed, the way a note
-is. The body uses the markdown in `docs/notes.md`: paragraphs, lists, tables,
-and the three inline marks. Nothing in the file is HTML. The same reader
-parses it.
-
-The body is ours. It says who the person is in the book, and, where the life
-behind them is a fact, who that was. A date, a street, and a relation may be
-stated. Another book's sentences may not be copied: not Gilbert, not a
-commentator's note, not an index entry. `npm run doc` does not write these
+A person is one markdown file in `people/`, written by hand and committed, the
+way a note is. The body is the slip: it says who the person is in the book, and,
+where the life behind them is a fact, who that was. A date, a street, and a
+relation may be stated. Another book's sentences may not be copied: not Gilbert,
+not a commentator's note, not an index entry. `npm run doc` does not write these
 files.
 
-These files are the characters. The page does not open them as a list. A
-character is read by selecting the name.
+The body uses the markdown in `docs/notes.md`: paragraphs, lists, tables, and
+the three inline marks. Nothing in the file is HTML. The same reader parses it.
 
-A person may name the episodes the slip opens in: `episodes:`, one id to a line,
-`nestor` or `lotus-eaters`. The ids are the book's own, the slugs in
-`src/content/ulysses/episodes.ts`. A person with no list opens in every episode,
-which is what the ones who cross the book do. The list is the file's own scope,
-not a filter the reader sets, and a place takes no list at all.
+These files are the characters, and the folder is the only list of them. The
+page does not open them as a list. A character is read by selecting the name,
+and the entry is a person, not a note on one sitting: the same file serves
+every time the name is selected.
+
+### The header
+
+`names` is the field a person needs, one name to a line. `episodes` is the one
+optional field: the episode ids the slip opens in, one to a line, `nestor` or
+`lotus-eaters`, the slugs in `src/content/ulysses/episodes.ts`. No list means
+every episode, which is what a person who crosses the book wants. A place takes
+no `episodes`. A header field that is neither `names` nor `episodes` fails, and
+so do an empty list, a single value where a list belongs, and an episode the
+book does not have.
+
+### The names
+
+The selection matches a name when it is that name, a whole word of it, or a
+contiguous run of its words. That is one rule, and it settles what a file may
+put in its list.
+
+- An honorific stays out: `Mr Deasy` would open the slip on every `Mr` in the
+  book, and `Mrs` the same.
+- A word of a name opens on its own, ordinary words included: `Buck` opens
+  Mulligan's slip, and the deer of Oxen of the Sun are not his.
+- One spelling is not the other: `Mac Cabe` and `MacCabe` are two names, because
+  a space is not something the matcher crosses. Both are listed when the text
+  writes both.
+- The list cannot tell a name from a brand, a street, or another man of the same
+  name. `episodes` is how a slip stays where the person is meant: the boy of the
+  classroom lists `nestor`, and the ginger ale on the hoardings opens nothing.
+- Where two senses fall in one episode, or the book never says the two are one
+  person, the slip has to say so. The prose settles what the list cannot.
+- A person and a place may share a word only by leaving the bare word a miss:
+  two entries would claim it, and the longer name opens the place.
 
 A name the text uses as a place stays a place. The quay's prose says who
 Rogerson was. He has no file here.
 
-### Aunt Sally
-
-She is the first person. The file is `people/sara-goulding.md`.
-
-| | |
-| --- | --- |
-| Names | `Sally`, `Sara`, `Aunt Sara`, `aunt Sally` |
-| In the book | Sara Goulding, Richie Goulding's wife, Stephen's aunt. Simon Dedalus's voice calls her Sally. The house he names is Strasburg terrace |
-| In the life | Drawn from Josephine Murray, born Giltrap (1863–1924), Joyce's aunt. She lived on that terrace with William Murray, the uncle Richie Goulding is drawn from |
-
-The entry says both, and keeps them apart: Sally is Stephen's aunt in the
-book, and she is drawn from Joyce's aunt. The sitting composes a visit. The
-entry does not move Stephen to the door.
-
-`Aunt Sara` in the sentence before and `aunt Sally` in Simon's question open
-the same slip. A later sitting that says only `Sally` — Hades, *Down with his
-aunt Sally* — opens it too. The entry is a person, not a note on one sitting,
-so the same file serves every time the name is selected.
-
-### Maud Gonne
-
-| | |
-| --- | --- |
-| Names | `Maud Gonne` |
-| In the book | Bloom remembers her letter about taking the soldiers off O'Connell Street at night, *disgrace to our Irish capital*; Stephen hears her name in Kevin Egan's Paris talk |
-| In the life | Born 1866 in Surrey; founded Inghinidhe na hÉireann in 1900; married John MacBride in 1903; died 1953 |
-
-### M'Coy
-
-| | |
-| --- | --- |
-| Names | `M'Coy`, `C. P. M'Coy` |
-| In the book | The acquaintance Bloom meets in Lotus Eaters, who asks to be put down for Dignam's funeral; the name comes back in Hades and Lestrygonians |
-
-Both are read in Lotus Eaters. M'Coy has no life to state beyond the book: his
-slip carries the initials and the talk.
-
-### Bob Doran
-
-| | |
-| --- | --- |
-| Names | `Bob Doran` |
-| In the book | M'Coy's companion on a bend in Lotus Eaters; the bottle shoulders in Lestrygonians; the drunk who weeps for Dignam in Cyclops; the barstool in Circe |
-| In Dubliners | The lodger of *The Boarding House*, manoeuvred into marrying Polly Mooney by her mother |
-
-Bob Doran is the one person here who is Joyce's already: he comes from
-Dubliners, and Ulysses takes him as it finds him.
-
-### Red Murray
-
-| | |
-| --- | --- |
-| Names | `Red Murray` |
-| In the book | The Freeman's Journal man with the long shears: he cuts Keyes's advertisement out and points out Brayden in Aeolus; one of the crowd in Circe |
-
-### Cochrane
-
-| | |
-| --- | --- |
-| Names | `Cochrane` |
-| Episodes | `nestor` |
-| In the book | One of Mr Deasy's boys at the school in Dalkey, in the classroom in Nestor: he gives Tarentum for the city that sent for Pyrrhus, and 279 B.C. for the date, and cannot give the place, which Stephen finds in the gorescarred book, Asculum; he carries the answer to its end, *Another victory like that and we are done for*; he gives the riddle up; Stephen calls across the playfield that Cochrane and Halliday are on the same side |
-
-Cochrane is the first the catechism reaches. With Armstrong, Comyn and Talbot he
-is one of the four boys of the classroom in this spec, and the book gives him no
-life outside the classroom and the field, so the slip carries those two.
-
-The word is also half a bottler's name — Cantrell and Cochrane's ginger ale, on
-the hoardings in Lotus Eaters and in the mirror of Sirens. The file lists
-`nestor`, so the boy opens there and the hoarding opens nothing.
-
-### Armstrong
-
-| | |
-| --- | --- |
-| Names | `Armstrong` |
-| Episodes | `nestor` |
-| In the book | One of Mr Deasy's boys in the classroom in Nestor: he has no end of Pyrrhus — *End of Pyrrhus, sir?* — and makes the pun *Pyrrhus, a pier*; the figrolls in his satchel; the welloff people on Vico Road, Dalkey, whose eldest son is in the navy; his pier is *Kingstown pier*, and Stephen's *a disappointed bridge* |
-
-Armstrong is the boy of the figrolls and the pun. The address and the brother in
-the navy are the book's, and there is no life outside it to state.
-
-The word is also in Oxen of the Sun, *All off for a buster, armstrong, hollering
-down the street*, among the drunken students, and that is not the boy. The file
-lists `nestor`, so the word opens nothing there.
-
-### Comyn
-
-| | |
-| --- | --- |
-| Names | `Comyn` |
-| Episodes | `nestor` |
-| In the book | One of Mr Deasy's boys: *I know, sir. Ask me, sir*; he asks how a pier can be a disappointed bridge, *a bridge is across a river*, and Stephen does not answer; he gives *Weep no more* for Talbot's recital of Lycidas |
-
-Comyn is the boy who would be asked, and who catches the bridge. Nothing
-outside the classroom is recorded of him.
-
-### Talbot
-
-| | |
-| --- | --- |
-| Names | `Talbot` |
-| Episodes | `nestor` |
-| In the book | One of Mr Deasy's boys: he recites Lycidas at Stephen's word, *Go on then, Talbot*, a swarthy boy with the book propped under the breastwork of his satchel; he repeats *Through the dear might of Him that walked the waves* until Stephen says *Turn over*, and then slides his closed book into the satchel |
-
-Talbot is the boy who reads the poem out. The word is a street, a place, a
-surname and a title elsewhere in the book — Talbot street in Circe, Talbot Place
-in Eumaeus, Florry Talbot in Circe, lord Talbot de Malahide in Wandering Rocks
-and Oxen — and the file lists `nestor`, so none of those opens this boy.
-
-### Daniel O'Connell
-
-| | |
-| --- | --- |
-| Names | `O'Connell`, `Daniel O'Connell`, `Liberator` |
-| Episodes | `nestor`, `hades`, `circe` |
-| In the book | Mr Deasy's three generations since his time; the carriage in Hades passes under *the hugecloaked Liberator's form*, and Bloom takes the caretaker for a descendant; the duels in Circe set *Smith O'Brien against Daniel O'Connell* |
-| In the life | Daniel O'Connell (1775–1847), called the Liberator for Catholic Emancipation in 1829, led the campaign to repeal the union; buried at Glasnevin; the street and the bridge carry his name |
-
-The man is one sense of the name and not the only one. John O'Connell is the
-caretaker of Glasnevin, who shakes the mourners' hands in silence; O'Connell
-Fitzsimon is a chieftain of the mock-heroic list in Cyclops; O'Connell street
-and O'Connell bridge are the place, and they wait for a place file. The three
-episodes listed are the ones where the man is meant, so a selection in Aeolus
-or Lestrygonians, where the street and the bridge are, opens nothing.
-
-When the street becomes a place, `O'Connell` alone will open neither slip,
-because two entries would claim it, and `O'Connell street` will open the place.
-That is the rule already written: a selection two entries would claim is a miss.
-
-### Mr Deasy
-
-| | |
-| --- | --- |
-| Names | `Deasy`, `Garrett Deasy` |
-| Episodes | `nestor`, `proteus`, `aeolus`, `scylla-and-charybdis`, `circe` |
-| In the book | The master of the school at Dalkey: the little financial settlement, *Money is power*, *I paid my way*, the three generations since O'Connell's time, the letter on the foot and mouth disease, and *England is in the hands of the jews* against Stephen's nightmare; the letter carried in Aeolus, *Dan Deasy's ducats* in Scylla, the rider in Circe |
-
-The honorific is not one of his names. Every word of a listed name can be
-selected on its own — `sir` opens the quay — so `Mr Deasy` would open this slip
-on every `Mr` in the book. `Deasy` opens it, and the heading is
-`Garrett Deasy`. The *Dominic Deasy* of the song on the strand in Proteus is not
-the master, and the word opens this slip there too; the letter in Stephen's
-pocket is his.
-
 ## The files
 
 ```
-places/strasburg-terrace.md
-places/sandymount-strand.md
-places/sir-john-rogersons-quay.md
-places/lime-street.md
-people/sara-goulding.md
-people/maud-gonne.md
-people/mcoy.md
-people/bob-doran.md
-people/red-murray.md
-people/cochrane.md
-people/armstrong.md
-people/comyn.md
-people/talbot.md
-people/daniel-oconnell.md
-people/garrett-deasy.md
-assets/dublin-bay.svg
-assets/dublin-city.svg
+places/<place>.md
+people/<person>.md
+assets/dublin-<board>.svg
 ```
 
 Places and people live beside `notes/` and `text/`, one file each, bundled at
 build. The name of the file is the id, and it is stable: `sara-goulding`, not
-the spelling the selection happened to use.
+the spelling the selection happened to use. The folder is the inventory; this
+document names no files.
 
 A place file:
 
@@ -399,10 +267,7 @@ episodes:
 Cochrane, one of Mr Deasy's boys. ...
 ```
 
-`names` is the field a person needs. `episodes` is the one optional field: the
-episode ids the slip opens in, `telemachus` or `nestor`, one to a line. Without
-it the person opens in every episode. A place takes no `episodes`. The body is
-the slip.
+The header is the two fields above. The body is the slip.
 
 The drawing's viewBox is the board, recorded in the SVG. A pin is the place's
 fraction of that box.

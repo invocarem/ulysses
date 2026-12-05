@@ -146,6 +146,29 @@ describe("matching a name", () => {
     expect(matchEntry("Deasy", lookupEntries, "telemachus")).toBeUndefined();
   });
 
+  test("Florence Mac Cabe is one slip, both spellings and the husband", () => {
+    expect(matchEntry("Florence Mac Cabe", lookupEntries, "proteus")?.entry.id).toBe("florence-maccabe");
+    expect(matchEntry("Florence MacCabe", lookupEntries, "aeolus")?.entry.id).toBe("florence-maccabe");
+    expect(matchEntry("Mac Cabe", lookupEntries, "proteus")?.entry.id).toBe("florence-maccabe");
+    expect(matchEntry("MacCabe", lookupEntries, "aeolus")?.heading).toBe("Florence MacCabe");
+    expect(matchEntry("Patk MacCabe", lookupEntries, "proteus")?.heading).toBe("Patk MacCabe");
+    expect(matchEntry("Florence", lookupEntries, "proteus")?.heading).toBe("Florence Mac Cabe");
+    expect(matchEntry("Mrs", lookupEntries, "proteus")).toBeUndefined();
+    expect(matchEntry("MacCabe", lookupEntries, "nestor")).toBeUndefined();
+  });
+
+  test("Mulligan and Haines cross the book, so neither lists an episode", () => {
+    for (const episode of ["telemachus", "nestor", "scylla-and-charybdis", "oxen-of-the-sun", "circe"]) {
+      expect(matchEntry("Mulligan", lookupEntries, episode)?.entry.id).toBe("buck-mulligan");
+      expect(matchEntry("Haines", lookupEntries, episode)?.entry.id).toBe("haines");
+    }
+    expect(matchEntry("Mulligan", lookupEntries, "telemachus")?.heading).toBe("Malachi Mulligan");
+    expect(matchEntry("Buck Mulligan", lookupEntries, "telemachus")?.heading).toBe("Buck Mulligan");
+    expect(matchEntry("Malachi Mulligan", lookupEntries, "oxen-of-the-sun")?.entry.id).toBe("buck-mulligan");
+    expect(matchEntry("Buck", lookupEntries, "oxen-of-the-sun")?.entry.id).toBe("buck-mulligan");
+    expect(matchEntry("Kinch", lookupEntries, "telemachus")).toBeUndefined();
+  });
+
   test("John Rogerson is the quay, and John quay is not", () => {
     const hit = matchEntry("John Rogerson", lookupEntries);
     expect(hit?.entry.id).toBe("sir-john-rogersons-quay");
@@ -387,5 +410,30 @@ describe("the slip", () => {
     expect(slip?.querySelector("h2")?.textContent).toBe("Garrett Deasy");
     expect(slip?.textContent).toContain("savingsbox");
     expect(slip?.querySelector("svg")).toBeNull();
+  });
+
+  test("Florence Mac Cabe opens on the strand, in her birth notice", () => {
+    show(sittingHash("relict of the late Patk MacCabe"));
+    release(selectPhrase("Florence Mac Cabe"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Florence Mac Cabe");
+    expect(slip?.textContent).toContain("Bride");
+    expect(slip?.textContent).toContain("crubeen");
+  });
+
+  test("Mulligan and Haines open in the tower, and Mulligan again in Circe", () => {
+    show("#/ulysses/1/1");
+    release(selectPhrase("Buck Mulligan"));
+    const buck = document.querySelector(".slip");
+    expect(buck?.querySelector("h2")?.textContent).toBe("Buck Mulligan");
+    expect(buck?.textContent).toContain("Gogarty");
+    release(selectPhrase("Haines"));
+    const englishman = document.querySelector(".slip");
+    expect(englishman?.querySelector("h2")?.textContent).toBe("Haines");
+    expect(englishman?.textContent).toContain("black panther");
+    expect(document.querySelectorAll(".slip").length).toBe(1);
+    show(sittingHash("Dr Malachi Mulligan, sex specialist"));
+    release(selectPhrase("Mulligan"));
+    expect(document.querySelector(".slip h2")?.textContent).toBe("Malachi Mulligan");
   });
 });
