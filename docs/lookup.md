@@ -108,10 +108,11 @@ be too small to see. The bay does not hold the quay.
 
 The city is the south bank Bloom walks in the first sitting of Lotus Eaters,
 and no further: Sir John Rogerson's quay, Lime street running south from it,
-Townsend street, and Westland row. Those four are drawn, so the turn inland
-can be seen. The quay and Lime street are entries. Townsend street and
-Westland row are on the sheet for the sake of that turn; each becomes a file
-when a selection needs it, and the sheet is already large enough.
+Townsend street, Westland row, and Brunswick street, which Westland row runs
+down to. Those five are drawn, so the turn inland can be seen. The quay, Lime
+street and Brunswick street are entries. Townsend street and Westland row are
+on the sheet for the sake of that turn; each becomes a file when a selection
+needs it, and the sheet is already large enough.
 
 ### The green
 
@@ -358,7 +359,8 @@ place and the theme stay the only things the page writes.
   falls inside that view. Hume street's position falls inside the green board.
   Clonsilla's falls inside the canal board, and so does Dunphy's corner's.
   Dorset street's falls inside its own board. Berkeley road's falls inside its
-  own, and O'Rourke's inside the Dorset street board.
+  own, and O'Rourke's inside the Dorset street board. Brunswick street's falls
+  inside the city board.
 - The body parses with the note reader, and text is never treated as HTML.
 - A `.md` file in `places/` or `people/` that does not parse fails. An empty
   folder is not an error: a book with no places yet still reads.

@@ -415,6 +415,64 @@ describe("matching a name", () => {
     expect(place.y).toBeLessThanOrEqual(1);
   });
 
+  test("Brunswick street is the place on the city board", () => {
+    const hit = matchEntry("Brunswick street", lookupEntries, "hades");
+    expect(hit?.entry.kind).toBe("place");
+    expect(hit?.entry.id).toBe("brunswick-street");
+    expect(hit?.heading).toBe("Brunswick street");
+    expect(matchEntry("Brunswick", lookupEntries, "lotus-eaters")?.entry.id).toBe("brunswick-street");
+    const place = lookupEntries.find((entry) => entry.id === "brunswick-street");
+    if (place?.kind !== "place") throw new Error("expected Brunswick street");
+    expect(place.drawing).toBe("dublin-city");
+  });
+
+  test("Dan Dawson is the speech and the dinner, and no other Dawson", () => {
+    for (const episode of ["hades", "aeolus", "wandering-rocks", "circe"]) {
+      expect(matchEntry("Dan Dawson", lookupEntries, episode)?.entry.id).toBe("dan-dawson");
+    }
+    expect(matchEntry("Dan Dawson", lookupEntries, "hades")?.heading).toBe("Dan Dawson");
+    expect(matchEntry("Dawson", lookupEntries, "aeolus")?.entry.id).toBe("dan-dawson");
+    expect(matchEntry("Dawson", lookupEntries, "lestrygonians")).toBeUndefined();
+    expect(matchEntry("Dawson", lookupEntries, "scylla-and-charybdis")).toBeUndefined();
+  });
+
+  test("Cuffe is the salesmaster, and Cuffe street is not him", () => {
+    for (const episode of ["hades", "oxen-of-the-sun", "cyclops", "circe", "ithaca", "penelope"]) {
+      expect(matchEntry("Joe Cuffe", lookupEntries, episode)?.entry.id).toBe("joseph-cuffe");
+    }
+    expect(matchEntry("Cuffe", lookupEntries, "hades")?.entry.id).toBe("joseph-cuffe");
+    expect(matchEntry("Cuffe", lookupEntries, "hades")?.heading).toBe("Joseph Cuffe");
+    expect(matchEntry("Joseph Cuffe", lookupEntries, "ithaca")?.entry.id).toBe("joseph-cuffe");
+    expect(matchEntry("Cuffe", lookupEntries, "nausicaa")).toBeUndefined();
+  });
+
+  test("James M'Cann is the ferry, and McCann of the debt list is not", () => {
+    expect(matchEntry("James M'Cann", lookupEntries, "hades")?.entry.id).toBe("james-mcann");
+    expect(matchEntry("M’Cann", lookupEntries, "hades")?.heading).toBe("James M'Cann");
+    expect(matchEntry("M'Cann", lookupEntries, "hades")?.entry.id).toBe("james-mcann");
+    expect(matchEntry("M'Cann", lookupEntries, "nestor")).toBeUndefined();
+    expect(matchEntry("McCann", lookupEntries, "nestor")).toBeUndefined();
+    expect(matchEntry("McCann", lookupEntries, "hades")).toBeUndefined();
+  });
+
+  test("Ned Lambert is the warehouse and the funeral, and Lambert Simnel is not", () => {
+    for (const episode of [
+      "hades",
+      "aeolus",
+      "wandering-rocks",
+      "sirens",
+      "cyclops",
+      "circe",
+      "eumaeus",
+      "ithaca",
+    ]) {
+      expect(matchEntry("Ned Lambert", lookupEntries, episode)?.entry.id).toBe("ned-lambert");
+    }
+    expect(matchEntry("Lambert", lookupEntries, "hades")?.heading).toBe("Ned Lambert");
+    expect(matchEntry("Lambert", lookupEntries, "proteus")).toBeUndefined();
+    expect(matchEntry("Edward", lookupEntries, "hades")).toBeUndefined();
+  });
+
   test("John Rogerson is the quay, and John quay is not", () => {
     const hit = matchEntry("John Rogerson", lookupEntries);
     expect(hit?.entry.id).toBe("sir-john-rogersons-quay");
@@ -879,5 +937,56 @@ describe("the slip", () => {
     expect(slip?.querySelector("h2")?.textContent).toBe("Larry O'Rourke's");
     expect(slip?.querySelector("svg")).not.toBeNull();
     expect(slip?.textContent).toContain("city traffic");
+  });
+
+  test("Brunswick street opens in Hades, on the route out of Ringsend", () => {
+    show(sittingHash("Ringsend. Brunswick street"));
+    release(selectPhrase("Brunswick street"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Brunswick street");
+    expect(slip?.querySelector("svg")).not.toBeNull();
+    expect(slip?.textContent).toContain("Ringsend");
+    expect(slip?.textContent).toContain("Westland row");
+  });
+
+  test("Dan Dawson opens in Hades, in the second sitting", () => {
+    const hash = sittingHash("Did you read Dan Dawson’s speech?");
+    expect(hash).toBe("#/ulysses/6/2");
+    show(hash);
+    release(selectPhrase("Dan Dawson"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Dan Dawson");
+    expect(slip?.querySelector("svg")).toBeNull();
+    expect(slip?.textContent).toContain("Glencree dinner");
+  });
+
+  test("Cuffe opens in Hades, on the drove of cattle", () => {
+    show(sittingHash("Cuffe sold them about twentyseven quid each"));
+    release(selectPhrase("Cuffe"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Joseph Cuffe");
+    expect(slip?.querySelector("svg")).toBeNull();
+    expect(slip?.textContent).toContain("Smithfield");
+    expect(slip?.textContent).toContain("springers");
+  });
+
+  test("James M'Cann opens in Hades, on the canal bank", () => {
+    show(sittingHash("James M’Cann’s hobby"));
+    release(selectPhrase("James M’Cann’s"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("James M'Cann");
+    expect(slip?.querySelector("svg")).toBeNull();
+    expect(slip?.textContent).toContain("Crossguns bridge");
+    expect(slip?.textContent).toContain("o'er the ferry");
+  });
+
+  test("Ned Lambert opens in Hades, in the funeral party", () => {
+    show(sittingHash("Ned Lambert said softly, clasping hands"));
+    release(selectPhrase("Ned Lambert"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Ned Lambert");
+    expect(slip?.querySelector("svg")).toBeNull();
+    expect(slip?.textContent).toContain("Mary's abbey");
+    expect(slip?.textContent).toContain("whip");
   });
 });
