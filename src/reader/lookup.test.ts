@@ -257,6 +257,86 @@ describe("matching a name", () => {
     expect(matchEntry("Mary", lookupEntries, "circe")).toBeUndefined();
   });
 
+  test("Mervyn Brown is the man of the vaults, and the colour opens him in Hades", () => {
+    expect(matchEntry("Mervyn Brown", lookupEntries, "hades")?.entry.id).toBe("mervyn-brown");
+    expect(matchEntry("Mervyn Brown", lookupEntries, "hades")?.heading).toBe("Mervyn Brown");
+    expect(matchEntry("Mervyn", lookupEntries, "hades")?.entry.id).toBe("mervyn-brown");
+    expect(matchEntry("Brown", lookupEntries, "hades")?.entry.id).toBe("mervyn-brown");
+    expect(matchEntry("Mervyn Brown", lookupEntries, "circe")).toBeUndefined();
+    expect(matchEntry("Mervyn", lookupEntries, "circe")).toBeUndefined();
+    expect(matchEntry("Brown", lookupEntries, "lotus-eaters")).toBeUndefined();
+  });
+
+  test("Coffey is the priest of the funeral and the Circe chaplain, and Father is no name", () => {
+    expect(matchEntry("Coffey", lookupEntries, "hades")?.entry.id).toBe("coffey");
+    expect(matchEntry("Coffey", lookupEntries, "hades")?.heading).toBe("Coffey");
+    expect(matchEntry("Coffey", lookupEntries, "circe")?.entry.id).toBe("coffey");
+    expect(matchEntry("Father Coffey", lookupEntries, "hades")).toBeUndefined();
+    expect(matchEntry("Father", lookupEntries, "hades")).toBeUndefined();
+    expect(matchEntry("Coffey", lookupEntries, "lestrygonians")).toBeUndefined();
+    expect(matchEntry("Coffey", lookupEntries, "ithaca")).toBeUndefined();
+  });
+
+  test("Cissy Caffrey is the twins' big sister, and no Caffrey claims the bare word", () => {
+    for (const episode of ["nausicaa", "circe"]) {
+      expect(matchEntry("Cissy Caffrey", lookupEntries, episode)?.entry.id).toBe("cissy-caffrey");
+      expect(matchEntry("Cissy", lookupEntries, episode)?.entry.id).toBe("cissy-caffrey");
+      expect(matchEntry("Ciss", lookupEntries, episode)?.entry.id).toBe("cissy-caffrey");
+    }
+    expect(matchEntry("Cissy", lookupEntries, "nausicaa")?.heading).toBe("Cissy Caffrey");
+    expect(matchEntry("Cissycums", lookupEntries, "nausicaa")?.entry.id).toBe("cissy-caffrey");
+    expect(matchEntry("Caffrey", lookupEntries, "nausicaa")).toBeUndefined();
+    expect(matchEntry("Caffrey", lookupEntries, "circe")).toBeUndefined();
+    expect(matchEntry("Cissy", lookupEntries, "hades")).toBeUndefined();
+  });
+
+  test("Edy Boardman is the baby's sister, and Boardman alone opens neither", () => {
+    for (const episode of ["nausicaa", "circe"]) {
+      expect(matchEntry("Edy Boardman", lookupEntries, episode)?.entry.id).toBe("edy-boardman");
+      expect(matchEntry("Edy", lookupEntries, episode)?.entry.id).toBe("edy-boardman");
+    }
+    expect(matchEntry("Edy", lookupEntries, "nausicaa")?.heading).toBe("Edy Boardman");
+    expect(matchEntry("Boardman", lookupEntries, "nausicaa")).toBeUndefined();
+    expect(matchEntry("Boardman", lookupEntries, "circe")).toBeUndefined();
+    expect(matchEntry("Edy", lookupEntries, "proteus")).toBeUndefined();
+  });
+
+  test("Tommy and Jacky Caffrey are the twins, each on his own word", () => {
+    for (const episode of ["nausicaa", "circe"]) {
+      expect(matchEntry("Tommy Caffrey", lookupEntries, episode)?.entry.id).toBe("tommy-caffrey");
+      expect(matchEntry("Jacky Caffrey", lookupEntries, episode)?.entry.id).toBe("jacky-caffrey");
+      expect(matchEntry("Tommy", lookupEntries, episode)?.entry.id).toBe("tommy-caffrey");
+      expect(matchEntry("Jacky", lookupEntries, episode)?.entry.id).toBe("jacky-caffrey");
+    }
+    expect(matchEntry("Tommy", lookupEntries, "nausicaa")?.heading).toBe("Tommy Caffrey");
+    expect(matchEntry("Jacky", lookupEntries, "nausicaa")?.heading).toBe("Jacky Caffrey");
+    expect(matchEntry("Tommy", lookupEntries, "lestrygonians")).toBeUndefined();
+    expect(matchEntry("Jacky", lookupEntries, "cyclops")).toBeUndefined();
+  });
+
+  test("the baby in the pushcar opens on baby and on Boardman junior", () => {
+    expect(matchEntry("baby Boardman", lookupEntries, "nausicaa")?.entry.id).toBe("baby-boardman");
+    expect(matchEntry("baby", lookupEntries, "nausicaa")?.entry.id).toBe("baby-boardman");
+    expect(matchEntry("baby", lookupEntries, "circe")?.entry.id).toBe("baby-boardman");
+    expect(matchEntry("Boardman junior", lookupEntries, "nausicaa")?.entry.id).toBe("baby-boardman");
+    expect(matchEntry("junior", lookupEntries, "nausicaa")?.heading).toBe("Boardman junior");
+    expect(matchEntry("baby", lookupEntries, "hades")).toBeUndefined();
+    expect(matchEntry("junior", lookupEntries, "ithaca")).toBeUndefined();
+  });
+
+  test("Gerty MacDowell is the girl on the rocks, in both spellings and Gertrude", () => {
+    for (const episode of ["wandering-rocks", "cyclops", "nausicaa", "circe", "ithaca"]) {
+      expect(matchEntry("Gerty", lookupEntries, episode)?.entry.id).toBe("gerty-macdowell");
+    }
+    expect(matchEntry("MacDowell", lookupEntries, "nausicaa")?.entry.id).toBe("gerty-macdowell");
+    expect(matchEntry("Mac Dowell", lookupEntries, "circe")?.entry.id).toBe("gerty-macdowell");
+    expect(matchEntry("Gertrude", lookupEntries, "ithaca")?.entry.id).toBe("gerty-macdowell");
+    expect(matchEntry("Gerty MacDowell", lookupEntries, "nausicaa")?.heading).toBe("Gerty MacDowell");
+    expect(matchEntry("Gerty", lookupEntries, "nausicaa")?.heading).toBe("Gerty Mac Dowell");
+    expect(matchEntry("Gerty", lookupEntries, "nestor")).toBeUndefined();
+    expect(matchEntry("Gerty", lookupEntries, "hades")).toBeUndefined();
+  });
+
   test("Smith O'Brien is the statue and the duellist, and no other O'Brien", () => {
     expect(matchEntry("Smith O'Brien", lookupEntries, "hades")?.entry.id).toBe("smith-obrien");
     expect(matchEntry("Smith O'Brien", lookupEntries, "circe")?.entry.id).toBe("smith-obrien");
