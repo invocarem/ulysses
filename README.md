@@ -15,7 +15,7 @@ beside the passage, and a sitting without one still opens and reads.
 | `src/reader/` | the shelf, the contents, and one sitting with its note |
 | `docs/cut.md` | the cut as it stands: each episode's sections and sittings, generated |
 | `docs/notes.md` | what a note is, how it is named, and where it appears |
-| `docs/lookup.md` | a selected word: a map for a place, an entry for a person |
+| `docs/lookup.md` | a selected word: a map for a place, an entry for a person, a note for a word |
 | `docs/maps.md` | the drawings: a board's tables, `npm run map`, and the pin rule |
 | `docs/ios.md` | the iPhone app: what the shell is, and how to build it on a Mac |
 | `maps/` | the drawings' geometry: one markdown table per board, rendered by `npm run map` |

@@ -1,20 +1,22 @@
-# Places and people
+# Places, people and words
 
 **Status.** A known name, selected in the passage, opens a slip.
-The first place is Strasburg terrace. The first person is Aunt Sally. The bay
-does not hold the walk in Lotus Eaters, so Sir John Rogerson's quay and Lime
-street are places in this same spec, on a second drawing.
+The first place is Strasburg terrace. The first person is Aunt Sally. The first
+word is Pyrrhus. The bay does not hold the walk in Lotus Eaters, so Sir John
+Rogerson's quay and Lime street are places in this same spec, on a second
+drawing.
 
-Two lookups share one gesture. The reader selects a word in the passage. If
+Three lookups share one gesture. The reader selects a word in the passage. If
 that word is a place, a map shows where it is. If it is a person, a short entry
-says who they are. The files in `people/` are the characters. The drawings are
-the map. Both are read from the word. The 1922 text is not marked up to make
-this happen: the files in `text/` stay the printing, and the match is a list
-we write.
+says who they are. If it is a word the book turns on — Pyrrhus, Chrysostomos — a
+short entry says what it means and where it appears. The files in `people/` are
+the characters, the files in `words/` are the words, and the drawings are the
+map. All are read from the word. The 1922 text is not marked up to make this
+happen: the files in `text/` stay the printing, and the match is a list we write.
 
 This is the same rule as a note. The exposition sits beside the passage and
-does not rewrite it. A place and a person sit on the word the reader chose, and
-do not rewrite it either.
+does not rewrite it. A place, a person, and a word sit on the selection, and do
+not rewrite it either.
 
 ## The gesture
 
@@ -62,9 +64,9 @@ quay's name from `John Rogerson`. Escape closes the lookup, restores the note
 when there is one, and returns focus to the passage. A new selection replaces
 the name tab. Turning the page drops it, because the sitting is gone.
 
-A place and a person use the same slip. A place shows the map and then the
-prose. A person shows the prose. A place whose drawing does not contain it
-shows the prose alone.
+A place, a person and a word use the same slip. A place shows the map and then
+the prose. A person and a word show the prose. A place whose drawing does not
+contain it shows the prose alone.
 
 ## The map
 
@@ -231,13 +233,13 @@ every time the name is selected.
 
 ### The header
 
-`names` is the field a person needs, one name to a line. `episodes` is the one
-optional field: the episode ids the slip opens in, one to a line, `nestor` or
-`lotus-eaters`, the slugs in `src/content/ulysses/episodes.ts`. No list means
-every episode, which is what a person who crosses the book wants. A place takes
-no `episodes`. A header field that is neither `names` nor `episodes` fails, and
-so do an empty list, a single value where a list belongs, and an episode the
-book does not have.
+`names` is the field a person or a word needs, one name to a line. `episodes` is
+the one optional field: the episode ids the slip opens in, one to a line, `nestor`
+or `lotus-eaters`, the slugs in `src/content/ulysses/episodes.ts`. No list means
+every episode, which is what a person who crosses the book wants, and what a word
+the whole book uses wants. A place takes no `episodes`. A header field that is
+neither `names` nor `episodes` fails, and so do an empty list, a single value
+where a list belongs, and an episode the book does not have.
 
 ### The names
 
@@ -257,22 +259,47 @@ put in its list.
   classroom lists `nestor`, and the ginger ale on the hoardings opens nothing.
 - Where two senses fall in one episode, or the book never says the two are one
   person, the slip has to say so. The prose settles what the list cannot.
-- A person and a place may share a word only by leaving the bare word a miss:
-  two entries would claim it, and the longer name opens the place.
+- Two entries may share a word only by leaving the bare word a miss: two entries
+  would claim it, and the longer name opens the place.
 
 A name the text uses as a place stays a place. The quay's prose says who
 Rogerson was. He has no file here.
+
+## Words
+
+A word is one markdown file in `words/`, written by hand and committed, the way a
+note is. The body is the slip: what the word is, what it means, and what the book
+does with it where it appears. A name, a date, and a fact may be stated. Another
+book's sentences may not be copied: not a commentary's, not a dictionary's, not
+an edition's note. `npm run doc` does not write these files.
+
+The header is the person's, the two fields above: `names` is the word that opens
+the slip, and `episodes` is where it opens. A word that means one thing through
+the book lists no episodes; a word that means one thing in one episode and
+another in another lists both, and the prose says which is which. Chrysostomos is
+the first of them: Mulligan's mouth in Telemachus, and one of the eight golds and
+silvers of Circe.
+
+A word and a person cannot share a name. One listed name belongs to one entry, so
+a word and a person of the same spelling would claim one selection, and the check
+fails. The prose settles what the list cannot: Pyrrhus in Nestor is the king of
+the lesson, and the pier the boy says instead is not his.
+
+These files are the words, and the folder is the only list of them. The page does
+not open them as a list. A word is read by selecting it, and the entry serves
+every time the word is selected in the episodes it lists.
 
 ## The files
 
 ```
 places/<place>.md
 people/<person>.md
+words/<word>.md
 assets/dublin-<board>.svg
 ```
 
-Places and people live beside `notes/` and `text/`, one file each, bundled at
-build. The name of the file is the id, and it is stable: `sara-goulding`, not
+Places, people and words live beside `notes/` and `text/`, one file each, bundled
+at build. The name of the file is the id, and it is stable: `sara-goulding`, not
 the spelling the selection happened to use. The folder is the inventory; this
 document names no files.
 
@@ -310,6 +337,19 @@ Cochrane, one of Mr Deasy's boys. ...
 
 The header is the two fields above. The body is the slip.
 
+A word file is the same two fields, and the body is the note:
+
+```
+---
+names:
+  - Pyrrhus
+episodes:
+  - nestor
+---
+
+King Pyrrhus of Epirus, the general in Stephen's history lesson. ...
+```
+
 The drawing's viewBox is the board, recorded in the SVG. A pin is the place's
 fraction of that box.
 
@@ -343,6 +383,12 @@ place and the theme stay the only things the page writes.
   written as a single value instead of a list. A header field that is neither
   `names` nor `episodes` fails, so a misspelt `episode:` cannot quietly open the
   person everywhere.
+- `Pyrrhus` opens the word of Nestor, and opens nothing in Telemachus or Hades.
+  `pier` opens nothing, because the pier of the lesson is not his. `Chrysostomos`
+  opens in Telemachus and Circe, and nothing in Nestor.
+- A word takes `names` and `episodes` and no other field, and a word with no list
+  opens everywhere. A person and a word that list one name fail.
+- The Pyrrhus slip draws no map: the note is the prose, and nothing else.
 - Every episode has a slug, the slugs are unique, and an episode's section ids
   begin with its slug.
 - `John Rogerson` and `Rogerson` match the quay, and no person. `John quay`
@@ -374,7 +420,9 @@ place and the theme stay the only things the page writes.
 The text is not linked. The note is not a map. The map is not a walk we invent
 for him: the strand is the episode's place, the terrace is the house, and the
 prose says he does not go. The map is not a scan of a 1904 sheet, and the
-characters are not a page of their own. Paris and Eccles street wait until a
+characters are not a page of their own. The words are not a glossary either: a
+word gets a file when a selection needs it, and the file says what the book does
+with the word, not what a dictionary holds. Paris and Eccles street wait until a
 selection needs them. The Tower waits as a file; the bay already holds that
 ground. Each one is a file, and a new drawing only when none of the sheets
 holds the point.

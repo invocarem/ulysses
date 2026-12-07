@@ -10,6 +10,7 @@ import {
   matchEntry,
   parsePerson,
   parsePlace,
+  parseWord,
   viewBoxOf,
   type Entry,
   type Place,
@@ -337,6 +338,23 @@ describe("matching a name", () => {
     expect(matchEntry("Gerty", lookupEntries, "hades")).toBeUndefined();
   });
 
+  test("Pyrrhus is the king of the lesson, and the pier of the lesson opens nothing", () => {
+    expect(matchEntry("Pyrrhus", lookupEntries, "nestor")?.entry.kind).toBe("word");
+    expect(matchEntry("Pyrrhus", lookupEntries, "nestor")?.entry.id).toBe("pyrrhus");
+    expect(matchEntry("Pyrrhus", lookupEntries, "nestor")?.heading).toBe("Pyrrhus");
+    expect(matchEntry("Pyrrhus", lookupEntries, "telemachus")).toBeUndefined();
+    expect(matchEntry("Pyrrhus", lookupEntries, "hades")).toBeUndefined();
+    expect(matchEntry("pier", lookupEntries, "nestor")).toBeUndefined();
+  });
+
+  test("Chrysostomos is Mulligan's mouth in Telemachus, and a gold of Circe", () => {
+    for (const episode of ["telemachus", "circe"]) {
+      expect(matchEntry("Chrysostomos", lookupEntries, episode)?.entry.kind).toBe("word");
+      expect(matchEntry("Chrysostomos", lookupEntries, episode)?.entry.id).toBe("chrysostomos");
+    }
+    expect(matchEntry("Chrysostomos", lookupEntries, "nestor")).toBeUndefined();
+  });
+
   test("Smith O'Brien is the statue and the duellist, and no other O'Brien", () => {
     expect(matchEntry("Smith O'Brien", lookupEntries, "hades")?.entry.id).toBe("smith-obrien");
     expect(matchEntry("Smith O'Brien", lookupEntries, "circe")?.entry.id).toBe("smith-obrien");
@@ -584,15 +602,18 @@ describe("matching a name", () => {
 });
 
 describe("the files", () => {
-  test("every place and person parses, and the boards hold their pins", () => {
+  test("every place, person and word parses, and the boards hold their pins", () => {
     const places = readdirSync(join(root, "places")).filter((file) => file.endsWith(".md"));
     const people = readdirSync(join(root, "people")).filter((file) => file.endsWith(".md"));
+    const words = readdirSync(join(root, "words")).filter((file) => file.endsWith(".md"));
     expect(places.length).toBeGreaterThan(0);
     expect(people.length).toBeGreaterThan(0);
+    expect(words.length).toBeGreaterThan(0);
     const read = (dir: string, file: string) => readFileSync(join(root, dir, file), "utf8");
     const index = assemble(
       places.map((file) => ({ id: file.replace(/\.md$/, ""), source: read("places", file) })),
       people.map((file) => ({ id: file.replace(/\.md$/, ""), source: read("people", file) })),
+      words.map((file) => ({ id: file.replace(/\.md$/, ""), source: read("words", file) })),
       lookupBoards.map((board) => ({ id: board.id, source: board.svg })),
     );
     expect(() => checkLookup(index.entries, index.drawings)).not.toThrow();
@@ -667,6 +688,26 @@ describe("the files", () => {
     expect(() => parsePerson("empty", "---\nnames:\n  - Empty\nepisodes:\n---\n\nBody.\n")).toThrow(/names none/);
     expect(() => parsePerson("scalar", "---\nnames:\n  - Scalar\nepisodes: nestor\n---\n\nBody.\n")).toThrow(/one value/);
     expect(() => parsePerson("typo", "---\nnames:\n  - Typo\nepisode:\n  - nestor\n---\n\nBody.\n")).toThrow(/neither names nor episodes/);
+  });
+
+  test("a word takes the person's header, and a name is only one entry's", () => {
+    const word = parseWord("word", "---\nnames:\n  - Chrysostomos\nepisodes:\n  - telemachus\n---\n\nThe golden mouth.\n");
+    expect(word.kind).toBe("word");
+    expect(word.names).toEqual(["Chrysostomos"]);
+    expect(word.episodes).toEqual(["telemachus"]);
+    expect(matchEntry("Chrysostomos", [word], "telemachus")?.entry.id).toBe("word");
+    expect(matchEntry("Chrysostomos", [word], "nestor")).toBeUndefined();
+    const anywhere = parseWord("anywhere", "---\nnames:\n  - Golden\n---\n\nEverywhere.\n");
+    expect(anywhere.episodes).toBeUndefined();
+    expect(matchEntry("Golden", [anywhere], "circe")?.entry.id).toBe("anywhere");
+    expect(() =>
+      parseWord("w", "---\nnames:\n  - Word\ndrawing: dublin-city\n---\n\nBody.\n"),
+    ).toThrow(/neither names nor episodes/);
+    const nowhere = parseWord("w", "---\nnames:\n  - Word\nepisodes:\n  - no-such-episode\n---\n\nBody.\n");
+    expect(() => checkLookup([nowhere], [])).toThrow(/no-such-episode/);
+    const man = parsePerson("p", "---\nnames:\n  - Pyrrhus\n---\n\nA man.\n");
+    const king = parseWord("w", "---\nnames:\n  - Pyrrhus\n---\n\nThe king.\n");
+    expect(() => checkLookup([man, king], [])).toThrow(/Pyrrhus/);
   });
 
   test("the body is the note reader, and a tag stays text", () => {
@@ -823,6 +864,16 @@ describe("the slip", () => {
     show(sittingHash("Cantrell and Cochrane"));
     release(selectPhrase("Cochrane"));
     expect(document.querySelector(".slip")).toBeNull();
+  });
+
+  test("Pyrrhus opens in the classroom, with the note and no map", () => {
+    show(sittingHash("Pyrrhus, a pier"));
+    release(selectPhrase("Pyrrhus"));
+    const slip = document.querySelector(".slip");
+    expect(slip?.querySelector("h2")?.textContent).toBe("Pyrrhus");
+    expect(slip?.textContent).toContain("Epirus");
+    expect(slip?.textContent).toContain("Pyrrhic");
+    expect(slip?.querySelector("svg")).toBeNull();
   });
 
   test("the Liberator opens in Hades, on the form the carriage passes under", () => {

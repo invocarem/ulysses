@@ -1,7 +1,7 @@
 /**
  * A selected name opens in the side column, beside the note. When the sitting
  * has a note, the column gains two tabs: Notes, and the name. A place draws
- * its board and then the prose. A person draws the prose.
+ * its board and then the prose. A person or a word draws the prose.
  */
 
 import {

@@ -1,7 +1,8 @@
 /**
- * A place or a person opened from a selection in the passage. The files are
- * written by hand, like notes. The match is the list of names, and a person may
- * name the episodes its slip opens in. The 1922 text is not marked up.
+ * A place, a person, or a word opened from a selection in the passage. The files
+ * are written by hand, like notes. The match is the list of names, and a person
+ * and a word may name the episodes their slips open in. The 1922 text is not
+ * marked up.
  */
 
 import { episodes } from "../content/ulysses/episodes";
@@ -21,8 +22,8 @@ export type Place = {
   blocks: Block[];
 };
 
-export type Person = {
-  kind: "person";
+/** What a person and a word have in common: the names, and where they open. */
+type Named = {
   id: string;
   names: string[];
   /** The episodes the slip opens in, by slug. Absent means every episode. */
@@ -30,7 +31,12 @@ export type Person = {
   blocks: Block[];
 };
 
-export type Entry = Place | Person;
+export type Person = Named & { kind: "person" };
+
+/** A word of the book that wants a note: what it means, and where it appears. */
+export type Word = Named & { kind: "word" };
+
+export type Entry = Place | Person | Word;
 
 export type Board = {
   id: string;
@@ -54,6 +60,12 @@ const placeFiles = import.meta.glob("../../places/*.md", {
 });
 
 const peopleFiles = import.meta.glob("../../people/*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+const wordFiles = import.meta.glob("../../words/*.md", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -109,17 +121,17 @@ function covers(selection: string[], name: string[]): boolean {
 }
 
 /**
- * The one entry a selection names, in the episode the reader is in. A person
- * listed for some episodes opens in those only, and one with no list opens
- * everywhere. A miss, a selection longer than every listed name, and a
- * selection two entries would claim all return nothing.
+ * The one entry a selection names, in the episode the reader is in. A person or
+ * a word listed for some episodes opens in those only, and one with no list opens
+ * everywhere. A miss, a selection longer than every listed name, and a selection
+ * two entries would claim all return nothing.
  */
 export function matchEntry(selection: string, entries: Entry[], episode?: string): Hit | undefined {
   const trimmed = selection.trim();
   if (!trimmed) return undefined;
   const open = entries.filter(
     (entry) =>
-      entry.kind !== "person" || !entry.episodes || (episode !== undefined && entry.episodes.includes(episode)),
+      entry.kind === "place" || !entry.episodes || (episode !== undefined && entry.episodes.includes(episode)),
   );
   let longest = 0;
   for (const entry of open) {
@@ -209,7 +221,7 @@ export function parsePlace(id: string, source: string): Place {
   return place;
 }
 
-/** The episodes a person file lists. Absent means every episode. */
+/** The episodes a person or a word lists. Absent means every episode. */
 function episodesOf(fields: Map<string, Field>, id: string): string[] | undefined {
   const listed = fields.get("episodes");
   if (listed === undefined) return undefined;
@@ -218,17 +230,27 @@ function episodesOf(fields: Map<string, Field>, id: string): string[] | undefine
   return listed;
 }
 
-export function parsePerson(id: string, source: string): Person {
+/** The header a person and a word share: names, and the episodes they open in. */
+function readNamed(id: string, source: string): Named {
   const { fields, body } = readHeader(source);
   for (const key of fields.keys()) {
     if (key !== "names" && key !== "episodes") {
       throw new Error(`${id} has a header field that is neither names nor episodes: ${key}`);
     }
   }
-  const person: Person = { kind: "person", id, names: namesOf(fields), blocks: parseNote(body).blocks };
+  const named: Named = { id, names: namesOf(fields), blocks: parseNote(body).blocks };
   const listed = episodesOf(fields, id);
-  if (listed) person.episodes = listed;
-  return person;
+  if (listed) named.episodes = listed;
+  return named;
+}
+
+export function parsePerson(id: string, source: string): Person {
+  return { kind: "person", ...readNamed(id, source) };
+}
+
+/** A word of the book: the same header as a person, and the prose is the note. */
+export function parseWord(id: string, source: string): Word {
+  return { kind: "word", ...readNamed(id, source) };
 }
 
 /** The viewBox size. Missing or empty means the drawing cannot hold a pin. */
@@ -243,8 +265,8 @@ export function viewBoxOf(svg: string): { width: number; height: number } | unde
 
 /**
  * Listed names are unique, one entry stands for one episode place, every place
- * sits on a board that can hold it, and a person opens only in episodes the
- * book has. An empty list is a book with no places yet, and that is allowed.
+ * sits on a board that can hold it, and a person or a word opens only in episodes
+ * the book has. An empty list is a book with no places yet, and that is allowed.
  */
 export function checkLookup(entries: Entry[], drawings: Board[]): void {
   const seen = new Map<string, string>();
@@ -258,7 +280,7 @@ export function checkLookup(entries: Entry[], drawings: Board[]): void {
   }
   const known = new Set(episodes.map((episode) => episode.slug));
   for (const entry of entries) {
-    if (entry.kind !== "person" || !entry.episodes) continue;
+    if (entry.kind === "place" || !entry.episodes) continue;
     for (const slug of entry.episodes) {
       if (!known.has(slug)) throw new Error(`${entry.id} lists ${slug}, which is no episode`);
     }
@@ -299,17 +321,24 @@ function sources(files: Record<string, unknown>, suffix: string): { id: string; 
 export function assemble(
   places: { id: string; source: string }[],
   people: { id: string; source: string }[],
+  words: { id: string; source: string }[],
   drawings: { id: string; source: string }[],
 ): { entries: Entry[]; drawings: Board[] } {
   const entries: Entry[] = [
     ...places.map((file) => parsePlace(file.id, file.source)),
     ...people.map((file) => parsePerson(file.id, file.source)),
+    ...words.map((file) => parseWord(file.id, file.source)),
   ];
   const boards = drawings.map((file): Board => ({ id: file.id, svg: file.source, view: viewBoxOf(file.source) }));
   return { entries, drawings: boards };
 }
 
-const index = assemble(sources(placeFiles, ".md"), sources(peopleFiles, ".md"), sources(drawingFiles, ".svg"));
+const index = assemble(
+  sources(placeFiles, ".md"),
+  sources(peopleFiles, ".md"),
+  sources(wordFiles, ".md"),
+  sources(drawingFiles, ".svg"),
+);
 checkLookup(index.entries, index.drawings);
 
 export const lookupEntries: Entry[] = index.entries;
